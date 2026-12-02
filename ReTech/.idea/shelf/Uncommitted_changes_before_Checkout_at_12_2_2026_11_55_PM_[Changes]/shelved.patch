@@ -1,0 +1,143 @@
+Index: src/main/java/com/retech/controllers/login/LoginPageController.java
+IDEA additional info:
+Subsystem: com.intellij.openapi.diff.impl.patch.BaseRevisionTextPatchEP
+<+>package com.retech.controllers.login;\r\n\r\nimport javafx.fxml.FXML;\r\nimport javafx.scene.control.PasswordField;\r\nimport javafx.scene.control.TextField;\r\n\r\npublic class LoginPageController {\r\n\r\n    @FXML private TextField usernameField;\r\n    @FXML private PasswordField passwordField;\r\n\r\n    @FXML\r\n    private void handleLogin() {\r\n        String user = usernameField.getText();\r\n        String pass = passwordField.getText();\r\n\r\n        // මෙතන තමයි ඔයාගේ hardcode logic එක ලියන්නේ\r\n        System.out.println(\"Username: \" + user);\r\n        System.out.println(\"Password: \" + pass);\r\n\r\n        // උදාහරණයක්:\r\n        // if(user.equals(\"admin\") && pass.equals(\"admin123\")) { ... }\r\n    }\r\n\r\n    @FXML\r\n    private void handleClear() {\r\n        usernameField.clear();\r\n        passwordField.clear();\r\n    }\r\n}
+===================================================================
+diff --git a/src/main/java/com/retech/controllers/login/LoginPageController.java b/src/main/java/com/retech/controllers/login/LoginPageController.java
+--- a/src/main/java/com/retech/controllers/login/LoginPageController.java	(revision 8f52f17dc8b19a8a5cfd3d9877f152bc1a8a6acc)
++++ b/src/main/java/com/retech/controllers/login/LoginPageController.java	(date 1796222152414)
+@@ -1,30 +1,6 @@
+ package com.retech.controllers.login;
+ 
+-import javafx.fxml.FXML;
+-import javafx.scene.control.PasswordField;
+-import javafx.scene.control.TextField;
+-
+ public class LoginPageController {
+ 
+-    @FXML private TextField usernameField;
+-    @FXML private PasswordField passwordField;
+-
+-    @FXML
+-    private void handleLogin() {
+-        String user = usernameField.getText();
+-        String pass = passwordField.getText();
+ 
+-        // මෙතන තමයි ඔයාගේ hardcode logic එක ලියන්නේ
+-        System.out.println("Username: " + user);
+-        System.out.println("Password: " + pass);
+-
+-        // උදාහරණයක්:
+-        // if(user.equals("admin") && pass.equals("admin123")) { ... }
+-    }
+-
+-    @FXML
+-    private void handleClear() {
+-        usernameField.clear();
+-        passwordField.clear();
+-    }
+ }
+\ No newline at end of file
+Index: src/main/resources/view/LoginPage.fxml
+===================================================================
+diff --git a/src/main/resources/view/LoginPage.fxml b/src/main/resources/view/Login.fxml
+rename from src/main/resources/view/LoginPage.fxml
+rename to src/main/resources/view/Login.fxml
+--- a/src/main/resources/view/LoginPage.fxml	(revision 8f52f17dc8b19a8a5cfd3d9877f152bc1a8a6acc)
++++ b/src/main/resources/view/Login.fxml	(date 1796234309222)
+@@ -1,35 +1,48 @@
+ <?xml version="1.0" encoding="UTF-8"?>
+-<?import javafx.scene.layout.*?>
+-<?import javafx.scene.control.*?>
+-<?import javafx.geometry.Insets?>
+-<?import javafx.scene.text.Text?>
++
++<?import javafx.scene.control.Button?>
++<?import javafx.scene.control.Label?>
++<?import javafx.scene.control.PasswordField?>
++<?import javafx.scene.control.TextField?>
++<?import javafx.scene.image.Image?>
++<?import javafx.scene.image.ImageView?>
++<?import javafx.scene.layout.AnchorPane?>
++<?import javafx.scene.layout.HBox?>
++<?import javafx.scene.layout.VBox?>
+ 
+-<StackPane xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.retech.controllers.login.LoginPageController" styleClass="root">
+-    <VBox styleClass="login-card" alignment="CENTER" spacing="15" maxWidth="380" maxHeight="450">
+-        <Text text="ReTech" style="-fx-font-size: 34px; -fx-font-weight: bold; -fx-fill: #1E3A8A;"/>
+-        <Text text="Electronic Device Repair &amp; Service Center" style="-fx-font-size: 11px; -fx-fill: #6B7280;"/>
++<AnchorPane prefHeight="650" prefWidth="1000" styleClass="root-pane" xmlns:fx="http://javafx.com/fxml/1" xmlns="http://javafx.com/javafx/26" fx:controller="controller.LoginController">
+ 
+-        <Label text="Login" styleClass="login-title">
+-            <VBox.margin><Insets top="10"/></VBox.margin>
+-        </Label>
++    <!-- Center Card -->
++    <VBox alignment="TOP_CENTER" spacing="18" styleClass="login-card" stylesheets="@../css/login.css" AnchorPane.bottomAnchor="70.0" AnchorPane.leftAnchor="300.0" AnchorPane.rightAnchor="300.0" AnchorPane.topAnchor="70.0">
+ 
+-        <VBox spacing="5" alignment="CENTER_LEFT" maxWidth="300">
+-            <Label text="Username" styleClass="form-label"/>
+-            <TextField fx:id="usernameField" promptText="Enter Username"/>
++        <!-- Logo Image -->
++        <ImageView fitHeight="75" fitWidth="300" preserveRatio="true">
++            <image>
++                <Image url="@../img/retech-logo.png" />
++            </image>
++        </ImageView>
++
++        <Label styleClass="login-title" text="Login" />
++
++        <!-- Username -->
++        <VBox alignment="CENTER_LEFT" spacing="6">
++            <Label styleClass="field-label" text="Username" />
++            <TextField fx:id="txtUsername" promptText="Enter Username" styleClass="text-field-custom" />
+         </VBox>
+ 
+-        <VBox spacing="5" alignment="CENTER_LEFT" maxWidth="300">
+-            <Label text="Password" styleClass="form-label"/>
+-            <PasswordField fx:id="passwordField" promptText="Enter Password"/>
++        <!-- Password -->
++        <VBox alignment="CENTER_LEFT" spacing="6" stylesheets="@../css/login.css">
++            <Label styleClass="field-label" text="Password" />
++            <PasswordField fx:id="txtPassword" promptText="Enter Password" styleClass="text-field-custom" />
+         </VBox>
+ 
+-        <HBox spacing="10" alignment="CENTER">
+-            <Button text="Login" styleClass="btn-primary" prefWidth="140" onAction="#handleLogin"/>
+-            <Button text="Clear" styleClass="btn-secondary" prefWidth="140" onAction="#handleClear"/>
++        <!-- Buttons -->
++        <HBox alignment="CENTER" spacing="12">
++            <Button fx:id="btnLogin" onAction="#onLoginClick" styleClass="btn-login" text="Login" />
++            <Button fx:id="btnClear" onAction="#onClearClick" styleClass="btn-clear" text="Clear" />
+         </HBox>
+ 
+-        <Label text="Default Login - admin / admin123" style="-fx-font-size: 11px; -fx-text-fill: #9CA3AF;">
+-            <VBox.margin><Insets top="10"/></VBox.margin>
+-        </Label>
++        <Label styleClass="default-login" text="Default Login - admin / admin123" />
++
+     </VBox>
+-</StackPane>
+\ No newline at end of file
++</AnchorPane>
+Index: src/main/java/com/retech/Main.java
+IDEA additional info:
+Subsystem: com.intellij.openapi.diff.impl.patch.BaseRevisionTextPatchEP
+<+>package com.retech;\r\n\r\nimport javafx.application.Application;\r\nimport javafx.fxml.FXMLLoader;\r\nimport javafx.scene.Scene;\r\nimport javafx.stage.Stage;\r\n\r\npublic class Main extends Application {\r\n    @Override\r\n    public void start(Stage stage) throws Exception {\r\n        FXMLLoader loader = new FXMLLoader(getClass().getResource(\"/view/LoginPage.fxml\"));\r\n        Scene scene = new Scene(loader.load(), 700, 500);\r\n\r\n        // CSS load කිරීම\r\n        scene.getStylesheets().add(getClass().getResource(\"/css/style.css\").toExternalForm());\r\n\r\n        stage.setTitle(\"ReTech - Login\");\r\n        stage.setScene(scene);\r\n        stage.show();\r\n    }\r\n\r\n    public static void main(String[] args) {\r\n        launch();\r\n    }\r\n}
+===================================================================
+diff --git a/src/main/java/com/retech/Main.java b/src/main/java/com/retech/Main.java
+--- a/src/main/java/com/retech/Main.java	(revision 8f52f17dc8b19a8a5cfd3d9877f152bc1a8a6acc)
++++ b/src/main/java/com/retech/Main.java	(date 1796221532763)
+@@ -8,11 +8,11 @@
+ public class Main extends Application {
+     @Override
+     public void start(Stage stage) throws Exception {
+-        FXMLLoader loader = new FXMLLoader(getClass().getResource("/view/LoginPage.fxml"));
++        FXMLLoader loader = new FXMLLoader(getClass().getResource("/view/Login.fxml"));
+         Scene scene = new Scene(loader.load(), 700, 500);
+ 
+         // CSS load කිරීම
+-        scene.getStylesheets().add(getClass().getResource("/css/style.css").toExternalForm());
++        scene.getStylesheets().add(getClass().getResource("/css/login.css").toExternalForm());
+ 
+         stage.setTitle("ReTech - Login");
+         stage.setScene(scene);
