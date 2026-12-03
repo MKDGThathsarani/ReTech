@@ -1,0 +1,113 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.chart.PieChart?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.shape.Circle?>
+<?import javafx.geometry.Insets?>
+
+<BorderPane xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="org.example.controllers.DashboardController" prefHeight="680.0" prefWidth="1050.0" style="-fx-background-color: #F2F4F7; -fx-font-family: 'Segoe UI';">
+
+    <!-- ============ SIDEBAR ============ -->
+    <left>
+        <VBox prefWidth="230.0" spacing="8.0" style="-fx-background-color: #0A2E62; -fx-background-radius: 0 14 14 0;">
+            <padding><Insets top="18" left="16" right="16" bottom="16" /></padding>
+
+            <ImageView fitHeight="58.0" fitWidth="198.0" preserveRatio="true">
+                <image><Image url="@/img/retech_sidebar_logo.png" /></image>
+            </ImageView>
+
+            <Pane prefHeight="12" />
+
+            <Button text="  ▦   Dashboard" maxWidth="Infinity" alignment="BASELINE_LEFT" style="-fx-background-color: #1478C8; -fx-text-fill: white; -fx-font-size: 14px; -fx-font-weight: bold; -fx-background-radius: 10; -fx-padding: 10 12;" />
+            <Button text="  ◉   Device Intake" maxWidth="Infinity" alignment="BASELINE_LEFT" style="-fx-background-color: transparent; -fx-text-fill: white; -fx-font-size: 14px; -fx-padding: 10 12;" />
+            <Button text="  ✕   Repair Management" maxWidth="Infinity" alignment="BASELINE_LEFT" style="-fx-background-color: transparent; -fx-text-fill: white; -fx-font-size: 14px; -fx-padding: 10 12;" />
+            <Button text="  ◈   Spare Parts" maxWidth="Infinity" alignment="BASELINE_LEFT" style="-fx-background-color: transparent; -fx-text-fill: white; -fx-font-size: 14px; -fx-padding: 10 12;" />
+            <Button text="  ⇄   Parts Allocation" maxWidth="Infinity" alignment="BASELINE_LEFT" style="-fx-background-color: transparent; -fx-text-fill: white; -fx-font-size: 14px; -fx-padding: 10 12;" />
+            <Button text="  ☰   Invoice &amp; Payment" maxWidth="Infinity" alignment="BASELINE_LEFT" style="-fx-background-color: transparent; -fx-text-fill: white; -fx-font-size: 14px; -fx-padding: 10 12;" />
+            <Button text="  ◷   Repair History" maxWidth="Infinity" alignment="BASELINE_LEFT" style="-fx-background-color: transparent; -fx-text-fill: white; -fx-font-size: 14px; -fx-padding: 10 12;" />
+            <Button text="  ▂   Reports" maxWidth="Infinity" alignment="BASELINE_LEFT" style="-fx-background-color: transparent; -fx-text-fill: white; -fx-font-size: 14px; -fx-padding: 10 12;" />
+            <Button text="  ▭   Logout" maxWidth="Infinity" alignment="BASELINE_LEFT" style="-fx-background-color: transparent; -fx-text-fill: white; -fx-font-size: 14px; -fx-padding: 10 12;" />
+
+            <Pane VBox.vgrow="ALWAYS" />
+            <Button text="  ↩   Logout" maxWidth="Infinity" alignment="BASELINE_LEFT" style="-fx-background-color: transparent; -fx-text-fill: white; -fx-font-size: 14px; -fx-padding: 10 12;" />
+        </VBox>
+    </left>
+
+    <!-- ============ MAIN ============ -->
+    <center>
+        <VBox spacing="16.0">
+            <padding><Insets top="18" left="20" right="20" bottom="12" /></padding>
+
+            <!-- Top Bar -->
+            <HBox alignment="CENTER_LEFT" spacing="10">
+                <Label text="Dashboard" style="-fx-font-size: 28px; -fx-font-weight: bold; -fx-text-fill: #0A2E62;" />
+                <Pane HBox.hgrow="ALWAYS" />
+                <StackPane><Circle radius="16" style="-fx-fill: #1478C8;" /><Label text="A" style="-fx-text-fill: white; -fx-font-weight: bold;" /></StackPane>
+                <VBox spacing="0"><Label text="Welcome Admin" style="-fx-font-weight: bold; -fx-font-size: 13px; -fx-text-fill: #0A2E62;" /><Label text="Admin • Online" style="-fx-font-size: 11px; -fx-text-fill: #777777;" /></VBox>
+            </HBox>
+
+            <!-- 4 Cards -->
+            <HBox spacing="14.0">
+                <VBox alignment="CENTER" prefWidth="185" spacing="2" style="-fx-background-color: white; -fx-background-radius: 12; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.08), 10, 0, 0, 2); -fx-padding: 14;">
+                    <Label text="👥" style="-fx-font-size: 18px; -fx-background-color: #E3F0FF; -fx-background-radius: 8; -fx-padding: 6 10;" />
+                    <Label text="Total Customers" style="-fx-font-size: 11px; -fx-text-fill: #555555;" />
+                    <Label text="128" style="-fx-font-size: 28px; -fx-font-weight: bold; -fx-text-fill: #0A2E62;" />
+                    <Label text="↑ +8 from last month" style="-fx-font-size: 11px; -fx-text-fill: #2E9E5B;" />
+                </VBox>
+                <VBox alignment="CENTER" prefWidth="185" spacing="2" style="-fx-background-color: white; -fx-background-radius: 12; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.08), 10, 0, 0, 2); -fx-padding: 14;">
+                    <Label text="🔧" style="-fx-font-size: 18px; -fx-background-color: #E3F0FF; -fx-background-radius: 8; -fx-padding: 6 10;" />
+                    <Label text="Active Repairs" style="-fx-font-size: 11px; -fx-text-fill: #555555;" />
+                    <Label text="24" style="-fx-font-size: 28px; -fx-font-weight: bold; -fx-text-fill: #0A2E62;" />
+                    <Label text="+3 in progress" style="-fx-font-size: 11px; -fx-text-fill: #E6A200;" />
+                </VBox>
+                <VBox alignment="CENTER" prefWidth="185" spacing="2" style="-fx-background-color: white; -fx-background-radius: 12; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.08), 10, 0, 0, 2); -fx-padding: 14;">
+                    <Label text="✓" style="-fx-font-size: 18px; -fx-background-color: #E3F0FF; -fx-background-radius: 8; -fx-padding: 6 10;" />
+                    <Label text="Ready for Collection" style="-fx-font-size: 11px; -fx-text-fill: #555555;" />
+                    <Label text="12" style="-fx-font-size: 28px; -fx-font-weight: bold; -fx-text-fill: #0A2E62;" />
+                    <Label text="Ready for pickup" style="-fx-font-size: 11px; -fx-text-fill: #2E9E5B;" />
+                </VBox>
+                <VBox alignment="CENTER" prefWidth="185" spacing="2" style="-fx-background-color: white; -fx-background-radius: 12; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.08), 10, 0, 0, 2); -fx-padding: 14;">
+                    <Label text="Rs" style="-fx-font-size: 13px; -fx-font-weight: bold; -fx-background-color: #E3F0FF; -fx-background-radius: 8; -fx-padding: 6 10;" />
+                    <Label text="Today Revenue" style="-fx-font-size: 11px; -fx-text-fill: #555555;" />
+                    <Label text="Rs. 45,500" style="-fx-font-size: 24px; -fx-font-weight: bold; -fx-text-fill: #0A2E62;" />
+                    <Label text="↑ +12% from yesterday" style="-fx-font-size: 11px; -fx-text-fill: #2E9E5B;" />
+                </VBox>
+            </HBox>
+
+            <!-- Bottom -->
+            <HBox spacing="16.0">
+                <!-- Recent Repairs -->
+                <VBox spacing="8.0" HBox.hgrow="ALWAYS">
+                    <Label text="Recent Repairs" style="-fx-font-size: 18px; -fx-font-weight: bold; -fx-text-fill: #0A2E62;" />
+                    <Label text="Latest 4 repair entries" style="-fx-font-size: 11px; -fx-text-fill: #888888;" />
+                    <TableView fx:id="tblRepairs" prefHeight="220" style="-fx-background-color: white; -fx-background-radius: 10;">
+                        <columns>
+                            <TableColumn fx:id="colId" text="Repair ID" prefWidth="90" />
+                            <TableColumn fx:id="colCustomer" text="Customer" prefWidth="130" />
+                            <TableColumn fx:id="colDevice" text="Device" prefWidth="130" />
+                            <TableColumn fx:id="colStatus" text="Status" prefWidth="110" />
+                        </columns>
+                    </TableView>
+                </VBox>
+
+                <!-- PieChart -->
+                <VBox spacing="8.0" prefWidth="280">
+                    <Label text="Repair Status Summary" style="-fx-font-size: 18px; -fx-font-weight: bold; -fx-text-fill: #0A2E62;" />
+                    <Label text="Overall status breakdown" style="-fx-font-size: 11px; -fx-text-fill: #888888;" />
+                    <PieChart fx:id="pieChart" prefHeight="180" style="-fx-legend-visible: false;" />
+                    <HBox spacing="18"><VBox spacing="4">
+                        <Label text="●  Completed (40%)" style="-fx-font-size: 12px; -fx-text-fill: #2E9E5B; -fx-font-weight: bold;" />
+                        <Label text="●  In Progress (35%)" style="-fx-font-size: 12px; -fx-text-fill: #1478C8; -fx-font-weight: bold;" />
+                        <Label text="●  Ready (15%)" style="-fx-font-size: 12px; -fx-text-fill: #E86A00; -fx-font-weight: bold;" />
+                    </VBox><VBox spacing="4">
+                        <Label text="●  Pending (10%)" style="-fx-font-size: 12px; -fx-text-fill: #E6A200; -fx-font-weight: bold;" />
+                    </VBox></HBox>
+                </VBox>
+            </HBox>
+
+            <HBox><Label text="© 2024 ReTech System • v1.0.0" style="-fx-font-size: 11px; -fx-text-fill: #999999;" /><Pane HBox.hgrow="ALWAYS" /><Label text="Last updated: 30 Oct 2024 02:15 PM" style="-fx-font-size: 11px; -fx-text-fill: #999999;" /></HBox>
+        </VBox>
+    </center>
+</BorderPane>
