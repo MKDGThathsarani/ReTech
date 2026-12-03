@@ -14,14 +14,14 @@
 <AnchorPane prefHeight="600.0" prefWidth="500.0" style="-fx-background-color: #DDE4E8;">
     <VBox alignment="TOP_CENTER" layoutX="40.0" layoutY="35.0" prefHeight="530.0" prefWidth="420.0" spacing="18.0" style="-fx-background-color: #FFFFFF; -fx-background-radius: 12; -fx-padding: 35 35 25 35; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.12), 15, 0, 0, 4);">
 
-        <!-- Logo - MEKA WITHARAI, wena ImageView ekak na -->
+        <!-- Logo -->
         <ImageView fitHeight="110.0" fitWidth="380.0" preserveRatio="true">
             <image>
                 <Image url="@../img/retech_logo.png" />
             </image>
         </ImageView>
 
-        <!-- Login Title - loku karapu eka -->
+        <!-- Login Title -->
         <Label text="Login" style="-fx-font-size: 36px; -fx-font-weight: bold; -fx-text-fill: #3A3A3A; -fx-padding: 5 0 5 0;">
             <font>
                 <Font name="System Bold" size="36.0" />
