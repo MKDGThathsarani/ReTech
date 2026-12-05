@@ -11,13 +11,15 @@
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.text.Font?>
 
-<AnchorPane prefHeight="600.0" prefWidth="500.0" style="-fx-background-color: #DDE4E8;">
-    <VBox alignment="TOP_CENTER" layoutX="40.0" layoutY="35.0" prefHeight="530.0" prefWidth="420.0" spacing="18.0" style="-fx-background-color: #FFFFFF; -fx-background-radius: 12; -fx-padding: 35 35 25 35; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.12), 15, 0, 0, 4);">
+<AnchorPane prefHeight="600.0" prefWidth="500.0" style="-fx-background-color: #DDE4E8;"
+            xmlns:fx="http://javafx.com/fxml/1" fx:controller="org.example.controllers.LoginController">
+    <VBox alignment="TOP_CENTER" layoutX="40.0" layoutY="35.0" prefHeight="530.0" prefWidth="420.0" spacing="18.0"
+          style="-fx-background-color: #FFFFFF; -fx-background-radius: 12; -fx-padding: 35 35 25 35; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.12), 15, 0, 0, 4);">
 
-        <!-- Logo -->
-        <ImageView fitHeight="110.0" fitWidth="380.0" preserveRatio="true">
+        <!-- Logo - MEKA WITHARAI, wena ImageView ekak na -->
+        <ImageView fitHeight="110.0" fitWidth="380.0">
             <image>
-                <Image url="@../img/retech_logo.png" />
+                <Image url="@../img/retech_logo.png" preserveRatio="true" />
             </image>
         </ImageView>
 
@@ -31,18 +33,18 @@
         <!-- Username -->
         <VBox spacing="7.0">
             <Label text="Username" style="-fx-font-size: 14px; -fx-text-fill: #333333;" />
-            <TextField promptText="Enter Username" prefHeight="42.0" style="-fx-background-color: #FFFFFF; -fx-border-color: #D1D1D1; -fx-border-radius: 4; -fx-background-radius: 4; -fx-font-size: 14px; -fx-prompt-text-fill: #8A8A8A; -fx-padding: 0 0 0 12;" />
+            <TextField promptText="Enter Username" fx:id="usernameField" prefHeight="42.0" style="-fx-background-color: #FFFFFF; -fx-border-color: #D1D1D1; -fx-border-radius: 4; -fx-background-radius: 4; -fx-font-size: 14px; -fx-prompt-text-fill: #8A8A8A; -fx-padding: 0 0 0 12;" />
         </VBox>
 
         <!-- Password -->
         <VBox spacing="7.0">
             <Label text="Password" style="-fx-font-size: 14px; -fx-text-fill: #333333;" />
-            <PasswordField promptText="Enter Password" prefHeight="42.0" style="-fx-background-color: #FFFFFF; -fx-border-color: #D1D1D1; -fx-border-radius: 4; -fx-background-radius: 4; -fx-font-size: 14px; -fx-prompt-text-fill: #8A8A8A; -fx-padding: 0 0 0 12;" />
+            <PasswordField promptText="Enter Password" fx:id="passwordField" prefHeight="42.0" style="-fx-background-color: #FFFFFF; -fx-border-color: #D1D1D1; -fx-border-radius: 4; -fx-background-radius: 4; -fx-font-size: 14px; -fx-prompt-text-fill: #8A8A8A; -fx-padding: 0 0 0 12;" />
         </VBox>
 
         <!-- Buttons -->
         <HBox spacing="14.0" style="-fx-padding: 10 0 0 0;">
-            <Button text="Login" prefHeight="42.0" prefWidth="170.0" style="-fx-background-color: #1478C8; -fx-text-fill: white; -fx-font-size: 17px; -fx-font-weight: bold; -fx-background-radius: 4; -fx-cursor: hand;" />
+            <Button text="Login" onAction="#handleLogin" prefHeight="42.0" prefWidth="170.0" style="-fx-background-color: #1478C8; -fx-text-fill: white; -fx-font-size: 17px; -fx-font-weight: bold; -fx-background-radius: 4; -fx-cursor: hand;" />
             <Button text="Clear" prefHeight="42.0" prefWidth="170.0" style="-fx-background-color: #E9E9E9; -fx-text-fill: #3A3A3A; -fx-font-size: 17px; -fx-font-weight: bold; -fx-background-radius: 4; -fx-border-color: #9A9A9A; -fx-border-radius: 4; -fx-cursor: hand;" />
         </HBox>
 
