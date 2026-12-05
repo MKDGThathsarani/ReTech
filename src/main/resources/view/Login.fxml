@@ -23,7 +23,7 @@
             </image>
         </ImageView>
 
-        <!-- Login Title - loku karapu eka -->
+        <!-- Login Title -->
         <Label text="Login" style="-fx-font-size: 36px; -fx-font-weight: bold; -fx-text-fill: #3A3A3A; -fx-padding: 5 0 5 0;">
             <font>
                 <Font name="System Bold" size="36.0" />
