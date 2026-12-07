@@ -9,7 +9,7 @@ import org.example.model.Customer;
 
 public class CustomerController {
 
-    @FXML private TextField txtId, txtName, txtEmail, txtPhone, txtAddress, txtSearch;
+    @FXML private TextField txtCustomerId, txtName, txtEmail, txtPhone, txtAddress, txtSearch;
     @FXML private TableView<Customer> tblCustomers;
     @FXML private TableColumn<Customer, String> colId, colName, colEmail, colPhone, colAddress;
 
@@ -25,7 +25,7 @@ public class CustomerController {
 
         tblCustomers.getSelectionModel().selectedItemProperty().addListener((obs, old, newVal) -> {
             if (newVal != null) {
-                txtId.setText(newVal.getCustomerId());
+                txtCustomerId.setText(newVal.getCustomerId());
                 txtName.setText(newVal.getName());
                 txtEmail.setText(newVal.getEmail());
                 txtPhone.setText(newVal.getPhone());
@@ -40,8 +40,8 @@ public class CustomerController {
     private void generateNewId() {
         // දැනට table එකේ තියෙන ගානට අනුව ID එකක් හදමු (CUST001, CUST002...)
         int count = dao.findAll().size();
-        txtId.setText("CUST" + String.format("%03d", count + 1));
-        txtId.setEditable(false);
+        txtCustomerId.setText("CUST" + String.format("%03d", count + 1));
+        txtCustomerId.setEditable(false);
     }
 
     private void loadTable() {
@@ -56,7 +56,7 @@ public class CustomerController {
         }
 
         Customer c = new Customer(
-                txtId.getText(), txtName.getText(), txtEmail.getText(),
+                txtCustomerId.getText(), txtName.getText(), txtEmail.getText(),
                 txtPhone.getText(), txtAddress.getText()
         );
 
