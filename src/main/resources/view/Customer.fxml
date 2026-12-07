@@ -1,0 +1,119 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
+
+<AnchorPane prefHeight="600.0" prefWidth="1000.0" style="-fx-background-color: #F2F4F7;" xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1" fx:controller="org.example.controllers.CustomerController">
+    <children>
+        <!-- ===== SIDEBAR ===== -->
+        <VBox prefHeight="600.0" prefWidth="230.0" spacing="8.0" style="-fx-background-color: #0A3567;">
+            <padding><Insets bottom="15.0" left="12.0" right="12.0" top="15.0" /></padding>
+            <children>
+                <ImageView fitHeight="60.0" fitWidth="200.0" preserveRatio="true">
+                    <image><Image url="@../img/retech_sidebar_logo.png" /></image>
+                </ImageView>
+                <Button fx:id="btnDashboard" maxWidth="Infinity" prefHeight="38.0" style="-fx-background-color: transparent; -fx-text-fill: white; -fx-alignment: CENTER_LEFT;" text="  ⌂  Dashboard" />
+                <Button fx:id="btnCustomers" maxWidth="Infinity" prefHeight="38.0" style="-fx-background-color: #1668B8; -fx-text-fill: white; -fx-background-radius: 6; -fx-alignment: CENTER_LEFT;" text="  👥  Customers">
+                    <font><Font name="System Bold" size="13.0" /></font>
+                </Button>
+                <Button fx:id="btnIntake" maxWidth="Infinity" prefHeight="38.0" style="-fx-background-color: transparent; -fx-text-fill: white; -fx-alignment: CENTER_LEFT;" text="  📋  Device Intake" />
+                <Button fx:id="btnRepair" maxWidth="Infinity" prefHeight="38.0" style="-fx-background-color: transparent; -fx-text-fill: white; -fx-alignment: CENTER_LEFT;" text="  🛠  Repair Management" />
+                <Button fx:id="btnSpareParts" maxWidth="Infinity" prefHeight="38.0" style="-fx-background-color: transparent; -fx-text-fill: white; -fx-alignment: CENTER_LEFT;" text="  📦  Spare Parts" />
+                <Button fx:id="btnPartsAlloc" maxWidth="Infinity" prefHeight="38.0" style="-fx-background-color: transparent; -fx-text-fill: white; -fx-alignment: CENTER_LEFT;" text="  ⇄  Parts Allocation" />
+                <Button fx:id="btnInvoice" maxWidth="Infinity" prefHeight="38.0" style="-fx-background-color: transparent; -fx-text-fill: white; -fx-alignment: CENTER_LEFT;" text="  🧾  Invoice &amp; Payment" />
+                <Button fx:id="btnHistory" maxWidth="Infinity" prefHeight="38.0" style="-fx-background-color: transparent; -fx-text-fill: white; -fx-alignment: CENTER_LEFT;" text="  🕒  Repair History" />
+                <Button fx:id="btnReports" maxWidth="Infinity" prefHeight="38.0" style="-fx-background-color: transparent; -fx-text-fill: white; -fx-alignment: CENTER_LEFT;" text="  📊  Reports" />
+                <HBox alignment="CENTER_LEFT" spacing="10.0" VBox.vgrow="ALWAYS">
+                    <children>
+                        <Label alignment="CENTER" prefHeight="32.0" prefWidth="32.0" style="-fx-background-color: white; -fx-text-fill: #0A3567; -fx-background-radius: 16;" text="AD"><font><Font name="System Bold" size="12.0" /></font></Label>
+                        <Label text="Admin User" style="-fx-text-fill: white;" />
+                        <Button fx:id="btnLogout" mnemonicParsing="false" style="-fx-background-color: transparent; -fx-text-fill: #9AB6D1;" text="Logout" />
+                    </children>
+                </HBox>
+            </children>
+        </VBox>
+
+        <!-- ===== MAIN ===== -->
+        <VBox layoutX="230.0" prefHeight="600.0" prefWidth="770.0" spacing="12.0">
+            <padding><Insets bottom="12.0" left="20.0" right="20.0" top="15.0" /></padding>
+            <children>
+                <Label text="Customer Management"><font><Font name="System Bold" size="28.0" /></font></Label>
+                <Label text="Manage customer details and contact information" style="-fx-text-fill: #555555;"><font><Font size="13.0" /></font></Label>
+
+                <!-- Form Card -->
+                <VBox spacing="12.0" style="-fx-background-color: white; -fx-background-radius: 8; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.08), 8, 0, 0, 1);">
+                    <padding><Insets bottom="15.0" left="18.0" right="18.0" top="15.0" /></padding>
+                    <children>
+                        <Label text="Customer Details"><font><Font name="System Bold" size="16.0" /></font></Label>
+                        <HBox spacing="12.0">
+                            <children>
+                                <VBox spacing="4.0" HBox.hgrow="ALWAYS"><children><Label text="Customer ID"><font><Font name="System Bold" size="12.0" /></font></Label><TextField fx:id="txtCustomerId" promptText="CUST001 (Auto)" prefHeight="36.0" editable="false" /></children></VBox>
+                                <VBox spacing="4.0" HBox.hgrow="ALWAYS"><children><Label text="Name"><font><Font name="System Bold" size="12.0" /></font></Label><TextField fx:id="txtName" promptText="Enter full name" prefHeight="36.0" /></children></VBox>
+                                <VBox spacing="4.0" HBox.hgrow="ALWAYS"><children><Label text="Email"><font><Font name="System Bold" size="12.0" /></font></Label><TextField fx:id="txtEmail" promptText="name@example.com" prefHeight="36.0" /></children></VBox>
+                            </children>
+                        </HBox>
+                        <HBox spacing="12.0">
+                            <children>
+                                <VBox spacing="4.0" prefWidth="230.0"><children><Label text="Phone"><font><Font name="System Bold" size="12.0" /></font></Label><TextField fx:id="txtPhone" promptText="+1 (555) 123-4567" prefHeight="36.0" /></children></VBox>
+                                <VBox spacing="4.0" HBox.hgrow="ALWAYS"><children><Label text="Address"><font><Font name="System Bold" size="12.0" /></font></Label><TextField fx:id="txtAddress" promptText="Enter full address..." prefHeight="36.0" /></children></VBox>
+                            </children>
+                        </HBox>
+                    </children>
+                </VBox>
+
+                <!-- Buttons -->
+                <HBox spacing="10.0">
+                    <children>
+                        <Button fx:id="btnAdd" onAction="#handleAdd" prefHeight="36.0" prefWidth="90.0" style="-fx-background-color: #1877D1; -fx-text-fill: white; -fx-background-radius: 6;" text="+ Add"><font><Font name="System Bold" size="13.0" /></font></Button>
+                        <Button fx:id="btnUpdate" onAction="#handleUpdate" prefHeight="36.0" prefWidth="100.0" style="-fx-background-color: #F39C12; -fx-text-fill: white; -fx-background-radius: 6;" text="✎ Update"><font><Font name="System Bold" size="13.0" /></font></Button>
+                        <Button fx:id="btnDelete" onAction="#handleDelete" prefHeight="36.0" prefWidth="100.0" style="-fx-background-color: #D32F2F; -fx-text-fill: white; -fx-background-radius: 6;" text="🗑 Delete"><font><Font name="System Bold" size="13.0" /></font></Button>
+                        <Button fx:id="btnClear" onAction="#handleClear" prefHeight="36.0" prefWidth="90.0" style="-fx-background-color: #6C757D; -fx-text-fill: white; -fx-background-radius: 6;" text="🧹 Clear"><font><Font name="System Bold" size="13.0" /></font></Button>
+                    </children>
+                </HBox>
+
+                <!-- Search -->
+                <HBox alignment="CENTER_LEFT" spacing="10.0">
+                    <children>
+                        <TextField fx:id="txtSearch" promptText="🔍  Search by ID, Name, Phone..." prefHeight="36.0" HBox.hgrow="ALWAYS" style="-fx-background-radius: 18; -fx-border-radius: 18;" />
+                        <Label fx:id="lblTotal" text="Total: 5 customers" style="-fx-text-fill: #555555;"><font><Font name="System Bold" size="12.0" /></font></Label>
+                    </children>
+                </HBox>
+
+                <!-- Table -->
+                <TableView fx:id="tblCustomers" prefHeight="190.0" prefWidth="730.0">
+                    <columns>
+                        <TableColumn fx:id="colId" prefWidth="90.0" text="Customer ID" />
+                        <TableColumn fx:id="colName" prefWidth="110.0" text="Name" />
+                        <TableColumn fx:id="colEmail" prefWidth="170.0" text="Email" />
+                        <TableColumn fx:id="colPhone" prefWidth="140.0" text="Phone" />
+                        <TableColumn fx:id="colAddress" prefWidth="220.0" text="Address" />
+                    </columns>
+                </TableView>
+
+                <!-- Footer -->
+                <HBox alignment="CENTER_LEFT">
+                    <children>
+                        <Label text="Showing 1-5 of 5 records" style="-fx-text-fill: #777777;"><font><Font size="11.0" /></font></Label>
+                        <HBox alignment="CENTER_RIGHT" HBox.hgrow="ALWAYS" spacing="8.0">
+                            <children>
+                                <Button text="Previous" style="-fx-background-color: #E3E6E9; -fx-background-radius: 6;" />
+                                <Label text="1 of 1" />
+                                <Button text="Next" style="-fx-background-color: #333333; -fx-text-fill: white; -fx-background-radius: 6;" />
+                            </children>
+                        </HBox>
+                    </children>
+                </HBox>
+            </children>
+        </VBox>
+    </children>
+</AnchorPane>

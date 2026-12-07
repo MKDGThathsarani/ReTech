@@ -17,5 +17,6 @@
 
         <!-- අපේ Models ටික මෙතනට add කරන්න ඕනේ -->
         <!-- <mapping class="org.example.model.Customer"/> -->
+        <mapping class="org.example.model.Customer"/>
     </session-factory>
 </hibernate-configuration>

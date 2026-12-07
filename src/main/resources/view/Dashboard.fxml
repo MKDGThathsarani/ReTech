@@ -30,6 +30,8 @@
 
             <Button text="  ▦   Dashboard" maxWidth="Infinity" alignment="BASELINE_LEFT"
                     style="-fx-background-color: #1478C8; -fx-text-fill: white; -fx-font-size: 14px; -fx-font-weight: bold; -fx-background-radius: 10; -fx-padding: 10 12;"/>
+            <Button text="  👥   Customers" maxWidth="Infinity" alignment="BASELINE_LEFT" onAction="#goToCustomers"
+                    style="-fx-background-color: transparent; -fx-text-fill: white; -fx-font-size: 14px; -fx-padding: 10 12; -fx-cursor: hand;"/>
             <Button text="  ◉   Device Intake" maxWidth="Infinity" alignment="BASELINE_LEFT"
                     style="-fx-background-color: transparent; -fx-text-fill: white; -fx-font-size: 14px; -fx-padding: 10 12;"/>
             <Button text="  ✕   Repair Management" maxWidth="Infinity" alignment="BASELINE_LEFT"
