@@ -16,10 +16,13 @@ public class Starter extends Application {
         // 2. Window (Stage) එකේ title එක දානවා
         primaryStage.setTitle("ReTech - Login");
 
-        // 3. Scene එක හදලා stage එකට set කරනවා
-        primaryStage.setScene(new Scene(root, 500, 600)); // පොඩි size එකක් දුන්නා හරියට පේන්න
+        // 3. Scene එක හදලා stage එකට set කරනවා (Size එක 700x600 ලෙස වෙනස් කළා)
+        primaryStage.setScene(new Scene(root, 700, 600));
 
-        // 4. Window එක පෙන්නනවා
+        // 4. Window එකේ size එක වෙනස් කරන්න බැරි වෙන්න (optional) - ඕන නම් මේක තියන්න
+        primaryStage.setResizable(false);
+
+        // 5. Window එක පෙන්නනවා
         primaryStage.show();
     }
 
