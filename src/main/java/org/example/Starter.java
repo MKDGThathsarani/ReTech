@@ -10,14 +10,16 @@ public class Starter extends Application {
 
     @Override
     public void start(Stage primaryStage) throws Exception {
-        // මෙතනදී අපි Login.fxml එක load කරනවා
+        // 1. Login.fxml එක load කරගන්නවා
         Parent root = FXMLLoader.load(getClass().getResource("/view/Login.fxml"));
 
-        // Scene එකක් හදලා, ඒකේ title එක දාලා, stage එකට set කරනවා
+        // 2. Window (Stage) එකේ title එක දානවා
         primaryStage.setTitle("ReTech - Login");
-        primaryStage.setScene(new Scene(root));
 
-        // අන්තිමට window එක පෙන්නනවා
+        // 3. Scene එක හදලා stage එකට set කරනවා
+        primaryStage.setScene(new Scene(root, 500, 600)); // පොඩි size එකක් දුන්නා හරියට පේන්න
+
+        // 4. Window එක පෙන්නනවා
         primaryStage.show();
     }
 
