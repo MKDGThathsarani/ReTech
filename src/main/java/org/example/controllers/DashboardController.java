@@ -10,7 +10,6 @@ public class DashboardController {
 
     private static final Logger logger = Logger.getLogger(DashboardController.class.getName());
 
-    // FXML එකේ තියෙන fx:id වලට හරියටම ගැලපෙන variables (තියෙන්නම ඕනේ)
     @FXML private TableView<?> tblRepairs;
     @FXML private TableColumn<?, ?> colId;
     @FXML private TableColumn<?, ?> colCustomer;
@@ -20,9 +19,6 @@ public class DashboardController {
 
     @FXML
     public void initialize() {
-        // මේක Dashboard එක load වෙද්දී auto run වෙනවා
         logger.info("Dashboard Loaded Successfully!");
-
-        // පසුව මෙතන අපි Database එකෙන් data අරගෙන table එකට සහ pie chart එකට දාමු.
     }
 }

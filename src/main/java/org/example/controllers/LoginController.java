@@ -35,7 +35,7 @@ public class LoginController {
                 dashboardStage.show();
 
             } catch (Exception e) {
-                logger.severe("Dashboard load error: " + e.getMessage());
+                logger.severe("Dashboard load error: " + e.getMessage()); // මේක දාන්න
                 Alert alert = new Alert(Alert.AlertType.ERROR);
                 alert.setTitle("Error");
                 alert.setContentText("Dashboard load වෙන්නේ නෑ: " + e.getMessage());
