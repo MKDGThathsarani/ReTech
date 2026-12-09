@@ -1,0 +1,128 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.*?>
+<?import javafx.geometry.Insets?>
+
+<BorderPane xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="org.example.controllers.SparePartsController"
+            prefWidth="1080" prefHeight="720" style="-fx-background-color: #F2F4F7;">
+
+    <!-- ============ LEFT SIDEBAR ============ -->
+    <left>
+        <VBox prefWidth="220" style="-fx-background-color: #0A3D7A; -fx-padding: 20 0 15 0;" spacing="5">
+            <HBox spacing="10" alignment="CENTER_LEFT" style="-fx-padding: 0 20 25 20;">
+                <Label text="🔧" style="-fx-font-size: 28px; -fx-text-fill: white; -fx-background-color: #1A5CB0; -fx-background-radius: 8; -fx-padding: 5 8 5 8;"/>
+                <VBox>
+                    <Label text="ReTech" style="-fx-font-size: 26px; -fx-font-weight: bold; -fx-text-fill: white;"/>
+                    <Label text="Electronic Device Repair &amp; Service Center" wrapping="true" style="-fx-font-size: 8px; -fx-text-fill: #A8C5E8;"/>
+                </VBox>
+            </HBox>
+
+            <VBox spacing="4" style="-fx-padding: 0 12 0 12;">
+                <Button text="📁  Dashboard" maxWidth="Infinity" alignment="CENTER_LEFT" onAction="#goToDashboard" style="-fx-background-color: transparent; -fx-text-fill: white; -fx-font-size: 13px; -fx-padding: 10 12 10 12;"/>
+                <Button text="👥  Customers" maxWidth="Infinity" alignment="CENTER_LEFT" onAction="#goToCustomers" style="-fx-background-color: transparent; -fx-text-fill: white; -fx-font-size: 13px; -fx-padding: 10 12 10 12;"/>
+                <Button text="📋  Device Intake" maxWidth="Infinity" alignment="CENTER_LEFT" onAction="#goToDeviceIntake" style="-fx-background-color: transparent; -fx-text-fill: white; -fx-font-size: 13px; -fx-padding: 10 12 10 12;"/>
+                <Button text="🔧  Repair Management" maxWidth="Infinity" alignment="CENTER_LEFT" onAction="#goToRepairManagement" style="-fx-background-color: transparent; -fx-text-fill: white; -fx-font-size: 13px; -fx-padding: 10 12 10 12;"/>
+                <Button text="📦  Spare Parts" maxWidth="Infinity" alignment="CENTER_LEFT" style="-fx-background-color: #3A7BD5; -fx-text-fill: white; -fx-font-size: 13px; -fx-font-weight: bold; -fx-padding: 10 12 10 12; -fx-background-radius: 6;"/>
+                <Button text="🧩  Parts Allocation" maxWidth="Infinity" alignment="CENTER_LEFT" onAction="#goToPartsAllocation" style="-fx-background-color: transparent; -fx-text-fill: white; -fx-font-size: 13px; -fx-padding: 10 12 10 12;"/>
+                <Button text="🧾  Invoice &amp; Payment" maxWidth="Infinity" alignment="CENTER_LEFT" onAction="#goToInvoice" style="-fx-background-color: transparent; -fx-text-fill: white; -fx-font-size: 13px; -fx-padding: 10 12 10 12;"/>
+                <Button text="🕒  Repair History" maxWidth="Infinity" alignment="CENTER_LEFT" onAction="#goToHistory" style="-fx-background-color: transparent; -fx-text-fill: white; -fx-font-size: 13px; -fx-padding: 10 12 10 12;"/>
+                <Button text="📊  Reports" maxWidth="Infinity" alignment="CENTER_LEFT" onAction="#goToReports" style="-fx-background-color: transparent; -fx-text-fill: white; -fx-font-size: 13px; -fx-padding: 10 12 10 12;"/>
+            </VBox>
+
+            <Region VBox.vgrow="ALWAYS"/>
+
+            <HBox spacing="10" alignment="CENTER_LEFT" style="-fx-padding: 15 15 5 15; -fx-border-color: #2A5A9A; -fx-border-width: 1 0 0 0;">
+                <Label text="AM" style="-fx-font-size: 12px; -fx-font-weight: bold; -fx-text-fill: white; -fx-background-color: #1A5CB0; -fx-background-radius: 20; -fx-padding: 8 8 8 8;"/>
+                <VBox>
+                    <Label text="Admin User" style="-fx-text-fill: white; -fx-font-size: 12px; -fx-font-weight: bold;"/>
+                    <Label text="Administrator" style="-fx-text-fill: #A8C5E8; -fx-font-size: 10px;"/>
+                </VBox>
+                <Label text="⚙" style="-fx-text-fill: white; -fx-font-size: 16px;"/>
+            </HBox>
+        </VBox>
+    </left>
+
+    <!-- ============ MAIN CONTENT ============ -->
+    <center>
+        <VBox spacing="15" style="-fx-padding: 25 30 20 30;">
+            <!-- Header -->
+            <HBox alignment="TOP_LEFT">
+                <VBox spacing="4" HBox.hgrow="ALWAYS">
+                    <Label text="Spare Parts Management" style="-fx-font-size: 26px; -fx-font-weight: bold; -fx-text-fill: #1A2A4A;"/>
+                    <Label text="Manage inventory of spare parts — add, update, restock, and monitor stock levels" style="-fx-font-size: 12px; -fx-text-fill: #6B7A90;"/>
+                </VBox>
+                <HBox spacing="12">
+                    <Label text="🔔" style="-fx-font-size: 18px; -fx-text-fill: #6B7A90;"/>
+                    <Label text="⚙" style="-fx-font-size: 18px; -fx-text-fill: #6B7A90;"/>
+                </HBox>
+            </HBox>
+
+            <!-- Part Details Card -->
+            <VBox spacing="14" style="-fx-background-color: white; -fx-background-radius: 10; -fx-padding: 18 22 18 22; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.08), 15, 0, 0, 2);">
+                <Label text="▦  Part Details" style="-fx-font-size: 14px; -fx-font-weight: bold; -fx-text-fill: #1E4A7A;"/>
+
+                <GridPane hgap="15" vgap="12">
+                    <columnConstraints>
+                        <ColumnConstraints percentWidth="20"/>
+                        <ColumnConstraints percentWidth="30"/>
+                        <ColumnConstraints percentWidth="20"/>
+                        <ColumnConstraints percentWidth="30"/>
+                    </columnConstraints>
+
+                    <!-- Row 1 -->
+                    <Label text="Part ID" GridPane.rowIndex="0" GridPane.columnIndex="0" style="-fx-font-weight: bold; -fx-font-size: 12px;"/>
+                    <Label text="Name" GridPane.rowIndex="0" GridPane.columnIndex="1" style="-fx-font-weight: bold; -fx-font-size: 12px;"/>
+                    <Label text="Category" GridPane.rowIndex="0" GridPane.columnIndex="2" style="-fx-font-weight: bold; -fx-font-size: 12px;"/>
+                    <Label text="Compatible Device" GridPane.rowIndex="0" GridPane.columnIndex="3" style="-fx-font-weight: bold; -fx-font-size: 12px;"/>
+
+                    <TextField fx:id="txtPartId" editable="false" GridPane.rowIndex="1" GridPane.columnIndex="0" style="-fx-background-color: #F5F5F5; -fx-background-radius: 5; -fx-border-color: #E0E0E0; -fx-border-radius: 5;"/>
+                    <TextField fx:id="txtName" promptText="e.g. 18650 Li-ion Battery" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+                    <ComboBox fx:id="cmbCategory" promptText="Battery" maxWidth="Infinity" GridPane.rowIndex="1" GridPane.columnIndex="2"/>
+                    <TextField fx:id="txtCompatible" promptText="e.g. Smartphone, Power Bank" GridPane.rowIndex="1" GridPane.columnIndex="3"/>
+
+                    <!-- Row 2 -->
+                    <Label text="Unit Price (LKR)" GridPane.rowIndex="2" GridPane.columnIndex="0" style="-fx-font-weight: bold; -fx-font-size: 12px;"/>
+                    <Label text="Stock Qty" GridPane.rowIndex="2" GridPane.columnIndex="1" style="-fx-font-weight: bold; -fx-font-size: 12px;"/>
+                    <Label text="Reorder Level" GridPane.rowIndex="2" GridPane.columnIndex="2" style="-fx-font-weight: bold; -fx-font-size: 12px;"/>
+
+                    <TextField fx:id="txtUnitPrice" GridPane.rowIndex="3" GridPane.columnIndex="0"/>
+                    <TextField fx:id="txtStockQty" GridPane.rowIndex="3" GridPane.columnIndex="1"/>
+                    <TextField fx:id="txtReorderLevel" GridPane.rowIndex="3" GridPane.columnIndex="2" GridPane.columnSpan="2"/>
+                </GridPane>
+
+                <!-- Buttons -->
+                <HBox spacing="10">
+                    <Button text="＋ Add" fx:id="btnAdd" onAction="#handleAdd" style="-fx-background-color: #2E7DFF; -fx-text-fill: white; -fx-font-weight: bold; -fx-padding: 7 18 7 18; -fx-background-radius: 6;"/>
+                    <Button text="✎ Update" fx:id="btnUpdate" onAction="#handleUpdate" style="-fx-background-color: #FF8C00; -fx-text-fill: white; -fx-font-weight: bold; -fx-padding: 7 18 7 18; -fx-background-radius: 6;"/>
+                    <Button text="🗑 Delete" fx:id="btnDelete" onAction="#handleDelete" style="-fx-background-color: #E53935; -fx-text-fill: white; -fx-font-weight: bold; -fx-padding: 7 18 7 18; -fx-background-radius: 6;"/>
+                    <Button text="↻ Restock" fx:id="btnRestock" onAction="#handleRestock" style="-fx-background-color: #2E9E5B; -fx-text-fill: white; -fx-font-weight: bold; -fx-padding: 7 18 7 18; -fx-background-radius: 6;"/>
+                    <Button text="↗ Clear" fx:id="btnClear" onAction="#handleClear" style="-fx-background-color: #9E9E9E; -fx-text-fill: white; -fx-font-weight: bold; -fx-padding: 7 18 7 18; -fx-background-radius: 6;"/>
+                </HBox>
+            </VBox>
+
+            <!-- Inventory Table Card -->
+            <VBox spacing="10" style="-fx-background-color: white; -fx-background-radius: 10; -fx-padding: 18 22 15 22; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.08), 15, 0, 0, 2);">
+                <HBox alignment="CENTER_LEFT">
+                    <Label text="▦  Spare Parts Inventory" HBox.hgrow="ALWAYS" style="-fx-font-size: 14px; -fx-font-weight: bold; -fx-text-fill: #1E4A7A;"/>
+                    <Label fx:id="lblTotal" text="Total Records: 0" style="-fx-font-size: 12px; -fx-text-fill: #6B7A90;"/>
+                </HBox>
+
+                <TableView prefHeight="200" fx:id="tblParts" style="-fx-border-color: #E0E0E0; -fx-border-radius: 6;">
+                    <columns>
+                        <TableColumn fx:id="colPartId" text="Part ID" prefWidth="90"/>
+                        <TableColumn fx:id="colName" text="Name" prefWidth="170"/>
+                        <TableColumn fx:id="colCategory" text="Category" prefWidth="90"/>
+                        <TableColumn fx:id="colCompatible" text="Compatible Device" prefWidth="130"/>
+                        <TableColumn fx:id="colPrice" text="Unit Price" prefWidth="80"/>
+                        <TableColumn fx:id="colStock" text="Stock Qty" prefWidth="70"/>
+                        <TableColumn fx:id="colReorder" text="Reorder Level" prefWidth="90"/>
+                    </columns>
+                </TableView>
+                <Label text="ⓘ  Highlighted rows indicate low stock (Stock Qty &lt; Reorder Level)" style="-fx-font-size: 11px; -fx-text-fill: #B23A3A;"/>
+            </VBox>
+        </VBox>
+    </center>
+</BorderPane>

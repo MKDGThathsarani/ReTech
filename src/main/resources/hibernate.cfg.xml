@@ -19,5 +19,6 @@
         <!-- <mapping class="org.example.model.Customer"/> -->
         <mapping class="org.example.model.Customer"/>
         <mapping class="org.example.model.Repair"/>
+        <mapping class="org.example.model.SparePart"/>
     </session-factory>
 </hibernate-configuration>
