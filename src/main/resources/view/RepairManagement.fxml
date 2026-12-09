@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.Font?>
+
+<BorderPane xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="org.example.controllers.RepairManagementController"
+            prefWidth="1080" prefHeight="720" style="-fx-background-color: #F2F4F7;">
+
+    <!-- Sidebar -->
+    <left>
+        <VBox prefWidth="220" style="-fx-background-color: #0A3D7A; -fx-padding: 20 0 15 0;" spacing="5">
+            <HBox spacing="10" alignment="CENTER_LEFT" style="-fx-padding: 0 20 25 20;">
+                <Label text="⚙" style="-fx-font-size: 28px; -fx-text-fill: white; -fx-background-color: #1A5CB0; -fx-background-radius: 8; -fx-padding: 5 8 5 8;"/>
+                <VBox>
+                    <Label text="ReTech" style="-fx-font-size: 26px; -fx-font-weight: bold; -fx-text-fill: white;"/>
+                    <Label text="Repair &amp; Service Center" style="-fx-font-size: 10px; -fx-text-fill: #A8C5E8;"/>
+                </VBox>
+            </HBox>
+            <VBox spacing="4" style="-fx-padding: 0 12 0 12;">
+                <Button text="📁  Dashboard" maxWidth="Infinity" alignment="CENTER_LEFT" style="-fx-background-color: transparent; -fx-text-fill: white; -fx-padding: 10 12;"/>
+                <Button text="👥  Customers" maxWidth="Infinity" alignment="CENTER_LEFT" style="-fx-background-color: transparent; -fx-text-fill: white; -fx-padding: 10 12;"/>
+                <Button text="📋  Device Intake" maxWidth="Infinity" alignment="CENTER_LEFT" style="-fx-background-color: transparent; -fx-text-fill: white; -fx-padding: 10 12;"/>
+                <Button text="🔧  Repair Management" maxWidth="Infinity" alignment="CENTER_LEFT" style="-fx-background-color: #3A7BD5; -fx-text-fill: white; -fx-font-weight: bold; -fx-padding: 10 12; -fx-background-radius: 6;"/>
+                <Button text="📦  Spare Parts" maxWidth="Infinity" alignment="CENTER_LEFT" style="-fx-background-color: transparent; -fx-text-fill: white; -fx-padding: 10 12;"/>
+                <Button text="🧩  Parts Allocation" maxWidth="Infinity" alignment="CENTER_LEFT" style="-fx-background-color: transparent; -fx-text-fill: white; -fx-padding: 10 12;"/>
+                <Button text="🧾  Invoice &amp; Payment" maxWidth="Infinity" alignment="CENTER_LEFT" style="-fx-background-color: transparent; -fx-text-fill: white; -fx-padding: 10 12;"/>
+                <Button text="🕒  Repair History" maxWidth="Infinity" alignment="CENTER_LEFT" style="-fx-background-color: transparent; -fx-text-fill: white; -fx-padding: 10 12;"/>
+                <Button text="📊  Reports" maxWidth="Infinity" alignment="CENTER_LEFT" style="-fx-background-color: transparent; -fx-text-fill: white; -fx-padding: 10 12;"/>
+            </VBox>
+        </VBox>
+    </left>
+
+    <!-- Main Content -->
+    <center>
+        <VBox spacing="15" style="-fx-padding: 25 30 20 30;">
+            <Label text="Repair Management" style="-fx-font-size: 26px; -fx-font-weight: bold; -fx-text-fill: #1A2A4A;"/>
+
+            <HBox spacing="15" alignment="CENTER_LEFT">
+                <Label text="Filter by Status:" style="-fx-font-weight: bold;"/>
+                <ComboBox fx:id="cmbFilter" prefWidth="180"/>
+                <TextField fx:id="txtSearch" promptText="Search by ID or Customer..." prefWidth="300"/>
+            </HBox>
+
+            <TableView fx:id="tblRepairs" prefHeight="400">
+                <columns>
+                    <TableColumn fx:id="colId" text="Repair ID" prefWidth="120"/>
+                    <TableColumn fx:id="colCustomer" text="Customer" prefWidth="150"/>
+                    <TableColumn fx:id="colDevice" text="Device" prefWidth="150"/>
+                    <TableColumn fx:id="colStatus" text="Status" prefWidth="120"/>
+                    <TableColumn fx:id="colTechnician" text="Technician" prefWidth="150"/>
+                </columns>
+            </TableView>
+
+            <!-- Details Update Panel -->
+            <TitledPane text="Update Repair Details" expanded="true">
+                <GridPane hgap="10" vgap="10">
+                    <padding><Insets top="10" left="10" right="10" bottom="10"/></padding>
+                    <Label text="Diagnosis:" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+                    <TextArea fx:id="txtDiagnosis" prefRowCount="2" GridPane.rowIndex="1" GridPane.columnIndex="0" prefWidth="350"/>
+
+                    <Label text="Service Charge:" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+                    <TextField fx:id="txtCharge" GridPane.rowIndex="1" GridPane.columnIndex="1" prefWidth="150"/>
+
+                    <Label text="Status:" GridPane.rowIndex="0" GridPane.columnIndex="2"/>
+                    <ComboBox fx:id="cmbStatus" GridPane.rowIndex="1" GridPane.columnIndex="2" prefWidth="150"/>
+
+                    <Button text="Update Status" onAction="#handleUpdate" GridPane.rowIndex="2" GridPane.columnIndex="0" GridPane.columnSpan="3"
+                            style="-fx-background-color: #1877D1; -fx-text-fill: white; -fx-font-weight: bold; -fx-padding: 8 20;"/>
+                </GridPane>
+            </TitledPane>
+        </VBox>
+    </center>
+</BorderPane>
