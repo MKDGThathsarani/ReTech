@@ -1,0 +1,134 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.*?>
+<?import javafx.geometry.Insets?>
+
+<BorderPane xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="org.example.controllers.DeviceIntakeController"
+            prefWidth="1080" prefHeight="720" style="-fx-background-color: #F2F4F7;">
+
+    <!-- ============ LEFT SIDEBAR ============ -->
+    <left>
+        <VBox prefWidth="220" style="-fx-background-color: #0A3D7A; -fx-padding: 20 0 15 0;" spacing="5">
+            <!-- Logo -->
+            <HBox spacing="10" alignment="CENTER_LEFT" style="-fx-padding: 0 20 25 20;">
+                <Label text="⚙" style="-fx-font-size: 28px; -fx-text-fill: white; -fx-background-color: #1A5CB0; -fx-background-radius: 8; -fx-padding: 5 8 5 8;"/>
+                <VBox>
+                    <Label text="ReTech" style="-fx-font-size: 26px; -fx-font-weight: bold; -fx-text-fill: white;"/>
+                    <Label text="Repair &amp; Service Center" style="-fx-font-size: 10px; -fx-text-fill: #A8C5E8;"/>
+                </VBox>
+            </HBox>
+
+            <!-- Menu Items -->
+            <VBox spacing="4" style="-fx-padding: 0 12 0 12;">
+                <Button text="📁  Dashboard" maxWidth="Infinity" alignment="CENTER_LEFT" onAction="#goToDashboard" style="-fx-background-color: transparent; -fx-text-fill: white; -fx-font-size: 13px; -fx-padding: 10 12 10 12;"/>
+                <Button text="👥  Customers" maxWidth="Infinity" alignment="CENTER_LEFT" onAction="#goToCustomers" style="-fx-background-color: transparent; -fx-text-fill: white; -fx-font-size: 13px; -fx-padding: 10 12 10 12;"/>
+                <Button text="📋  Device Intake" maxWidth="Infinity" alignment="CENTER_LEFT" style="-fx-background-color: #3A7BD5; -fx-text-fill: white; -fx-font-size: 13px; -fx-font-weight: bold; -fx-padding: 10 12 10 12; -fx-background-radius: 6;"/>
+                <Button text="🔧  Repair Management" maxWidth="Infinity" alignment="CENTER_LEFT" style="-fx-background-color: transparent; -fx-text-fill: white; -fx-font-size: 13px; -fx-padding: 10 12 10 12;"/>
+                <Button text="📦  Spare Parts" maxWidth="Infinity" alignment="CENTER_LEFT" style="-fx-background-color: transparent; -fx-text-fill: white; -fx-font-size: 13px; -fx-padding: 10 12 10 12;"/>
+                <Button text="🧩  Parts Allocation" maxWidth="Infinity" alignment="CENTER_LEFT" style="-fx-background-color: transparent; -fx-text-fill: white; -fx-font-size: 13px; -fx-padding: 10 12 10 12;"/>
+                <Button text="🧾  Invoice &amp; Payment" maxWidth="Infinity" alignment="CENTER_LEFT" style="-fx-background-color: transparent; -fx-text-fill: white; -fx-font-size: 13px; -fx-padding: 10 12 10 12;"/>
+                <Button text="🕒  Repair History" maxWidth="Infinity" alignment="CENTER_LEFT" style="-fx-background-color: transparent; -fx-text-fill: white; -fx-font-size: 13px; -fx-padding: 10 12 10 12;"/>
+                <Button text="📊  Reports" maxWidth="Infinity" alignment="CENTER_LEFT" style="-fx-background-color: transparent; -fx-text-fill: white; -fx-font-size: 13px; -fx-padding: 10 12 10 12;"/>
+            </VBox>
+
+            <Region VBox.vgrow="ALWAYS"/>
+
+            <!-- Admin User -->
+            <HBox spacing="10" alignment="CENTER_LEFT" style="-fx-padding: 15 15 5 15; -fx-border-color: #2A5A9A; -fx-border-width: 1 0 0 0;">
+                <Label text="AD" style="-fx-font-size: 12px; -fx-font-weight: bold; -fx-text-fill: white; -fx-background-color: #1A3A5E; -fx-background-radius: 20; -fx-padding: 8 8 8 8;"/>
+                <VBox>
+                    <Label text="Admin User" style="-fx-text-fill: white; -fx-font-size: 12px; -fx-font-weight: bold;"/>
+                    <Label text="Administrator" style="-fx-text-fill: #A8C5E8; -fx-font-size: 10px;"/>
+                </VBox>
+                <Label text="⚙" style="-fx-text-fill: white; -fx-font-size: 16px;"/>
+            </HBox>
+        </VBox>
+    </left>
+
+    <!-- ============ MAIN CONTENT ============ -->
+    <center>
+        <VBox spacing="15" style="-fx-padding: 25 30 20 30;">
+            <VBox spacing="4">
+                <Label text="Device Intake / Repair Registration" style="-fx-font-size: 26px; -fx-font-weight: bold; -fx-text-fill: #1A2A4A;"/>
+                <Label text="Register a new device repair request for customer intake and service tracking" style="-fx-font-size: 12px; -fx-text-fill: #6B7A90;"/>
+            </VBox>
+
+            <!-- White Card -->
+            <VBox spacing="18" style="-fx-background-color: white; -fx-background-radius: 10; -fx-padding: 20 25 20 25; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.08), 15, 0, 0, 2);">
+                <Label text="Repair Details" style="-fx-font-size: 14px; -fx-font-weight: bold; -fx-text-fill: #1E4A7A;"/>
+
+                <GridPane hgap="20" vgap="12">
+                    <columnConstraints>
+                        <ColumnConstraints percentWidth="50"/>
+                        <ColumnConstraints percentWidth="50"/>
+                    </columnConstraints>
+
+                    <!-- Row 1 -->
+                    <VBox spacing="4" GridPane.rowIndex="0" GridPane.columnIndex="0">
+                        <Label text="Repair ID" style="-fx-font-weight: bold; -fx-font-size: 12px;"/>
+                        <TextField fx:id="txtRepairId" editable="false" style="-fx-background-color: #F5F5F5; -fx-background-radius: 5; -fx-border-color: #E0E0E0; -fx-border-radius: 5;"/>
+                    </VBox>
+                    <VBox spacing="4" GridPane.rowIndex="0" GridPane.columnIndex="1">
+                        <Label text="Customer" style="-fx-font-weight: bold; -fx-font-size: 12px;"/>
+                        <ComboBox fx:id="cmbCustomer" promptText="Select customer..." maxWidth="Infinity" prefWidth="300"/>
+                    </VBox>
+
+                    <!-- Row 2 -->
+                    <VBox spacing="4" GridPane.rowIndex="1" GridPane.columnIndex="0">
+                        <Label text="Device Type" style="-fx-font-weight: bold; -fx-font-size: 12px;"/>
+                        <ComboBox fx:id="cmbDeviceType" promptText="Select device type..." maxWidth="Infinity" prefWidth="300"/>
+                    </VBox>
+                    <VBox spacing="4" GridPane.rowIndex="1" GridPane.columnIndex="1">
+                        <Label text="Brand" style="-fx-font-weight: bold; -fx-font-size: 12px;"/>
+                        <TextField fx:id="txtBrand" promptText="e.g. Samsung"/>
+                    </VBox>
+
+                    <!-- Row 3 -->
+                    <VBox spacing="4" GridPane.rowIndex="2" GridPane.columnIndex="0">
+                        <Label text="Model" style="-fx-font-weight: bold; -fx-font-size: 12px;"/>
+                        <TextField fx:id="txtModel" promptText="e.g. Galaxy S23"/>
+                    </VBox>
+                    <VBox spacing="4" GridPane.rowIndex="2" GridPane.columnIndex="1">
+                        <Label text="Serial Number" style="-fx-font-weight: bold; -fx-font-size: 12px;"/>
+                        <TextField fx:id="txtSerial" promptText="e.g. SN1234XYZ"/>
+                    </VBox>
+
+                    <!-- Row 4 -->
+                    <VBox spacing="4" GridPane.rowIndex="3" GridPane.columnIndex="0">
+                        <Label text="Received Date" style="-fx-font-weight: bold; -fx-font-size: 12px;"/>
+                        <DatePicker fx:id="dpReceived" maxWidth="Infinity" prefWidth="300"/>
+                    </VBox>
+                    <VBox spacing="4" GridPane.rowIndex="3" GridPane.columnIndex="1">
+                        <Label text="Estimated Date" style="-fx-font-weight: bold; -fx-font-size: 12px;"/>
+                        <DatePicker fx:id="dpEstimated" maxWidth="Infinity" prefWidth="300"/>
+                    </VBox>
+
+                    <!-- Row 5 -->
+                    <VBox spacing="4" GridPane.rowIndex="4" GridPane.columnIndex="0">
+                        <Label text="Technician" style="-fx-font-weight: bold; -fx-font-size: 12px;"/>
+                        <ComboBox fx:id="cmbTechnician" promptText="Assign technician..." maxWidth="Infinity" prefWidth="300"/>
+                    </VBox>
+                    <VBox spacing="4" GridPane.rowIndex="4" GridPane.columnIndex="1">
+                        <Label text="Estimated Charge (LKR)" style="-fx-font-weight: bold; -fx-font-size: 12px;"/>
+                        <TextField fx:id="txtCharge" promptText="Rs. 120.00"/>
+                    </VBox>
+                </GridPane>
+
+                <!-- Fault Description -->
+                <VBox spacing="4">
+                    <Label text="Fault Description" style="-fx-font-weight: bold; -fx-font-size: 12px;"/>
+                    <TextArea fx:id="txtFault" prefHeight="75" style="-fx-background-radius: 5; -fx-border-color: #E0E0E0; -fx-border-radius: 5;"/>
+                </VBox>
+
+                <!-- Buttons -->
+                <HBox spacing="10" alignment="CENTER_RIGHT">
+                    <Button text="🧹  Clear" fx:id="btnClear" onAction="#handleClear" style="-fx-background-color: #F0F0F0; -fx-text-fill: #333; -fx-font-weight: bold; -fx-padding: 8 20 8 20; -fx-background-radius: 6; -fx-border-color: #D0D0D0; -fx-border-radius: 6;"/>
+                    <Button text="Register Repair  ✓" fx:id="btnRegister" onAction="#handleRegister" style="-fx-background-color: #1A6BE0; -fx-text-fill: white; -fx-font-weight: bold; -fx-padding: 8 20 8 20; -fx-background-radius: 6;"/>
+                </HBox>
+            </VBox>
+        </VBox>
+    </center>
+</BorderPane>
