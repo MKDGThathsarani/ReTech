@@ -49,6 +49,8 @@ public class DeviceIntakeController {
         try (Session session = HibernateUtil.getSessionFactory().openSession()) {
             Long count = session.createQuery("select count(*) from Repair", Long.class).uniqueResult();
             txtRepairId.setText("REP-" + (count + 1));
+        } catch (Exception e) {
+            e.printStackTrace();
         }
     }
 
