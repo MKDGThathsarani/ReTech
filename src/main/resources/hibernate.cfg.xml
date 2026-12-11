@@ -20,5 +20,6 @@
         <mapping class="org.example.model.Customer"/>
         <mapping class="org.example.model.Repair"/>
         <mapping class="org.example.model.SparePart"/>
+        <mapping class="org.example.model.Invoice"/>
     </session-factory>
 </hibernate-configuration>
