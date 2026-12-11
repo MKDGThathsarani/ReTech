@@ -1,0 +1,151 @@
+package org.example.controllers;
+
+import javafx.beans.property.SimpleIntegerProperty;
+import javafx.beans.property.SimpleObjectProperty;
+import javafx.beans.property.SimpleStringProperty;
+import javafx.collections.FXCollections;
+import javafx.collections.ObservableList;
+import javafx.fxml.FXML;
+import javafx.scene.control.*;
+import org.example.dao.RepairDAO;
+import org.example.dao.SparePartDAO;
+import org.example.model.Repair;
+import org.example.model.RepairPart;
+import org.example.model.SparePart;
+import org.example.service.PartsAllocationService;
+
+import java.math.BigDecimal;
+import java.util.List;
+
+public class PartsAllocationController {
+
+    @FXML private ComboBox<Repair> cmbRepair;
+    @FXML private ComboBox<SparePart> cmbPart;
+    @FXML private TextField txtQty;
+    @FXML private Label lblTotalCost;
+    @FXML private TableView<RepairPart> tblAllocations;
+    @FXML private TableColumn<RepairPart, String> colPart;
+    @FXML private TableColumn<RepairPart, Integer> colQty;
+    @FXML private TableColumn<RepairPart, BigDecimal> colPrice, colLineTotal;
+    @FXML private TableColumn<RepairPart, Void> colAction;
+
+    private final RepairDAO repairDAO = new RepairDAO();
+    private final SparePartDAO partDAO = new SparePartDAO();
+    private final PartsAllocationService allocationService = new PartsAllocationService();
+
+    private final ObservableList<RepairPart> currentAllocations = FXCollections.observableArrayList();
+
+    @FXML
+    public void initialize() {
+        // Combo Boxes load කිරීම
+        cmbRepair.setItems(FXCollections.observableArrayList(repairDAO.findAll()));
+        cmbPart.setItems(FXCollections.observableArrayList(partDAO.findAll()));
+
+        // Table Columns Setup
+        colPart.setCellValueFactory(c -> new SimpleStringProperty(c.getValue().getPartId()));
+        colQty.setCellValueFactory(c -> new SimpleIntegerProperty(c.getValue().getQty()).asObject());
+        colPrice.setCellValueFactory(c -> new SimpleObjectProperty<>(c.getValue().getUnitPriceAtAlloc()));
+        colLineTotal.setCellValueFactory(c -> new SimpleObjectProperty<>(c.getValue().getLineTotal()));
+
+        // Remove Button per row
+        colAction.setCellFactory(col -> new TableCell<>() {
+            final Button btn = new Button("Remove");
+            {
+                btn.setStyle("-fx-background-color: #E53935; -fx-text-fill: white; -fx-background-radius: 4;");
+                btn.setOnAction(e -> {
+                    currentAllocations.remove(getTableRow().getItem());
+                    updateTotal();
+                });
+            }
+            @Override
+            protected void updateItem(Void item, boolean empty) {
+                super.updateItem(item, empty);
+                setGraphic(empty ? null : btn);
+            }
+        });
+
+        tblAllocations.setItems(currentAllocations);
+    }
+
+    @FXML
+    private void handleAddPart() {
+        SparePart part = cmbPart.getValue();
+        if (part == null) {
+            showAlert("Error", "Select a part first!");
+            return;
+        }
+
+        try {
+            int qty = Integer.parseInt(txtQty.getText());
+            if (qty <= 0) throw new NumberFormatException();
+
+            // අලුත් RepairPart එකක් හදලා list එකට එකතු කිරීම
+            RepairPart rp = new RepairPart(null, part.getPartId(), qty, part.getUnitPrice());
+            currentAllocations.add(rp);
+            updateTotal();
+
+        } catch (NumberFormatException e) {
+            showAlert("Error", "Enter a valid quantity!");
+        }
+    }
+
+    private void updateTotal() {
+        BigDecimal total = currentAllocations.stream()
+                .map(RepairPart::getLineTotal)
+                .reduce(BigDecimal.ZERO, BigDecimal::add);
+        lblTotalCost.setText("Rs. " + total.setScale(2));
+    }
+
+    @FXML
+    private void handleConfirm() {
+        Repair selectedRepair = cmbRepair.getValue();
+        if (selectedRepair == null) {
+            showAlert("Error", "Select a repair job first!");
+            return;
+        }
+        if (currentAllocations.isEmpty()) {
+            showAlert("Error", "No parts allocated!");
+            return;
+        }
+
+        try {
+            // හැම allocation එකකටම Repair ID එක set කිරීම
+            for (RepairPart rp : currentAllocations) {
+                rp.setRepairId(selectedRepair.getRepairId());
+            }
+
+            allocationService.confirmAllocation(currentAllocations);
+            showAlert("Success", "Parts allocated successfully!");
+            handleClear();
+
+        } catch (Exception e) {
+            showAlert("Error", e.getMessage());
+        }
+    }
+
+    @FXML
+    private void handleClear() {
+        currentAllocations.clear();
+        cmbRepair.getSelectionModel().clearSelection();
+        cmbPart.getSelectionModel().clearSelection();
+        txtQty.setText("1");
+        updateTotal();
+    }
+
+    private void showAlert(String title, String message) {
+        Alert alert = new Alert(Alert.AlertType.INFORMATION);
+        alert.setTitle(title);
+        alert.setContentText(message);
+        alert.showAndWait();
+    }
+
+    // Navigation Placeholders
+    @FXML private void goToDashboard() {}
+    @FXML private void goToCustomers() {}
+    @FXML private void goToDeviceIntake() {}
+    @FXML private void goToRepairManagement() {}
+    @FXML private void goToSpareParts() {}
+    @FXML private void goToInvoice() {}
+    @FXML private void goToHistory() {}
+    @FXML private void goToReports() {}
+}
