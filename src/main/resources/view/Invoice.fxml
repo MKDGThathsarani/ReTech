@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.*?>
+<?import javafx.geometry.Insets?>
+
+<BorderPane xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="org.example.controllers.InvoiceController"
+            prefWidth="1080" prefHeight="720" style="-fx-background-color: #F2F4F7;">
+
+    <!-- ============ LEFT SIDEBAR ============ -->
+    <left>
+        <VBox prefWidth="220" style="-fx-background-color: #0A3D7A; -fx-padding: 20 0 15 0;" spacing="5">
+            <HBox spacing="10" alignment="CENTER_LEFT" style="-fx-padding: 0 20 25 20;">
+                <Label text="🔧" style="-fx-font-size: 28px; -fx-text-fill: white; -fx-background-color: #1A5CB0; -fx-background-radius: 8; -fx-padding: 5 8 5 8;"/>
+                <VBox>
+                    <Label text="ReTech" style="-fx-font-size: 26px; -fx-font-weight: bold; -fx-text-fill: white;"/>
+                    <Label text="Electronic Device Repair &amp; Service Center" wrapping="true" style="-fx-font-size: 8px; -fx-text-fill: #A8C5E8;"/>
+                </VBox>
+            </HBox>
+
+            <VBox spacing="4" style="-fx-padding: 0 12 0 12;">
+                <Button text="📁  Dashboard" maxWidth="Infinity" alignment="CENTER_LEFT" style="-fx-background-color: transparent; -fx-text-fill: white; -fx-font-size: 13px; -fx-padding: 10 12;"/>
+                <Button text="👥  Customers" maxWidth="Infinity" alignment="CENTER_LEFT" style="-fx-background-color: transparent; -fx-text-fill: white; -fx-font-size: 13px; -fx-padding: 10 12;"/>
+                <Button text="📋  Device Intake" maxWidth="Infinity" alignment="CENTER_LEFT" style="-fx-background-color: transparent; -fx-text-fill: white; -fx-font-size: 13px; -fx-padding: 10 12;"/>
+                <Button text="🔧  Repair Management" maxWidth="Infinity" alignment="CENTER_LEFT" style="-fx-background-color: transparent; -fx-text-fill: white; -fx-font-size: 13px; -fx-padding: 10 12;"/>
+                <Button text="📦  Spare Parts" maxWidth="Infinity" alignment="CENTER_LEFT" style="-fx-background-color: transparent; -fx-text-fill: white; -fx-font-size: 13px; -fx-padding: 10 12;"/>
+                <Button text="🧩  Parts Allocation" maxWidth="Infinity" alignment="CENTER_LEFT" style="-fx-background-color: transparent; -fx-text-fill: white; -fx-font-size: 13px; -fx-padding: 10 12;"/>
+                <Button text="🧾  Invoice &amp; Payment" maxWidth="Infinity" alignment="CENTER_LEFT" style="-fx-background-color: #3A7BD5; -fx-text-fill: white; -fx-font-size: 13px; -fx-font-weight: bold; -fx-padding: 10 12; -fx-background-radius: 6;"/>
+                <Button text="🕒  Repair History" maxWidth="Infinity" alignment="CENTER_LEFT" style="-fx-background-color: transparent; -fx-text-fill: white; -fx-font-size: 13px; -fx-padding: 10 12;"/>
+                <Button text="📊  Reports" maxWidth="Infinity" alignment="CENTER_LEFT" style="-fx-background-color: transparent; -fx-text-fill: white; -fx-font-size: 13px; -fx-padding: 10 12;"/>
+            </VBox>
+        </VBox>
+    </left>
+
+    <!-- ============ MAIN CONTENT ============ -->
+    <center>
+        <VBox spacing="15" style="-fx-padding: 25 30 20 30;">
+            <Label text="Invoice &amp; Payment" style="-fx-font-size: 26px; -fx-font-weight: bold; -fx-text-fill: #1A2A4A;"/>
+
+            <HBox spacing="20" VBox.vgrow="ALWAYS">
+                <!-- Left Column: Selection & Payment -->
+                <VBox spacing="15" prefWidth="350">
+                    <!-- Repair Selection -->
+                    <VBox spacing="10" style="-fx-background-color: white; -fx-background-radius: 10; -fx-padding: 15; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.08), 10, 0, 0, 2);">
+                        <Label text="Select Repair" style="-fx-font-weight: bold; -fx-text-fill: #1E4A7A;"/>
+                        <ComboBox fx:id="cmbRepair" maxWidth="Infinity" promptText="Choose a repair..."/>
+                    </VBox>
+
+                    <!-- Payment Area -->
+                    <VBox spacing="10" style="-fx-background-color: white; -fx-background-radius: 10; -fx-padding: 15; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.08), 10, 0, 0, 2);">
+                        <Label text="Payment Details" style="-fx-font-weight: bold; -fx-text-fill: #1E4A7A;"/>
+
+                        <Label text="Service Charge (Rs.):"/>
+                        <TextField fx:id="txtServiceCharge" text="0.00"/>
+
+                        <Label text="Amount Paid (Rs.):"/>
+                        <TextField fx:id="txtAmountPaid" text="0.00"/>
+
+                        <Label text="Payment Method:"/>
+                        <HBox spacing="15">
+                            <RadioButton fx:id="rbCash" text="Cash" selected="true"/>
+                            <RadioButton fx:id="rbCard" text="Card"/>
+                        </HBox>
+
+                        <Button text="Calculate &amp; Save Invoice" onAction="#handleSaveInvoice"
+                                style="-fx-background-color: #2E9E5B; -fx-text-fill: white; -fx-font-weight: bold; -fx-padding: 10; -fx-background-radius: 6;"/>
+                    </VBox>
+                </VBox>
+
+                <!-- Right Column: Invoice Preview -->
+                <VBox spacing="10" style="-fx-background-color: white; -fx-background-radius: 10; -fx-padding: 20; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.08), 10, 0, 0, 2);" HBox.hgrow="ALWAYS">
+                    <Label text="Invoice Preview" style="-fx-font-size: 18px; -fx-font-weight: bold; -fx-text-fill: #1E4A7A;"/>
+
+                    <GridPane hgap="10" vgap="10">
+                        <Label text="Parts Total:" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+                        <Label fx:id="lblPartsTotal" text="Rs. 0.00" GridPane.rowIndex="0" GridPane.columnIndex="1" style="-fx-font-weight: bold;"/>
+
+                        <Label text="Service Charge:" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+                        <Label fx:id="lblServiceCharge" text="Rs. 0.00" GridPane.rowIndex="1" GridPane.columnIndex="1" style="-fx-font-weight: bold;"/>
+
+                        <Label text="Grand Total:" GridPane.rowIndex="2" GridPane.columnIndex="0" style="-fx-font-size: 16px; -fx-font-weight: bold;"/>
+                        <Label fx:id="lblGrandTotal" text="Rs. 0.00" GridPane.rowIndex="2" GridPane.columnIndex="1" style="-fx-font-size: 16px; -fx-font-weight: bold; -fx-text-fill: #1E4A7A;"/>
+
+                        <Label text="Change Amount:" GridPane.rowIndex="3" GridPane.columnIndex="0"/>
+                        <Label fx:id="lblChange" text="Rs. 0.00" GridPane.rowIndex="3" GridPane.columnIndex="1"/>
+                    </GridPane>
+
+                    <Separator/>
+
+                    <Label fx:id="lblMessage" text="" style="-fx-text-fill: #2E9E5B; -fx-font-weight: bold;"/>
+                </VBox>
+            </HBox>
+        </VBox>
+    </center>
+</BorderPane>
