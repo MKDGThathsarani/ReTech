@@ -14,19 +14,21 @@ public class LoginController {
 
     @FXML
     public void handleLogin() {
-        // මේ පේළි දෙක අනිවාර්යයෙන් තියෙන්න ඕනේ (username සහ password variables)
-        String username = txtUsername.getText();
-        String password = txtPassword.getText();
+        // 1. Space තිබ්බොත් ඒක අයින් කරන්න trim() පාවිච්චි කරමු
+        String username = txtUsername.getText().trim();
+        String password = txtPassword.getText().trim();
+
+        // 2. Debug කරන්න - මොකද type වෙන්නේ කියලා Console එකේ පෙන්නන්න
+        System.out.println("Typed Username: [" + username + "]");
+        System.out.println("Typed Password: [" + password + "]");
 
         if ("admin".equals(username) && "admin123".equals(password)) {
             logger.info("Login Successful!");
 
             try {
-                // Login window එක වහන්න
                 javafx.stage.Stage stage = (javafx.stage.Stage) txtUsername.getScene().getWindow();
                 stage.close();
 
-                // Dashboard එක load කරන්න
                 javafx.fxml.FXMLLoader loader = new javafx.fxml.FXMLLoader(getClass().getResource("/view/Dashboard.fxml"));
                 javafx.scene.Parent root = loader.load();
                 javafx.stage.Stage dashboardStage = new javafx.stage.Stage();
@@ -35,7 +37,7 @@ public class LoginController {
                 dashboardStage.show();
 
             } catch (Exception e) {
-                logger.severe("Dashboard load error: " + e.getMessage()); // මේක දාන්න
+                logger.severe("Dashboard load error: " + e.getMessage());
                 Alert alert = new Alert(Alert.AlertType.ERROR);
                 alert.setTitle("Error");
                 alert.setContentText("Dashboard load වෙන්නේ නෑ: " + e.getMessage());
