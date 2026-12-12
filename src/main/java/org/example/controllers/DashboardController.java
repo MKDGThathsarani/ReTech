@@ -22,60 +22,125 @@ public class DashboardController {
         logger.info("Dashboard Loaded Successfully!");
     }
 
-    // Customer Management එකට යන්න
     @FXML
     private void goToCustomers() {
         try {
             javafx.stage.Stage stage = (javafx.stage.Stage) tblRepairs.getScene().getWindow();
             stage.close();
-
             javafx.fxml.FXMLLoader loader = new javafx.fxml.FXMLLoader(getClass().getResource("/view/Customer.fxml"));
             javafx.scene.Parent root = loader.load();
-
             javafx.stage.Stage customerStage = new javafx.stage.Stage();
             customerStage.setTitle("ReTech - Customer Management");
             customerStage.setScene(new javafx.scene.Scene(root));
             customerStage.show();
-        } catch (Exception e) {
-            e.printStackTrace();
-        }
+        } catch (Exception e) { e.printStackTrace(); }
     }
 
-    // Repair Management එකට යන්න
     @FXML
     private void goToRepairManagement() {
         try {
             javafx.stage.Stage stage = (javafx.stage.Stage) tblRepairs.getScene().getWindow();
             stage.close();
-
             javafx.fxml.FXMLLoader loader = new javafx.fxml.FXMLLoader(getClass().getResource("/view/RepairManagement.fxml"));
             javafx.scene.Parent root = loader.load();
-
             javafx.stage.Stage repairStage = new javafx.stage.Stage();
             repairStage.setTitle("ReTech - Repair Management");
             repairStage.setScene(new javafx.scene.Scene(root));
             repairStage.show();
-        } catch (Exception e) {
-            e.printStackTrace();
-        }
+        } catch (Exception e) { e.printStackTrace(); }
     }
 
-    // Parts Allocation එකට යන්න (මේකයි අලුතෙන් දාන්නේ)
     @FXML
     private void goToPartsAllocation() {
         try {
             javafx.stage.Stage stage = (javafx.stage.Stage) tblRepairs.getScene().getWindow();
             stage.close();
-
             javafx.fxml.FXMLLoader loader = new javafx.fxml.FXMLLoader(getClass().getResource("/view/PartsAllocation.fxml"));
             javafx.scene.Parent root = loader.load();
-
             javafx.stage.Stage allocationStage = new javafx.stage.Stage();
             allocationStage.setTitle("ReTech - Parts Allocation");
             allocationStage.setScene(new javafx.scene.Scene(root));
             allocationStage.show();
-        } catch (Exception e) {
-            e.printStackTrace();
-        }
+        } catch (Exception e) { e.printStackTrace(); }
+    }
+
+    @FXML
+    private void goToRepairHistory() {
+        try {
+            javafx.stage.Stage stage = (javafx.stage.Stage) tblRepairs.getScene().getWindow();
+            stage.close();
+            javafx.fxml.FXMLLoader loader = new javafx.fxml.FXMLLoader(getClass().getResource("/view/RepairHistory.fxml"));
+            javafx.scene.Parent root = loader.load();
+            javafx.stage.Stage historyStage = new javafx.stage.Stage();
+            historyStage.setTitle("ReTech - Repair History");
+            historyStage.setScene(new javafx.scene.Scene(root));
+            historyStage.show();
+        } catch (Exception e) { e.printStackTrace(); }
+    }
+
+    @FXML
+    private void goToDeviceIntake() {
+        try {
+            javafx.stage.Stage stage = (javafx.stage.Stage) tblRepairs.getScene().getWindow();
+            stage.close();
+            javafx.fxml.FXMLLoader loader = new javafx.fxml.FXMLLoader(getClass().getResource("/view/DeviceIntake.fxml"));
+            javafx.scene.Parent root = loader.load();
+            javafx.stage.Stage newStage = new javafx.stage.Stage();
+            newStage.setTitle("ReTech - Device Intake");
+            newStage.setScene(new javafx.scene.Scene(root));
+            newStage.show();
+        } catch (Exception e) { e.printStackTrace(); }
+    }
+
+    @FXML
+    private void goToSpareParts() {
+        try {
+            javafx.stage.Stage stage = (javafx.stage.Stage) tblRepairs.getScene().getWindow();
+            stage.close();
+            javafx.fxml.FXMLLoader loader = new javafx.fxml.FXMLLoader(getClass().getResource("/view/SpareParts.fxml"));
+            javafx.scene.Parent root = loader.load();
+            javafx.stage.Stage newStage = new javafx.stage.Stage();
+            newStage.setTitle("ReTech - Spare Parts");
+            newStage.setScene(new javafx.scene.Scene(root));
+            newStage.show();
+        } catch (Exception e) { e.printStackTrace(); }
+    }
+
+    @FXML
+    private void goToInvoice() {
+        try {
+            javafx.stage.Stage stage = (javafx.stage.Stage) tblRepairs.getScene().getWindow();
+            stage.close();
+            javafx.fxml.FXMLLoader loader = new javafx.fxml.FXMLLoader(getClass().getResource("/view/Invoice.fxml"));
+            javafx.scene.Parent root = loader.load();
+            javafx.stage.Stage newStage = new javafx.stage.Stage();
+            newStage.setTitle("ReTech - Invoice & Payment");
+            newStage.setScene(new javafx.scene.Scene(root));
+            newStage.show();
+        } catch (Exception e) { e.printStackTrace(); }
+    }
+
+    @FXML
+    private void goToReports() {
+        // අපි Reports.fxml එක පස්සේ හදමු
+    }
+
+    @FXML
+    private void handleLogout() {
+        try {
+            javafx.stage.Stage stage = (javafx.stage.Stage) tblRepairs.getScene().getWindow();
+            stage.close();
+            javafx.fxml.FXMLLoader loader = new javafx.fxml.FXMLLoader(getClass().getResource("/view/Login.fxml"));
+            javafx.scene.Parent root = loader.load();
+            javafx.stage.Stage newStage = new javafx.stage.Stage();
+            newStage.setTitle("ReTech - Login");
+            newStage.setScene(new javafx.scene.Scene(root));
+            newStage.show();
+        } catch (Exception e) { e.printStackTrace(); }
+    }
+
+    @FXML
+    private void goToDashboard() {
+        // දැනට ඉන්න නිසා මොකුත් කරන්න ඕන නෑ
     }
 }
