@@ -2,7 +2,11 @@ package org.example.controllers;
 
 import javafx.collections.FXCollections;
 import javafx.fxml.FXML;
+import javafx.fxml.FXMLLoader;
+import javafx.scene.Parent;
+import javafx.scene.Scene;
 import javafx.scene.control.*;
+import javafx.stage.Stage;
 import org.example.dao.CustomerDAO;
 import org.example.model.Customer;
 import org.example.model.Repair;
@@ -30,10 +34,8 @@ public class DeviceIntakeController {
     public void initialize() {
         List<Customer> customers = customerDAO.findAll();
         cmbCustomer.setItems(FXCollections.observableArrayList(customers));
-        cmbDeviceType.setItems(FXCollections.observableArrayList(
-                "Smartphone", "Laptop", "Tablet", "Desktop", "Printer", "Other"));
-        cmbTechnician.setItems(FXCollections.observableArrayList(
-                "Sarath", "Kamal", "Nimal", "Sunil"));
+        cmbDeviceType.setItems(FXCollections.observableArrayList("Smartphone", "Laptop", "Tablet", "Desktop", "Printer", "Other"));
+        cmbTechnician.setItems(FXCollections.observableArrayList("Sarath", "Kamal", "Nimal", "Sunil"));
         dpReceived.setValue(LocalDate.now());
         dpEstimated.setValue(LocalDate.now().plusDays(3));
         generateNewRepairId();
@@ -97,14 +99,31 @@ public class DeviceIntakeController {
         alert.showAndWait();
     }
 
-    // Navigation
+    // Navigation Methods
     private void navigateTo(String fxmlPath, String title) {
         Stage stage = (Stage) txtBrand.getScene().getWindow();
         NavigationUtil.navigateTo(fxmlPath, title, stage);
     }
 
+    @FXML
+    private void handleLogout() {
+        try {
+            Stage stage = (Stage) txtBrand.getScene().getWindow();
+            stage.close();
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/view/Login.fxml"));
+            Parent root = loader.load();
+            Stage loginStage = new Stage();
+            loginStage.setTitle("ReTech - Login");
+            loginStage.setScene(new Scene(root));
+            loginStage.show();
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+    }
+
     @FXML private void goToDashboard() { navigateTo("/view/Dashboard.fxml", "Dashboard"); }
     @FXML private void goToCustomers() { navigateTo("/view/Customer.fxml", "Customers"); }
+    @FXML private void goToDeviceIntake() { /* මේකේ ඉන්න නිසා මොකුත් නෑ */ }
     @FXML private void goToRepairManagement() { navigateTo("/view/RepairManagement.fxml", "Repair Management"); }
     @FXML private void goToSpareParts() { navigateTo("/view/SpareParts.fxml", "Spare Parts"); }
     @FXML private void goToPartsAllocation() { navigateTo("/view/PartsAllocation.fxml", "Parts Allocation"); }
