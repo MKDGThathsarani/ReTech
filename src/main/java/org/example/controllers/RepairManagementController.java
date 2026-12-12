@@ -6,6 +6,7 @@ import javafx.scene.control.*;
 import javafx.scene.control.cell.PropertyValueFactory;
 import org.example.dao.RepairDAO;
 import org.example.model.Repair;
+import org.example.util.NavigationUtil;
 
 import java.math.BigDecimal;
 import java.util.List;
@@ -23,19 +24,16 @@ public class RepairManagementController {
 
     @FXML
     public void initialize() {
-        // Setup Columns
         colId.setCellValueFactory(new PropertyValueFactory<>("repairId"));
         colCustomer.setCellValueFactory(new PropertyValueFactory<>("customerId"));
         colDevice.setCellValueFactory(new PropertyValueFactory<>("deviceType"));
         colStatus.setCellValueFactory(new PropertyValueFactory<>("status"));
         colTechnician.setCellValueFactory(new PropertyValueFactory<>("technician"));
 
-        // Setup Combos
         cmbFilter.setItems(FXCollections.observableArrayList("All", "Received", "Diagnosing", "In Progress", "Ready for Collection", "Collected"));
         cmbFilter.setValue("All");
         cmbStatus.setItems(cmbFilter.getItems());
 
-        // Listeners
         cmbFilter.valueProperty().addListener((obs, old, val) -> loadTable());
         txtSearch.textProperty().addListener((obs, old, val) -> loadTable());
 
@@ -47,27 +45,20 @@ public class RepairManagementController {
                 cmbStatus.setValue(val.getStatus());
             }
         });
-
         loadTable();
     }
 
     private void loadTable() {
         List<Repair> all = dao.findAll();
-        // පසුව filter logic එක මෙතනට දාමු
         tblRepairs.setItems(FXCollections.observableArrayList(all));
     }
 
     @FXML
     private void handleUpdate() {
-        if (selectedRepair == null) {
-            showAlert("Error", "Select a repair first!");
-            return;
-        }
+        if (selectedRepair == null) { showAlert("Error", "Select a repair first!"); return; }
         selectedRepair.setDiagnosis(txtDiagnosis.getText());
         selectedRepair.setStatus(cmbStatus.getValue());
-        if (!txtCharge.getText().isEmpty()) {
-            selectedRepair.setFinalCharge(new BigDecimal(txtCharge.getText()));
-        }
+        if (!txtCharge.getText().isEmpty()) selectedRepair.setFinalCharge(new BigDecimal(txtCharge.getText()));
         dao.update(selectedRepair);
         loadTable();
         showAlert("Success", "Repair Updated!");
@@ -79,4 +70,19 @@ public class RepairManagementController {
         alert.setContentText(msg);
         alert.showAndWait();
     }
+
+    // Navigation
+    private void navigateTo(String fxmlPath, String title) {
+        Stage stage = (Stage) tblRepairs.getScene().getWindow();
+        NavigationUtil.navigateTo(fxmlPath, title, stage);
+    }
+
+    @FXML private void goToDashboard() { navigateTo("/view/Dashboard.fxml", "Dashboard"); }
+    @FXML private void goToCustomers() { navigateTo("/view/Customer.fxml", "Customers"); }
+    @FXML private void goToDeviceIntake() { navigateTo("/view/DeviceIntake.fxml", "Device Intake"); }
+    @FXML private void goToSpareParts() { navigateTo("/view/SpareParts.fxml", "Spare Parts"); }
+    @FXML private void goToPartsAllocation() { navigateTo("/view/PartsAllocation.fxml", "Parts Allocation"); }
+    @FXML private void goToInvoice() { navigateTo("/view/Invoice.fxml", "Invoice & Payment"); }
+    @FXML private void goToRepairHistory() { navigateTo("/view/RepairHistory.fxml", "Repair History"); }
+    @FXML private void goToReports() { navigateTo("/view/Reports.fxml", "Reports"); }
 }
