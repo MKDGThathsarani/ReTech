@@ -21,35 +21,34 @@
 
             <ImageView fitHeight="58.0" fitWidth="198.0" preserveRatio="true">
                 <image>
-                    <!-- Image path එක ඔබේ folder structure එකට ගැලපෙන විදියට වෙනස් කරන්න -->
                     <Image url="@../img/retech_sidebar_logo.png"/>
                 </image>
             </ImageView>
 
             <Pane prefHeight="12"/>
 
-            <Button text="  ▦   Dashboard" maxWidth="Infinity" alignment="BASELINE_LEFT"
+            <Button text="  ▦   Dashboard" maxWidth="Infinity" alignment="BASELINE_LEFT" onAction="#goToDashboard"
                     style="-fx-background-color: #1478C8; -fx-text-fill: white; -fx-font-size: 14px; -fx-font-weight: bold; -fx-background-radius: 10; -fx-padding: 10 12;"/>
             <Button text="  👥   Customers" maxWidth="Infinity" alignment="BASELINE_LEFT" onAction="#goToCustomers"
                     style="-fx-background-color: transparent; -fx-text-fill: white; -fx-font-size: 14px; -fx-padding: 10 12; -fx-cursor: hand;"/>
-            <Button text="  ◉   Device Intake" maxWidth="Infinity" alignment="BASELINE_LEFT"
+            <Button text="  ◉   Device Intake" maxWidth="Infinity" alignment="BASELINE_LEFT" onAction="#goToDeviceIntake"
                     style="-fx-background-color: transparent; -fx-text-fill: white; -fx-font-size: 14px; -fx-padding: 10 12;"/>
-            <Button text="  ✕   Repair Management" maxWidth="Infinity" alignment="BASELINE_LEFT"
+            <Button text="  ✕   Repair Management" maxWidth="Infinity" alignment="BASELINE_LEFT" onAction="#goToRepairManagement"
                     style="-fx-background-color: transparent; -fx-text-fill: white; -fx-font-size: 14px; -fx-padding: 10 12;"/>
-            <Button text="  ◈   Spare Parts" maxWidth="Infinity" alignment="BASELINE_LEFT"
+            <Button text="  ◈   Spare Parts" maxWidth="Infinity" alignment="BASELINE_LEFT" onAction="#goToSpareParts"
                     style="-fx-background-color: transparent; -fx-text-fill: white; -fx-font-size: 14px; -fx-padding: 10 12;"/>
-            <Button text="  ⇄   Parts Allocation" maxWidth="Infinity" alignment="BASELINE_LEFT"
+            <Button text="  ⇄   Parts Allocation" maxWidth="Infinity" alignment="BASELINE_LEFT" onAction="#goToPartsAllocation"
                     style="-fx-background-color: transparent; -fx-text-fill: white; -fx-font-size: 14px; -fx-padding: 10 12;"/>
-            <Button text="  ☰   Invoice &amp; Payment" maxWidth="Infinity" alignment="BASELINE_LEFT"
+            <Button text="  ☰   Invoice &amp; Payment" maxWidth="Infinity" alignment="BASELINE_LEFT" onAction="#goToInvoice"
                     style="-fx-background-color: transparent; -fx-text-fill: white; -fx-font-size: 14px; -fx-padding: 10 12;"/>
-            <Button text="  ◷   Repair History" maxWidth="Infinity" alignment="BASELINE_LEFT"
+            <Button text="  ◷   Repair History" maxWidth="Infinity" alignment="BASELINE_LEFT" onAction="#goToRepairHistory"
                     style="-fx-background-color: transparent; -fx-text-fill: white; -fx-font-size: 14px; -fx-padding: 10 12;"/>
-            <Button text="  ▂   Reports" maxWidth="Infinity" alignment="BASELINE_LEFT"
+            <Button text="  ▂   Reports" maxWidth="Infinity" alignment="BASELINE_LEFT" onAction="#goToReports"
                     style="-fx-background-color: transparent; -fx-text-fill: white; -fx-font-size: 14px; -fx-padding: 10 12;"/>
 
             <Pane VBox.vgrow="ALWAYS"/>
 
-            <Button text="  ↩   Logout" maxWidth="Infinity" alignment="BASELINE_LEFT"
+            <Button text="  ↩   Logout" maxWidth="Infinity" alignment="BASELINE_LEFT" onAction="#handleLogout"
                     style="-fx-background-color: transparent; -fx-text-fill: white; -fx-font-size: 14px; -fx-padding: 10 12;"/>
         </VBox>
     </left>
