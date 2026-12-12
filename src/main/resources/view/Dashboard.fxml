@@ -12,7 +12,6 @@
             fx:controller="org.example.controllers.DashboardController" prefHeight="680.0" prefWidth="1050.0"
             style="-fx-background-color: #F2F4F7; -fx-font-family: 'Segoe UI';">
 
-    <!-- ============ SIDEBAR ============ -->
     <left>
         <VBox prefWidth="230.0" spacing="8.0" style="-fx-background-color: #0A2E62; -fx-background-radius: 0 14 14 0;">
             <padding>
@@ -53,14 +52,12 @@
         </VBox>
     </left>
 
-    <!-- ============ MAIN ============ -->
     <center>
         <VBox spacing="16.0">
             <padding>
                 <Insets top="18" left="20" right="20" bottom="12"/>
             </padding>
 
-            <!-- Top Bar -->
             <HBox alignment="CENTER_LEFT" spacing="10">
                 <Label text="Dashboard" style="-fx-font-size: 28px; -fx-font-weight: bold; -fx-text-fill: #0A2E62;"/>
                 <Pane HBox.hgrow="ALWAYS"/>
@@ -74,7 +71,6 @@
                 </VBox>
             </HBox>
 
-            <!-- 4 Cards -->
             <HBox spacing="14.0">
                 <VBox alignment="CENTER" prefWidth="185" spacing="2" style="-fx-background-color: white; -fx-background-radius: 12; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.08), 10, 0, 0, 2); -fx-padding: 14;">
                     <Label text="👥" style="-fx-font-size: 18px; -fx-background-color: #E3F0FF; -fx-background-radius: 8; -fx-padding: 6 10;"/>
@@ -102,9 +98,7 @@
                 </VBox>
             </HBox>
 
-            <!-- Bottom -->
             <HBox spacing="16.0">
-                <!-- Recent Repairs -->
                 <VBox spacing="8.0" HBox.hgrow="ALWAYS">
                     <Label text="Recent Repairs" style="-fx-font-size: 18px; -fx-font-weight: bold; -fx-text-fill: #0A2E62;"/>
                     <Label text="Latest 4 repair entries" style="-fx-font-size: 11px; -fx-text-fill: #888888;"/>
@@ -118,7 +112,6 @@
                     </TableView>
                 </VBox>
 
-                <!-- PieChart -->
                 <VBox spacing="8.0" prefWidth="280">
                     <Label text="Repair Status Summary" style="-fx-font-size: 18px; -fx-font-weight: bold; -fx-text-fill: #0A2E62;"/>
                     <Label text="Overall status breakdown" style="-fx-font-size: 11px; -fx-text-fill: #888888;"/>
