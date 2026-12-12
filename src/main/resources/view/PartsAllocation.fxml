@@ -9,7 +9,6 @@
             fx:controller="org.example.controllers.PartsAllocationController"
             prefWidth="1080" prefHeight="720" style="-fx-background-color: #F2F4F7;">
 
-    <!-- ============ LEFT SIDEBAR ============ -->
     <left>
         <VBox prefWidth="220" style="-fx-background-color: #0A3D7A; -fx-padding: 20 0 15 0;" spacing="5">
             <HBox spacing="10" alignment="CENTER_LEFT" style="-fx-padding: 0 20 25 20;">
@@ -28,7 +27,7 @@
                 <Button text="📦  Spare Parts" maxWidth="Infinity" alignment="CENTER_LEFT" onAction="#goToSpareParts" style="-fx-background-color: transparent; -fx-text-fill: white; -fx-font-size: 13px; -fx-padding: 10 12 10 12;"/>
                 <Button text="🧩  Parts Allocation" maxWidth="Infinity" alignment="CENTER_LEFT" style="-fx-background-color: #3A7BD5; -fx-text-fill: white; -fx-font-size: 13px; -fx-font-weight: bold; -fx-padding: 10 12 10 12; -fx-background-radius: 6;"/>
                 <Button text="🧾  Invoice &amp; Payment" maxWidth="Infinity" alignment="CENTER_LEFT" onAction="#goToInvoice" style="-fx-background-color: transparent; -fx-text-fill: white; -fx-font-size: 13px; -fx-padding: 10 12 10 12;"/>
-                <Button text="🕒  Repair History" maxWidth="Infinity" alignment="CENTER_LEFT" onAction="#goToHistory" style="-fx-background-color: transparent; -fx-text-fill: white; -fx-font-size: 13px; -fx-padding: 10 12 10 12;"/>
+                <Button text="🕒  Repair History" maxWidth="Infinity" alignment="CENTER_LEFT" onAction="#goToRepairHistory" style="-fx-background-color: transparent; -fx-text-fill: white; -fx-font-size: 13px; -fx-padding: 10 12 10 12;"/>
                 <Button text="📊  Reports" maxWidth="Infinity" alignment="CENTER_LEFT" onAction="#goToReports" style="-fx-background-color: transparent; -fx-text-fill: white; -fx-font-size: 13px; -fx-padding: 10 12 10 12;"/>
             </VBox>
 
@@ -45,14 +44,12 @@
         </VBox>
     </left>
 
-    <!-- ============ MAIN CONTENT ============ -->
     <center>
         <VBox spacing="15" style="-fx-padding: 25 30 20 30;">
 
             <Label text="Repair Parts Allocation" style="-fx-font-size: 26px; -fx-font-weight: bold; -fx-text-fill: #1A2A4A;"/>
             <Label text="Assign spare parts to a repair job and calculate total costs" style="-fx-font-size: 12px; -fx-text-fill: #6B7A90;"/>
 
-            <!-- Top Selection Card -->
             <VBox spacing="14" style="-fx-background-color: white; -fx-background-radius: 10; -fx-padding: 18 22 18 22; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.08), 15, 0, 0, 2);">
                 <Label text="Select Repair" style="-fx-font-size: 14px; -fx-font-weight: bold; -fx-text-fill: #1E4A7A;"/>
                 <ComboBox fx:id="cmbRepair" maxWidth="Infinity" promptText="Select a repair job..."/>
@@ -70,7 +67,6 @@
                 </HBox>
             </VBox>
 
-            <!-- Allocation Table Card -->
             <VBox spacing="10" style="-fx-background-color: white; -fx-background-radius: 10; -fx-padding: 18 22 15 22; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.08), 15, 0, 0, 2);" VBox.vgrow="ALWAYS">
                 <TableView fx:id="tblAllocations" VBox.vgrow="ALWAYS">
                     <columns>

@@ -22,22 +22,22 @@
                 <ImageView fitHeight="60.0" fitWidth="200.0" preserveRatio="true">
                     <image><Image url="@../img/retech_sidebar_logo.png" /></image>
                 </ImageView>
-                <Button fx:id="btnDashboard" maxWidth="Infinity" prefHeight="38.0" style="-fx-background-color: transparent; -fx-text-fill: white; -fx-alignment: CENTER_LEFT;" text="  ⌂  Dashboard" />
+                <Button fx:id="btnDashboard" maxWidth="Infinity" prefHeight="38.0" onAction="#goToDashboard" style="-fx-background-color: transparent; -fx-text-fill: white; -fx-alignment: CENTER_LEFT;" text="  ⌂  Dashboard" />
                 <Button fx:id="btnCustomers" maxWidth="Infinity" prefHeight="38.0" style="-fx-background-color: #1668B8; -fx-text-fill: white; -fx-background-radius: 6; -fx-alignment: CENTER_LEFT;" text="  👥  Customers">
                     <font><Font name="System Bold" size="13.0" /></font>
                 </Button>
-                <Button fx:id="btnIntake" maxWidth="Infinity" prefHeight="38.0" style="-fx-background-color: transparent; -fx-text-fill: white; -fx-alignment: CENTER_LEFT;" text="  📋  Device Intake" />
-                <Button fx:id="btnRepair" maxWidth="Infinity" prefHeight="38.0" style="-fx-background-color: transparent; -fx-text-fill: white; -fx-alignment: CENTER_LEFT;" text="  🛠  Repair Management" />
-                <Button fx:id="btnSpareParts" maxWidth="Infinity" prefHeight="38.0" style="-fx-background-color: transparent; -fx-text-fill: white; -fx-alignment: CENTER_LEFT;" text="  📦  Spare Parts" />
-                <Button fx:id="btnPartsAlloc" maxWidth="Infinity" prefHeight="38.0" style="-fx-background-color: transparent; -fx-text-fill: white; -fx-alignment: CENTER_LEFT;" text="  ⇄  Parts Allocation" />
-                <Button fx:id="btnInvoice" maxWidth="Infinity" prefHeight="38.0" style="-fx-background-color: transparent; -fx-text-fill: white; -fx-alignment: CENTER_LEFT;" text="  🧾  Invoice &amp; Payment" />
-                <Button fx:id="btnHistory" maxWidth="Infinity" prefHeight="38.0" style="-fx-background-color: transparent; -fx-text-fill: white; -fx-alignment: CENTER_LEFT;" text="  🕒  Repair History" />
-                <Button fx:id="btnReports" maxWidth="Infinity" prefHeight="38.0" style="-fx-background-color: transparent; -fx-text-fill: white; -fx-alignment: CENTER_LEFT;" text="  📊  Reports" />
+                <Button fx:id="btnIntake" maxWidth="Infinity" prefHeight="38.0" onAction="#goToDeviceIntake" style="-fx-background-color: transparent; -fx-text-fill: white; -fx-alignment: CENTER_LEFT;" text="  📋  Device Intake" />
+                <Button fx:id="btnRepair" maxWidth="Infinity" prefHeight="38.0" onAction="#goToRepairManagement" style="-fx-background-color: transparent; -fx-text-fill: white; -fx-alignment: CENTER_LEFT;" text="  🛠  Repair Management" />
+                <Button fx:id="btnSpareParts" maxWidth="Infinity" prefHeight="38.0" onAction="#goToSpareParts" style="-fx-background-color: transparent; -fx-text-fill: white; -fx-alignment: CENTER_LEFT;" text="  📦  Spare Parts" />
+                <Button fx:id="btnPartsAlloc" maxWidth="Infinity" prefHeight="38.0" onAction="#goToPartsAllocation" style="-fx-background-color: transparent; -fx-text-fill: white; -fx-alignment: CENTER_LEFT;" text="  ⇄  Parts Allocation" />
+                <Button fx:id="btnInvoice" maxWidth="Infinity" prefHeight="38.0" onAction="#goToInvoice" style="-fx-background-color: transparent; -fx-text-fill: white; -fx-alignment: CENTER_LEFT;" text="  🧾  Invoice &amp; Payment" />
+                <Button fx:id="btnHistory" maxWidth="Infinity" prefHeight="38.0" onAction="#goToRepairHistory" style="-fx-background-color: transparent; -fx-text-fill: white; -fx-alignment: CENTER_LEFT;" text="  🕒  Repair History" />
+                <Button fx:id="btnReports" maxWidth="Infinity" prefHeight="38.0" onAction="#goToReports" style="-fx-background-color: transparent; -fx-text-fill: white; -fx-alignment: CENTER_LEFT;" text="  📊  Reports" />
                 <HBox alignment="CENTER_LEFT" spacing="10.0" VBox.vgrow="ALWAYS">
                     <children>
                         <Label alignment="CENTER" prefHeight="32.0" prefWidth="32.0" style="-fx-background-color: white; -fx-text-fill: #0A3567; -fx-background-radius: 16;" text="AD"><font><Font name="System Bold" size="12.0" /></font></Label>
                         <Label text="Admin User" style="-fx-text-fill: white;" />
-                        <Button fx:id="btnLogout" mnemonicParsing="false" style="-fx-background-color: transparent; -fx-text-fill: #9AB6D1;" text="Logout" />
+                        <Button fx:id="btnLogout" mnemonicParsing="false" onAction="#handleLogout" style="-fx-background-color: transparent; -fx-text-fill: #9AB6D1;" text="Logout" />
                     </children>
                 </HBox>
             </children>

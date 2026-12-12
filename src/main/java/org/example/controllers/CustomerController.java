@@ -2,8 +2,12 @@ package org.example.controllers;
 
 import javafx.collections.FXCollections;
 import javafx.fxml.FXML;
+import javafx.fxml.FXMLLoader;
+import javafx.scene.Parent;
+import javafx.scene.Scene;
 import javafx.scene.control.*;
 import javafx.scene.control.cell.PropertyValueFactory;
+import javafx.stage.Stage;
 import org.example.dao.CustomerDAO;
 import org.example.model.Customer;
 import org.example.util.NavigationUtil;
@@ -115,6 +119,22 @@ public class CustomerController {
     private void navigateTo(String fxmlPath, String title) {
         Stage stage = (Stage) tblCustomers.getScene().getWindow();
         NavigationUtil.navigateTo(fxmlPath, title, stage);
+    }
+
+    @FXML
+    private void handleLogout() {
+        try {
+            Stage stage = (Stage) tblCustomers.getScene().getWindow();
+            stage.close();
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/view/Login.fxml"));
+            Parent root = loader.load();
+            Stage loginStage = new Stage();
+            loginStage.setTitle("ReTech - Login");
+            loginStage.setScene(new Scene(root));
+            loginStage.show();
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
     }
 
     @FXML private void goToDashboard() { navigateTo("/view/Dashboard.fxml", "Dashboard"); }
