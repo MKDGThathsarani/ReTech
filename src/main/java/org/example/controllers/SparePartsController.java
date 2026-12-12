@@ -6,6 +6,7 @@ import javafx.scene.control.*;
 import javafx.scene.control.cell.PropertyValueFactory;
 import org.example.dao.SparePartDAO;
 import org.example.model.SparePart;
+import org.example.util.NavigationUtil;
 
 import java.math.BigDecimal;
 import java.util.List;
@@ -82,10 +83,7 @@ public class SparePartsController {
     @FXML
     private void handleUpdate() {
         SparePart selected = tblParts.getSelectionModel().getSelectedItem();
-        if (selected == null) {
-            showAlert("Error", "Select a part first!");
-            return;
-        }
+        if (selected == null) { showAlert("Error", "Select a part first!"); return; }
         try {
             selected.setName(txtName.getText());
             selected.setCategory(cmbCategory.getValue());
@@ -105,10 +103,7 @@ public class SparePartsController {
     @FXML
     private void handleDelete() {
         SparePart selected = tblParts.getSelectionModel().getSelectedItem();
-        if (selected == null) {
-            showAlert("Error", "Select a part first!");
-            return;
-        }
+        if (selected == null) { showAlert("Error", "Select a part first!"); return; }
         dao.delete(selected.getPartId());
         loadTable();
         handleClear();
@@ -118,10 +113,7 @@ public class SparePartsController {
     @FXML
     private void handleRestock() {
         SparePart selected = tblParts.getSelectionModel().getSelectedItem();
-        if (selected == null) {
-            showAlert("Error", "Select a part first!");
-            return;
-        }
+        if (selected == null) { showAlert("Error", "Select a part first!"); return; }
         TextInputDialog dialog = new TextInputDialog("10");
         dialog.setTitle("Restock");
         dialog.setHeaderText("Restock " + selected.getName());
@@ -142,11 +134,7 @@ public class SparePartsController {
 
     @FXML
     private void handleClear() {
-        txtName.clear();
-        txtCompatible.clear();
-        txtUnitPrice.clear();
-        txtStockQty.clear();
-        txtReorderLevel.clear();
+        txtName.clear(); txtCompatible.clear(); txtUnitPrice.clear(); txtStockQty.clear(); txtReorderLevel.clear();
         cmbCategory.getSelectionModel().clearSelection();
         tblParts.getSelectionModel().clearSelection();
         generateId();
@@ -159,13 +147,18 @@ public class SparePartsController {
         alert.showAndWait();
     }
 
-    // Sidebar navigation methods (මේවා පස්සේ හදමු)
-    @FXML private void goToDashboard() {}
-    @FXML private void goToCustomers() {}
-    @FXML private void goToDeviceIntake() {}
-    @FXML private void goToRepairManagement() {}
-    @FXML private void goToPartsAllocation() {}
-    @FXML private void goToInvoice() {}
-    @FXML private void goToHistory() {}
-    @FXML private void goToReports() {}
+    // Navigation
+    private void navigateTo(String fxmlPath, String title) {
+        Stage stage = (Stage) tblParts.getScene().getWindow();
+        NavigationUtil.navigateTo(fxmlPath, title, stage);
+    }
+
+    @FXML private void goToDashboard() { navigateTo("/view/Dashboard.fxml", "Dashboard"); }
+    @FXML private void goToCustomers() { navigateTo("/view/Customer.fxml", "Customers"); }
+    @FXML private void goToDeviceIntake() { navigateTo("/view/DeviceIntake.fxml", "Device Intake"); }
+    @FXML private void goToRepairManagement() { navigateTo("/view/RepairManagement.fxml", "Repair Management"); }
+    @FXML private void goToPartsAllocation() { navigateTo("/view/PartsAllocation.fxml", "Parts Allocation"); }
+    @FXML private void goToInvoice() { navigateTo("/view/Invoice.fxml", "Invoice & Payment"); }
+    @FXML private void goToRepairHistory() { navigateTo("/view/RepairHistory.fxml", "Repair History"); }
+    @FXML private void goToReports() { navigateTo("/view/Reports.fxml", "Reports"); }
 }

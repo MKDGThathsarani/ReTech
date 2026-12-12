@@ -7,6 +7,7 @@ import org.example.dao.CustomerDAO;
 import org.example.model.Customer;
 import org.example.model.Repair;
 import org.example.util.HibernateUtil;
+import org.example.util.NavigationUtil;
 import org.hibernate.Session;
 
 import java.math.BigDecimal;
@@ -27,21 +28,14 @@ public class DeviceIntakeController {
 
     @FXML
     public void initialize() {
-        // 1. Customer ලාව load කරන්න
         List<Customer> customers = customerDAO.findAll();
         cmbCustomer.setItems(FXCollections.observableArrayList(customers));
-
-        // 2. Device Types සහ Technicians දෙන්න
         cmbDeviceType.setItems(FXCollections.observableArrayList(
                 "Smartphone", "Laptop", "Tablet", "Desktop", "Printer", "Other"));
         cmbTechnician.setItems(FXCollections.observableArrayList(
                 "Sarath", "Kamal", "Nimal", "Sunil"));
-
-        // 3. අද දිනය සහ ඊළඟ දින 3 දෙන්න
         dpReceived.setValue(LocalDate.now());
         dpEstimated.setValue(LocalDate.now().plusDays(3));
-
-        // 4. අලුත් Repair ID එකක් හදන්න
         generateNewRepairId();
     }
 
@@ -49,23 +43,14 @@ public class DeviceIntakeController {
         try (Session session = HibernateUtil.getSessionFactory().openSession()) {
             Long count = session.createQuery("select count(*) from Repair", Long.class).uniqueResult();
             txtRepairId.setText("REP-" + (count + 1));
-        } catch (Exception e) {
-            e.printStackTrace();
-        }
+        } catch (Exception e) { e.printStackTrace(); }
     }
 
     @FXML
     private void handleRegister() {
         try {
-            // Validation
-            if (cmbCustomer.getValue() == null) {
-                showAlert("Error", "Please select a customer!");
-                return;
-            }
-            if (txtBrand.getText().isEmpty() || txtModel.getText().isEmpty()) {
-                showAlert("Error", "Brand and Model are required!");
-                return;
-            }
+            if (cmbCustomer.getValue() == null) { showAlert("Error", "Please select a customer!"); return; }
+            if (txtBrand.getText().isEmpty() || txtModel.getText().isEmpty()) { showAlert("Error", "Brand and Model are required!"); return; }
 
             Repair repair = new Repair();
             repair.setRepairId(txtRepairId.getText());
@@ -78,21 +63,15 @@ public class DeviceIntakeController {
             repair.setEstCompletionDate(dpEstimated.getValue());
             repair.setTechnician(cmbTechnician.getValue());
             repair.setFault(txtFault.getText());
+            if (!txtCharge.getText().isEmpty()) repair.setEstCharge(new BigDecimal(txtCharge.getText()));
 
-            if (!txtCharge.getText().isEmpty()) {
-                repair.setEstCharge(new BigDecimal(txtCharge.getText()));
-            }
-
-            // Save to Database
             try (Session session = HibernateUtil.getSessionFactory().openSession()) {
                 session.beginTransaction();
                 session.persist(repair);
                 session.getTransaction().commit();
             }
-
             showAlert("Success", "Repair registered successfully!");
             handleClear();
-
         } catch (Exception e) {
             e.printStackTrace();
             showAlert("Error", "Something went wrong: " + e.getMessage());
@@ -104,25 +83,10 @@ public class DeviceIntakeController {
         cmbCustomer.getSelectionModel().clearSelection();
         cmbDeviceType.getSelectionModel().clearSelection();
         cmbTechnician.getSelectionModel().clearSelection();
-        txtBrand.clear();
-        txtModel.clear();
-        txtSerial.clear();
-        txtCharge.clear();
-        txtFault.clear();
+        txtBrand.clear(); txtModel.clear(); txtSerial.clear(); txtCharge.clear(); txtFault.clear();
         dpReceived.setValue(LocalDate.now());
         dpEstimated.setValue(LocalDate.now().plusDays(3));
         generateNewRepairId();
-    }
-
-    // Sidebar Navigation
-    @FXML
-    private void goToDashboard() {
-        // අපි පස්සේ හදමු
-    }
-
-    @FXML
-    private void goToCustomers() {
-        // අපි පස්සේ හදමු
     }
 
     private void showAlert(String title, String message) {
@@ -132,4 +96,19 @@ public class DeviceIntakeController {
         alert.setContentText(message);
         alert.showAndWait();
     }
+
+    // Navigation
+    private void navigateTo(String fxmlPath, String title) {
+        Stage stage = (Stage) txtBrand.getScene().getWindow();
+        NavigationUtil.navigateTo(fxmlPath, title, stage);
+    }
+
+    @FXML private void goToDashboard() { navigateTo("/view/Dashboard.fxml", "Dashboard"); }
+    @FXML private void goToCustomers() { navigateTo("/view/Customer.fxml", "Customers"); }
+    @FXML private void goToRepairManagement() { navigateTo("/view/RepairManagement.fxml", "Repair Management"); }
+    @FXML private void goToSpareParts() { navigateTo("/view/SpareParts.fxml", "Spare Parts"); }
+    @FXML private void goToPartsAllocation() { navigateTo("/view/PartsAllocation.fxml", "Parts Allocation"); }
+    @FXML private void goToInvoice() { navigateTo("/view/Invoice.fxml", "Invoice & Payment"); }
+    @FXML private void goToRepairHistory() { navigateTo("/view/RepairHistory.fxml", "Repair History"); }
+    @FXML private void goToReports() { navigateTo("/view/Reports.fxml", "Reports"); }
 }
