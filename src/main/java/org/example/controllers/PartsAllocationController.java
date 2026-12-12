@@ -13,6 +13,7 @@ import org.example.model.Repair;
 import org.example.model.RepairPart;
 import org.example.model.SparePart;
 import org.example.service.PartsAllocationService;
+import org.example.util.NavigationUtil;
 
 import java.math.BigDecimal;
 import java.util.List;
@@ -37,17 +38,14 @@ public class PartsAllocationController {
 
     @FXML
     public void initialize() {
-        // Combo Boxes load කිරීම
         cmbRepair.setItems(FXCollections.observableArrayList(repairDAO.findAll()));
         cmbPart.setItems(FXCollections.observableArrayList(partDAO.findAll()));
 
-        // Table Columns Setup
         colPart.setCellValueFactory(c -> new SimpleStringProperty(c.getValue().getPartId()));
         colQty.setCellValueFactory(c -> new SimpleIntegerProperty(c.getValue().getQty()).asObject());
         colPrice.setCellValueFactory(c -> new SimpleObjectProperty<>(c.getValue().getUnitPriceAtAlloc()));
         colLineTotal.setCellValueFactory(c -> new SimpleObjectProperty<>(c.getValue().getLineTotal()));
 
-        // Remove Button per row
         colAction.setCellFactory(col -> new TableCell<>() {
             final Button btn = new Button("Remove");
             {
@@ -70,20 +68,13 @@ public class PartsAllocationController {
     @FXML
     private void handleAddPart() {
         SparePart part = cmbPart.getValue();
-        if (part == null) {
-            showAlert("Error", "Select a part first!");
-            return;
-        }
-
+        if (part == null) { showAlert("Error", "Select a part first!"); return; }
         try {
             int qty = Integer.parseInt(txtQty.getText());
             if (qty <= 0) throw new NumberFormatException();
-
-            // අලුත් RepairPart එකක් හදලා list එකට එකතු කිරීම
             RepairPart rp = new RepairPart(null, part.getPartId(), qty, part.getUnitPrice());
             currentAllocations.add(rp);
             updateTotal();
-
         } catch (NumberFormatException e) {
             showAlert("Error", "Enter a valid quantity!");
         }
@@ -99,25 +90,14 @@ public class PartsAllocationController {
     @FXML
     private void handleConfirm() {
         Repair selectedRepair = cmbRepair.getValue();
-        if (selectedRepair == null) {
-            showAlert("Error", "Select a repair job first!");
-            return;
-        }
-        if (currentAllocations.isEmpty()) {
-            showAlert("Error", "No parts allocated!");
-            return;
-        }
+        if (selectedRepair == null) { showAlert("Error", "Select a repair job first!"); return; }
+        if (currentAllocations.isEmpty()) { showAlert("Error", "No parts allocated!"); return; }
 
         try {
-            // හැම allocation එකකටම Repair ID එක set කිරීම
-            for (RepairPart rp : currentAllocations) {
-                rp.setRepairId(selectedRepair.getRepairId());
-            }
-
+            for (RepairPart rp : currentAllocations) rp.setRepairId(selectedRepair.getRepairId());
             allocationService.confirmAllocation(currentAllocations);
             showAlert("Success", "Parts allocated successfully!");
             handleClear();
-
         } catch (Exception e) {
             showAlert("Error", e.getMessage());
         }
@@ -139,13 +119,18 @@ public class PartsAllocationController {
         alert.showAndWait();
     }
 
-    // Navigation Placeholders
-    @FXML private void goToDashboard() {}
-    @FXML private void goToCustomers() {}
-    @FXML private void goToDeviceIntake() {}
-    @FXML private void goToRepairManagement() {}
-    @FXML private void goToSpareParts() {}
-    @FXML private void goToInvoice() {}
-    @FXML private void goToHistory() {}
-    @FXML private void goToReports() {}
+    // Navigation
+    private void navigateTo(String fxmlPath, String title) {
+        Stage stage = (Stage) tblAllocations.getScene().getWindow();
+        NavigationUtil.navigateTo(fxmlPath, title, stage);
+    }
+
+    @FXML private void goToDashboard() { navigateTo("/view/Dashboard.fxml", "Dashboard"); }
+    @FXML private void goToCustomers() { navigateTo("/view/Customer.fxml", "Customers"); }
+    @FXML private void goToDeviceIntake() { navigateTo("/view/DeviceIntake.fxml", "Device Intake"); }
+    @FXML private void goToRepairManagement() { navigateTo("/view/RepairManagement.fxml", "Repair Management"); }
+    @FXML private void goToSpareParts() { navigateTo("/view/SpareParts.fxml", "Spare Parts"); }
+    @FXML private void goToInvoice() { navigateTo("/view/Invoice.fxml", "Invoice & Payment"); }
+    @FXML private void goToRepairHistory() { navigateTo("/view/RepairHistory.fxml", "Repair History"); }
+    @FXML private void goToReports() { navigateTo("/view/Reports.fxml", "Reports"); }
 }
