@@ -6,7 +6,6 @@ import javafx.scene.control.*;
 import javafx.scene.control.cell.PropertyValueFactory;
 import org.example.dao.InvoiceDAO;
 import org.example.dao.RepairDAO;
-import org.example.model.Invoice;
 import org.example.model.Repair;
 
 import java.math.BigDecimal;
@@ -26,13 +25,11 @@ public class RepairHistoryController {
 
     @FXML
     public void initialize() {
-        // Initialize columns
         colRepairId.setCellValueFactory(new PropertyValueFactory<>("repairId"));
         colCustomer.setCellValueFactory(new PropertyValueFactory<>("customerId"));
         colDevice.setCellValueFactory(new PropertyValueFactory<>("deviceType"));
-        colCompleted.setCellValueFactory(new PropertyValueFactory<>("receivedDate")); // Placeholder
+        colCompleted.setCellValueFactory(new PropertyValueFactory<>("receivedDate"));
         colStatus.setCellValueFactory(new PropertyValueFactory<>("status"));
-        // colAmount එකට අපි පස්සේ Invoice එකෙන් ගේමු (දැනට හිස්ව)
 
         cmbStatus.setItems(FXCollections.observableArrayList("All", "Collected", "Cancelled"));
         cmbStatus.setValue("Collected");
@@ -50,7 +47,23 @@ public class RepairHistoryController {
 
     private void loadData() {
         List<Repair> repairs = repairDAO.findAll();
-        // Filter logic (මේක පස්සේ අපි හදමු)
         tblHistory.setItems(FXCollections.observableArrayList(repairs));
+    }
+
+    // ⬇️ මේකයි Dashboard එකට යන්න
+    @FXML
+    private void goToDashboard() {
+        try {
+            javafx.stage.Stage stage = (javafx.stage.Stage) tblHistory.getScene().getWindow();
+            stage.close();
+            javafx.fxml.FXMLLoader loader = new javafx.fxml.FXMLLoader(getClass().getResource("/view/Dashboard.fxml"));
+            javafx.scene.Parent root = loader.load();
+            javafx.stage.Stage dashboardStage = new javafx.stage.Stage();
+            dashboardStage.setTitle("ReTech - Dashboard");
+            dashboardStage.setScene(new javafx.scene.Scene(root));
+            dashboardStage.show();
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
     }
 }
