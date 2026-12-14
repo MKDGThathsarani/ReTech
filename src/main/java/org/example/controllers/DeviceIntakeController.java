@@ -13,20 +13,33 @@ import org.hibernate.Session;
 
 import java.math.BigDecimal;
 import java.time.LocalDate;
+import java.time.ZoneId;
 import java.util.List;
+import java.util.logging.Level;
 import java.util.logging.Logger;
 
 public class DeviceIntakeController {
 
     private static final Logger logger = Logger.getLogger(DeviceIntakeController.class.getName());
+    private static final String TITLE_ERROR = "Error";
+    private static final String TITLE_SUCCESS = "Success";
 
-    @FXML private TextField txtRepairId, txtBrand, txtModel, txtSerial, txtCharge;
+    @FXML private TextField txtRepairId;
+    @FXML private TextField txtBrand;
+    @FXML private TextField txtModel;
+    @FXML private TextField txtSerial;
+    @FXML private TextField txtCharge;
+
     @FXML private ComboBox<Customer> cmbCustomer;
     @FXML private ComboBox<String> cmbDeviceType;
     @FXML private ComboBox<String> cmbTechnician;
-    @FXML private DatePicker dpReceived, dpEstimated;
+
+    @FXML private DatePicker dpReceived;
+    @FXML private DatePicker dpEstimated;
+
     @FXML private TextArea txtFault;
-    @FXML private Button btnClear, btnRegister;
+    @FXML private Button btnClear;
+    @FXML private Button btnRegister;
 
     private final CustomerDAO customerDAO = new CustomerDAO();
 
@@ -36,8 +49,9 @@ public class DeviceIntakeController {
         cmbCustomer.setItems(FXCollections.observableArrayList(customers));
         cmbDeviceType.setItems(FXCollections.observableArrayList("Smartphone", "Laptop", "Tablet", "Desktop", "Printer", "Other"));
         cmbTechnician.setItems(FXCollections.observableArrayList("Sarath", "Kamal", "Nimal", "Sunil"));
-        dpReceived.setValue(LocalDate.now());
-        dpEstimated.setValue(LocalDate.now().plusDays(3));
+
+        dpReceived.setValue(LocalDate.now(ZoneId.systemDefault()));
+        dpEstimated.setValue(LocalDate.now(ZoneId.systemDefault()).plusDays(3));
         generateNewRepairId();
     }
 
@@ -46,15 +60,15 @@ public class DeviceIntakeController {
             Long count = session.createQuery("select count(*) from Repair", Long.class).uniqueResult();
             txtRepairId.setText("REP-" + (count + 1));
         } catch (Exception e) {
-            logger.severe("Error generating repair ID: " + e.getMessage());
+            logger.log(Level.SEVERE, "Error generating repair ID: {0}", e.getMessage());
         }
     }
 
     @FXML
     private void handleRegister() {
         try {
-            if (cmbCustomer.getValue() == null) { showAlert("Error", "Please select a customer!"); return; }
-            if (txtBrand.getText().isEmpty() || txtModel.getText().isEmpty()) { showAlert("Error", "Brand and Model are required!"); return; }
+            if (cmbCustomer.getValue() == null) { showAlert(TITLE_ERROR, "Please select a customer!"); return; }
+            if (txtBrand.getText().isEmpty() || txtModel.getText().isEmpty()) { showAlert(TITLE_ERROR, "Brand and Model are required!"); return; }
 
             Repair repair = new Repair();
             repair.setRepairId(txtRepairId.getText());
@@ -74,11 +88,11 @@ public class DeviceIntakeController {
                 session.persist(repair);
                 session.getTransaction().commit();
             }
-            showAlert("Success", "Repair registered successfully!");
+            showAlert(TITLE_SUCCESS, "Repair registered successfully!");
             handleClear();
         } catch (Exception e) {
-            logger.severe("Error registering repair: " + e.getMessage());
-            showAlert("Error", "Something went wrong: " + e.getMessage());
+            logger.log(Level.SEVERE, "Error registering repair: {0}", e.getMessage());
+            showAlert(TITLE_ERROR, "Something went wrong: " + e.getMessage());
         }
     }
 
@@ -88,8 +102,8 @@ public class DeviceIntakeController {
         cmbDeviceType.getSelectionModel().clearSelection();
         cmbTechnician.getSelectionModel().clearSelection();
         txtBrand.clear(); txtModel.clear(); txtSerial.clear(); txtCharge.clear(); txtFault.clear();
-        dpReceived.setValue(LocalDate.now());
-        dpEstimated.setValue(LocalDate.now().plusDays(3));
+        dpReceived.setValue(LocalDate.now(ZoneId.systemDefault()));
+        dpEstimated.setValue(LocalDate.now(ZoneId.systemDefault()).plusDays(3));
         generateNewRepairId();
     }
 
@@ -112,7 +126,7 @@ public class DeviceIntakeController {
             Stage stage = (Stage) txtBrand.getScene().getWindow();
             NavigationUtil.navigateTo("/view/Login.fxml", "Login", stage);
         } catch (Exception e) {
-            logger.severe("Logout error: " + e.getMessage());
+            logger.log(Level.SEVERE, "Logout error: {0}", e.getMessage());
         }
     }
 
