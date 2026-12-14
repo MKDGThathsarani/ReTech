@@ -17,11 +17,18 @@ public class RepairManagementController {
 
     private static final Logger logger = Logger.getLogger(RepairManagementController.class.getName());
 
-    @FXML private ComboBox<String> cmbFilter, cmbStatus;
-    @FXML private TextField txtSearch, txtCharge;
+    @FXML private ComboBox<String> cmbFilter;
+    @FXML private ComboBox<String> cmbStatus;
+    @FXML private TextField txtSearch;
+    @FXML private TextField txtCharge;
     @FXML private TextArea txtDiagnosis;
+
     @FXML private TableView<Repair> tblRepairs;
-    @FXML private TableColumn<Repair, String> colId, colCustomer, colDevice, colStatus, colTechnician;
+    @FXML private TableColumn<Repair, String> colId;
+    @FXML private TableColumn<Repair, String> colCustomer;
+    @FXML private TableColumn<Repair, String> colDevice;
+    @FXML private TableColumn<Repair, String> colStatus;
+    @FXML private TableColumn<Repair, String> colTechnician;
 
     private final RepairDAO dao = new RepairDAO();
     private Repair selectedRepair;
