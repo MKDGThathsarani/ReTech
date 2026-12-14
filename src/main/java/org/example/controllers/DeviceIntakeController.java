@@ -2,9 +2,6 @@ package org.example.controllers;
 
 import javafx.collections.FXCollections;
 import javafx.fxml.FXML;
-import javafx.fxml.FXMLLoader;
-import javafx.scene.Parent;
-import javafx.scene.Scene;
 import javafx.scene.control.*;
 import javafx.stage.Stage;
 import org.example.dao.CustomerDAO;
@@ -17,8 +14,11 @@ import org.hibernate.Session;
 import java.math.BigDecimal;
 import java.time.LocalDate;
 import java.util.List;
+import java.util.logging.Logger;
 
 public class DeviceIntakeController {
+
+    private static final Logger logger = Logger.getLogger(DeviceIntakeController.class.getName());
 
     @FXML private TextField txtRepairId, txtBrand, txtModel, txtSerial, txtCharge;
     @FXML private ComboBox<Customer> cmbCustomer;
@@ -45,7 +45,9 @@ public class DeviceIntakeController {
         try (Session session = HibernateUtil.getSessionFactory().openSession()) {
             Long count = session.createQuery("select count(*) from Repair", Long.class).uniqueResult();
             txtRepairId.setText("REP-" + (count + 1));
-        } catch (Exception e) { e.printStackTrace(); }
+        } catch (Exception e) {
+            logger.severe("Error generating repair ID: " + e.getMessage());
+        }
     }
 
     @FXML
@@ -75,7 +77,7 @@ public class DeviceIntakeController {
             showAlert("Success", "Repair registered successfully!");
             handleClear();
         } catch (Exception e) {
-            e.printStackTrace();
+            logger.severe("Error registering repair: " + e.getMessage());
             showAlert("Error", "Something went wrong: " + e.getMessage());
         }
     }
@@ -99,7 +101,6 @@ public class DeviceIntakeController {
         alert.showAndWait();
     }
 
-    // Navigation Methods
     private void navigateTo(String fxmlPath, String title) {
         Stage stage = (Stage) txtBrand.getScene().getWindow();
         NavigationUtil.navigateTo(fxmlPath, title, stage);
@@ -109,21 +110,15 @@ public class DeviceIntakeController {
     private void handleLogout() {
         try {
             Stage stage = (Stage) txtBrand.getScene().getWindow();
-            stage.close();
-            FXMLLoader loader = new FXMLLoader(getClass().getResource("/view/Login.fxml"));
-            Parent root = loader.load();
-            Stage loginStage = new Stage();
-            loginStage.setTitle("ReTech - Login");
-            loginStage.setScene(new Scene(root));
-            loginStage.show();
+            NavigationUtil.navigateTo("/view/Login.fxml", "Login", stage);
         } catch (Exception e) {
-            e.printStackTrace();
+            logger.severe("Logout error: " + e.getMessage());
         }
     }
 
     @FXML private void goToDashboard() { navigateTo("/view/Dashboard.fxml", "Dashboard"); }
     @FXML private void goToCustomers() { navigateTo("/view/Customer.fxml", "Customers"); }
-    @FXML private void goToDeviceIntake() { /* මේකේ ඉන්න නිසා මොකුත් නෑ */ }
+    @FXML private void goToDeviceIntake() { /* මේකේ ඉන්න නිසා */ }
     @FXML private void goToRepairManagement() { navigateTo("/view/RepairManagement.fxml", "Repair Management"); }
     @FXML private void goToSpareParts() { navigateTo("/view/SpareParts.fxml", "Spare Parts"); }
     @FXML private void goToPartsAllocation() { navigateTo("/view/PartsAllocation.fxml", "Parts Allocation"); }

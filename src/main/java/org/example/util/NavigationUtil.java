@@ -12,7 +12,7 @@ public class NavigationUtil {
             Parent root = loader.load();
             currentStage.setTitle("ReTech - " + title);
             currentStage.setScene(new Scene(root));
-            currentStage.show();
+            // currentStage.show(); ← මේක අයින් කරන්න
         } catch (Exception e) {
             e.printStackTrace();
         }

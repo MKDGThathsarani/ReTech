@@ -2,9 +2,6 @@ package org.example.controllers;
 
 import javafx.collections.FXCollections;
 import javafx.fxml.FXML;
-import javafx.fxml.FXMLLoader;
-import javafx.scene.Parent;
-import javafx.scene.Scene;
 import javafx.scene.control.*;
 import javafx.scene.control.cell.PropertyValueFactory;
 import javafx.stage.Stage;
@@ -14,8 +11,11 @@ import org.example.util.NavigationUtil;
 
 import java.math.BigDecimal;
 import java.util.List;
+import java.util.logging.Logger;
 
 public class RepairManagementController {
+
+    private static final Logger logger = Logger.getLogger(RepairManagementController.class.getName());
 
     @FXML private ComboBox<String> cmbFilter, cmbStatus;
     @FXML private TextField txtSearch, txtCharge;
@@ -75,7 +75,6 @@ public class RepairManagementController {
         alert.showAndWait();
     }
 
-    // Navigation Methods
     private void navigateTo(String fxmlPath, String title) {
         Stage stage = (Stage) tblRepairs.getScene().getWindow();
         NavigationUtil.navigateTo(fxmlPath, title, stage);
@@ -85,15 +84,9 @@ public class RepairManagementController {
     private void handleLogout() {
         try {
             Stage stage = (Stage) tblRepairs.getScene().getWindow();
-            stage.close();
-            FXMLLoader loader = new FXMLLoader(getClass().getResource("/view/Login.fxml"));
-            Parent root = loader.load();
-            Stage loginStage = new Stage();
-            loginStage.setTitle("ReTech - Login");
-            loginStage.setScene(new Scene(root));
-            loginStage.show();
+            NavigationUtil.navigateTo("/view/Login.fxml", "Login", stage);
         } catch (Exception e) {
-            e.printStackTrace();
+            logger.severe("Logout error: " + e.getMessage());
         }
     }
 

@@ -2,9 +2,6 @@ package org.example.controllers;
 
 import javafx.collections.FXCollections;
 import javafx.fxml.FXML;
-import javafx.fxml.FXMLLoader;
-import javafx.scene.Parent;
-import javafx.scene.Scene;
 import javafx.scene.control.*;
 import javafx.stage.Stage;
 import org.example.dao.InvoiceDAO;
@@ -18,8 +15,11 @@ import org.hibernate.Session;
 
 import java.math.BigDecimal;
 import java.util.List;
+import java.util.logging.Logger;
 
 public class InvoiceController {
+
+    private static final Logger logger = Logger.getLogger(InvoiceController.class.getName());
 
     @FXML private ComboBox<Repair> cmbRepair;
     @FXML private TextField txtServiceCharge, txtAmountPaid;
@@ -42,7 +42,9 @@ public class InvoiceController {
             BigDecimal total = parts.stream().map(RepairPart::getLineTotal).reduce(BigDecimal.ZERO, BigDecimal::add);
             lblPartsTotal.setText("Rs. " + total.setScale(2));
             updateTotal();
-        } catch (Exception e) { e.printStackTrace(); }
+        } catch (Exception e) {
+            logger.severe("Error calculating parts total: " + e.getMessage());
+        }
     }
 
     private void updateTotal() {
@@ -82,12 +84,12 @@ public class InvoiceController {
             selected.setStatus("Collected");
             repairDAO.update(selected);
         } catch (Exception e) {
+            logger.severe("Error saving invoice: " + e.getMessage());
             lblMessage.setText("Error: " + e.getMessage());
             lblMessage.setStyle("-fx-text-fill: red;");
         }
     }
 
-    // Navigation Methods
     private void navigateTo(String fxmlPath, String title) {
         Stage stage = (Stage) cmbRepair.getScene().getWindow();
         NavigationUtil.navigateTo(fxmlPath, title, stage);
@@ -97,15 +99,9 @@ public class InvoiceController {
     private void handleLogout() {
         try {
             Stage stage = (Stage) cmbRepair.getScene().getWindow();
-            stage.close();
-            FXMLLoader loader = new FXMLLoader(getClass().getResource("/view/Login.fxml"));
-            Parent root = loader.load();
-            Stage loginStage = new Stage();
-            loginStage.setTitle("ReTech - Login");
-            loginStage.setScene(new Scene(root));
-            loginStage.show();
+            NavigationUtil.navigateTo("/view/Login.fxml", "Login", stage);
         } catch (Exception e) {
-            e.printStackTrace();
+            logger.severe("Logout error: " + e.getMessage());
         }
     }
 
@@ -115,7 +111,7 @@ public class InvoiceController {
     @FXML private void goToRepairManagement() { navigateTo("/view/RepairManagement.fxml", "Repair Management"); }
     @FXML private void goToSpareParts() { navigateTo("/view/SpareParts.fxml", "Spare Parts"); }
     @FXML private void goToPartsAllocation() { navigateTo("/view/PartsAllocation.fxml", "Parts Allocation"); }
-    @FXML private void goToInvoice() { /* මේකේ ඉන්න නිසා මොකුත් නෑ */ }
+    @FXML private void goToInvoice() { /* මේකේ ඉන්න නිසා */ }
     @FXML private void goToRepairHistory() { navigateTo("/view/RepairHistory.fxml", "Repair History"); }
     @FXML private void goToReports() { navigateTo("/view/Reports.fxml", "Reports"); }
 }

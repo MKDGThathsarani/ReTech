@@ -2,9 +2,6 @@ package org.example.controllers;
 
 import javafx.collections.FXCollections;
 import javafx.fxml.FXML;
-import javafx.fxml.FXMLLoader;
-import javafx.scene.Parent;
-import javafx.scene.Scene;
 import javafx.scene.chart.BarChart;
 import javafx.scene.chart.XYChart;
 import javafx.scene.control.*;
@@ -20,8 +17,11 @@ import org.example.util.NavigationUtil;
 import java.math.BigDecimal;
 import java.time.LocalDate;
 import java.util.List;
+import java.util.logging.Logger;
 
 public class ReportsController {
+
+    private static final Logger logger = Logger.getLogger(ReportsController.class.getName());
 
     @FXML private DatePicker dpFrom, dpTo;
     @FXML private Label lblTotalRevenue, lblTotalRepairs, lblCompletedRepairs;
@@ -85,15 +85,9 @@ public class ReportsController {
     private void handleLogout() {
         try {
             Stage stage = (Stage) dpFrom.getScene().getWindow();
-            stage.close();
-            FXMLLoader loader = new FXMLLoader(getClass().getResource("/view/Login.fxml"));
-            Parent root = loader.load();
-            Stage loginStage = new Stage();
-            loginStage.setTitle("ReTech - Login");
-            loginStage.setScene(new Scene(root));
-            loginStage.show();
+            NavigationUtil.navigateTo("/view/Login.fxml", "Login", stage);
         } catch (Exception e) {
-            e.printStackTrace();
+            logger.severe("Logout error: " + e.getMessage());
         }
     }
 
@@ -105,5 +99,5 @@ public class ReportsController {
     @FXML private void goToPartsAllocation() { navigateTo("/view/PartsAllocation.fxml", "Parts Allocation"); }
     @FXML private void goToInvoice() { navigateTo("/view/Invoice.fxml", "Invoice & Payment"); }
     @FXML private void goToRepairHistory() { navigateTo("/view/RepairHistory.fxml", "Repair History"); }
-    @FXML private void goToReports() { /* මේකේ ඉන්න නිසා මොකුත් නෑ */ }
+    @FXML private void goToReports() { /* මේකේ ඉන්න නිසා */ }
 }

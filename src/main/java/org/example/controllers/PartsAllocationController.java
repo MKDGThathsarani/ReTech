@@ -6,9 +6,6 @@ import javafx.beans.property.SimpleStringProperty;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import javafx.fxml.FXML;
-import javafx.fxml.FXMLLoader;
-import javafx.scene.Parent;
-import javafx.scene.Scene;
 import javafx.scene.control.*;
 import javafx.stage.Stage;
 import org.example.dao.RepairDAO;
@@ -20,8 +17,11 @@ import org.example.service.PartsAllocationService;
 import org.example.util.NavigationUtil;
 
 import java.math.BigDecimal;
+import java.util.logging.Logger;
 
 public class PartsAllocationController {
+
+    private static final Logger logger = Logger.getLogger(PartsAllocationController.class.getName());
 
     @FXML private ComboBox<Repair> cmbRepair;
     @FXML private ComboBox<SparePart> cmbPart;
@@ -93,7 +93,10 @@ public class PartsAllocationController {
             allocationService.confirmAllocation(currentAllocations);
             showAlert("Success", "Parts allocated successfully!");
             handleClear();
-        } catch (Exception e) { showAlert("Error", e.getMessage()); }
+        } catch (Exception e) {
+            logger.severe("Allocation error: " + e.getMessage());
+            showAlert("Error", e.getMessage());
+        }
     }
 
     @FXML
@@ -112,7 +115,6 @@ public class PartsAllocationController {
         alert.showAndWait();
     }
 
-    // Navigation Methods
     private void navigateTo(String fxmlPath, String title) {
         Stage stage = (Stage) tblAllocations.getScene().getWindow();
         NavigationUtil.navigateTo(fxmlPath, title, stage);
@@ -122,15 +124,9 @@ public class PartsAllocationController {
     private void handleLogout() {
         try {
             Stage stage = (Stage) tblAllocations.getScene().getWindow();
-            stage.close();
-            FXMLLoader loader = new FXMLLoader(getClass().getResource("/view/Login.fxml"));
-            Parent root = loader.load();
-            Stage loginStage = new Stage();
-            loginStage.setTitle("ReTech - Login");
-            loginStage.setScene(new Scene(root));
-            loginStage.show();
+            NavigationUtil.navigateTo("/view/Login.fxml", "Login", stage);
         } catch (Exception e) {
-            e.printStackTrace();
+            logger.severe("Logout error: " + e.getMessage());
         }
     }
 
@@ -139,7 +135,7 @@ public class PartsAllocationController {
     @FXML private void goToDeviceIntake() { navigateTo("/view/DeviceIntake.fxml", "Device Intake"); }
     @FXML private void goToRepairManagement() { navigateTo("/view/RepairManagement.fxml", "Repair Management"); }
     @FXML private void goToSpareParts() { navigateTo("/view/SpareParts.fxml", "Spare Parts"); }
-    @FXML private void goToPartsAllocation() { /* මේකේ ඉන්න නිසා මොකුත් නෑ */ }
+    @FXML private void goToPartsAllocation() { /* මේකේ ඉන්න නිසා */ }
     @FXML private void goToInvoice() { navigateTo("/view/Invoice.fxml", "Invoice & Payment"); }
     @FXML private void goToRepairHistory() { navigateTo("/view/RepairHistory.fxml", "Repair History"); }
     @FXML private void goToReports() { navigateTo("/view/Reports.fxml", "Reports"); }

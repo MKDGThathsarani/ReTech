@@ -2,9 +2,6 @@ package org.example.controllers;
 
 import javafx.collections.FXCollections;
 import javafx.fxml.FXML;
-import javafx.fxml.FXMLLoader;
-import javafx.scene.Parent;
-import javafx.scene.Scene;
 import javafx.scene.control.*;
 import javafx.scene.control.cell.PropertyValueFactory;
 import javafx.stage.Stage;
@@ -14,8 +11,11 @@ import org.example.util.NavigationUtil;
 
 import java.math.BigDecimal;
 import java.util.List;
+import java.util.logging.Logger;
 
 public class SparePartsController {
+
+    private static final Logger logger = Logger.getLogger(SparePartsController.class.getName());
 
     @FXML private TextField txtPartId, txtName, txtCompatible, txtUnitPrice, txtStockQty, txtReorderLevel;
     @FXML private ComboBox<String> cmbCategory;
@@ -77,7 +77,10 @@ public class SparePartsController {
             loadTable();
             handleClear();
             showAlert("Success", "Part Added!");
-        } catch (Exception e) { showAlert("Error", "Invalid input: " + e.getMessage()); }
+        } catch (Exception e) {
+            logger.severe("Error adding part: " + e.getMessage());
+            showAlert("Error", "Invalid input: " + e.getMessage());
+        }
     }
 
     @FXML
@@ -94,7 +97,10 @@ public class SparePartsController {
             dao.update(selected);
             loadTable();
             showAlert("Success", "Part Updated!");
-        } catch (Exception e) { showAlert("Error", "Invalid input: " + e.getMessage()); }
+        } catch (Exception e) {
+            logger.severe("Error updating part: " + e.getMessage());
+            showAlert("Error", "Invalid input: " + e.getMessage());
+        }
     }
 
     @FXML
@@ -141,7 +147,6 @@ public class SparePartsController {
         alert.showAndWait();
     }
 
-    // Navigation Methods
     private void navigateTo(String fxmlPath, String title) {
         Stage stage = (Stage) tblParts.getScene().getWindow();
         NavigationUtil.navigateTo(fxmlPath, title, stage);
@@ -151,15 +156,9 @@ public class SparePartsController {
     private void handleLogout() {
         try {
             Stage stage = (Stage) tblParts.getScene().getWindow();
-            stage.close();
-            FXMLLoader loader = new FXMLLoader(getClass().getResource("/view/Login.fxml"));
-            Parent root = loader.load();
-            Stage loginStage = new Stage();
-            loginStage.setTitle("ReTech - Login");
-            loginStage.setScene(new Scene(root));
-            loginStage.show();
+            NavigationUtil.navigateTo("/view/Login.fxml", "Login", stage);
         } catch (Exception e) {
-            e.printStackTrace();
+            logger.severe("Logout error: " + e.getMessage());
         }
     }
 
@@ -167,7 +166,7 @@ public class SparePartsController {
     @FXML private void goToCustomers() { navigateTo("/view/Customer.fxml", "Customers"); }
     @FXML private void goToDeviceIntake() { navigateTo("/view/DeviceIntake.fxml", "Device Intake"); }
     @FXML private void goToRepairManagement() { navigateTo("/view/RepairManagement.fxml", "Repair Management"); }
-    @FXML private void goToSpareParts() { /* මේකේ ඉන්න නිසා මොකුත් නෑ */ }
+    @FXML private void goToSpareParts() { /* මේකේ ඉන්න නිසා */ }
     @FXML private void goToPartsAllocation() { navigateTo("/view/PartsAllocation.fxml", "Parts Allocation"); }
     @FXML private void goToInvoice() { navigateTo("/view/Invoice.fxml", "Invoice & Payment"); }
     @FXML private void goToRepairHistory() { navigateTo("/view/RepairHistory.fxml", "Repair History"); }
