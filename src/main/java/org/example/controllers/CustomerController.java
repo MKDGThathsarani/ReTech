@@ -145,4 +145,5 @@ public class CustomerController {
     @FXML private void goToInvoice() { navigateTo("/view/Invoice.fxml", "Invoice & Payment"); }
     @FXML private void goToRepairHistory() { navigateTo("/view/RepairHistory.fxml", "Repair History"); }
     @FXML private void goToReports() { navigateTo("/view/Reports.fxml", "Reports"); }
+    @FXML private void goToCustomers() { /* මේකේ ඉන්න නිසා මොකුත් නෑ */ }
 }
