@@ -22,15 +22,19 @@ import java.util.logging.Logger;
 public class PartsAllocationController {
 
     private static final Logger logger = Logger.getLogger(PartsAllocationController.class.getName());
+    private static final String TITLE_ERROR = "Error";
+    private static final String TITLE_SUCCESS = "Success";
 
     @FXML private ComboBox<Repair> cmbRepair;
     @FXML private ComboBox<SparePart> cmbPart;
     @FXML private TextField txtQty;
     @FXML private Label lblTotalCost;
     @FXML private TableView<RepairPart> tblAllocations;
+
     @FXML private TableColumn<RepairPart, String> colPart;
     @FXML private TableColumn<RepairPart, Integer> colQty;
-    @FXML private TableColumn<RepairPart, BigDecimal> colPrice, colLineTotal;
+    @FXML private TableColumn<RepairPart, BigDecimal> colPrice;
+    @FXML private TableColumn<RepairPart, BigDecimal> colLineTotal;
     @FXML private TableColumn<RepairPart, Void> colAction;
 
     private final RepairDAO repairDAO = new RepairDAO();
@@ -68,14 +72,14 @@ public class PartsAllocationController {
     @FXML
     private void handleAddPart() {
         SparePart part = cmbPart.getValue();
-        if (part == null) { showAlert("Error", "Select a part first!"); return; }
+        if (part == null) { showAlert(TITLE_ERROR, "Select a part first!"); return; }
         try {
             int qty = Integer.parseInt(txtQty.getText());
             if (qty <= 0) throw new NumberFormatException();
             RepairPart rp = new RepairPart(null, part.getPartId(), qty, part.getUnitPrice());
             currentAllocations.add(rp);
             updateTotal();
-        } catch (NumberFormatException e) { showAlert("Error", "Enter a valid quantity!"); }
+        } catch (NumberFormatException e) { showAlert(TITLE_ERROR, "Enter a valid quantity!"); }
     }
 
     private void updateTotal() {
@@ -86,16 +90,16 @@ public class PartsAllocationController {
     @FXML
     private void handleConfirm() {
         Repair selectedRepair = cmbRepair.getValue();
-        if (selectedRepair == null) { showAlert("Error", "Select a repair job first!"); return; }
-        if (currentAllocations.isEmpty()) { showAlert("Error", "No parts allocated!"); return; }
+        if (selectedRepair == null) { showAlert(TITLE_ERROR, "Select a repair job first!"); return; }
+        if (currentAllocations.isEmpty()) { showAlert(TITLE_ERROR, "No parts allocated!"); return; }
         try {
             for (RepairPart rp : currentAllocations) rp.setRepairId(selectedRepair.getRepairId());
             allocationService.confirmAllocation(currentAllocations);
-            showAlert("Success", "Parts allocated successfully!");
+            showAlert(TITLE_SUCCESS, "Parts allocated successfully!");
             handleClear();
         } catch (Exception e) {
             logger.severe("Allocation error: " + e.getMessage());
-            showAlert("Error", e.getMessage());
+            showAlert(TITLE_ERROR, e.getMessage());
         }
     }
 
