@@ -122,7 +122,16 @@ public class DashboardController {
 
     @FXML
     private void goToReports() {
-        // අපි Reports.fxml එක පස්සේ හදමු
+        try {
+            javafx.stage.Stage stage = (javafx.stage.Stage) tblRepairs.getScene().getWindow();
+            stage.close();
+            javafx.fxml.FXMLLoader loader = new javafx.fxml.FXMLLoader(getClass().getResource("/view/Reports.fxml"));
+            javafx.scene.Parent root = loader.load();
+            javafx.stage.Stage newStage = new javafx.stage.Stage();
+            newStage.setTitle("ReTech - Reports");
+            newStage.setScene(new javafx.scene.Scene(root));
+            newStage.show();
+        } catch (Exception e) { e.printStackTrace(); }
     }
 
     @FXML

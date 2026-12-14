@@ -15,7 +15,7 @@
                 <Label text="🔧" style="-fx-font-size: 28px; -fx-text-fill: white; -fx-background-color: #1A5CB0; -fx-background-radius: 8; -fx-padding: 5 8 5 8;"/>
                 <VBox>
                     <Label text="ReTech" style="-fx-font-size: 26px; -fx-font-weight: bold; -fx-text-fill: white;"/>
-                    <Label text="Electronic Device Repair &amp; Service Center" wrapping="true" style="-fx-font-size: 8px; -fx-text-fill: #A8C5E8;"/>
+                    <Label text="Electronic Device Repair &amp; Service Center" wrapText="truetrue" style="-fx-font-size: 8px; -fx-text-fill: #A8C5E8;"/>
                 </VBox>
             </HBox>
 
