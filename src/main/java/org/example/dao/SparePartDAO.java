@@ -44,4 +44,12 @@ public class SparePartDAO {
             return s.createQuery("from SparePart order by name", SparePart.class).list();
         }
     }
+
+    // ⬇️ අලුතෙන් එකතු කළා (Reports සඳහා)
+    public List<SparePart> findLowStock() {
+        try (Session s = HibernateUtil.getSessionFactory().openSession()) {
+            return s.createQuery(
+                    "from SparePart where stockQty <= reorderLevel", SparePart.class).list();
+        }
+    }
 }
