@@ -29,4 +29,13 @@ public class RepairDAO {
             return session.createQuery("from Repair order by receivedDate desc", Repair.class).list();
         }
     }
+
+    // ⬇️ අලුතෙන් එකතු කළා (Reports සඳහා)
+    public long countByStatus(String status) {
+        try (Session session = HibernateUtil.getSessionFactory().openSession()) {
+            return session.createQuery(
+                            "select count(*) from Repair where status = :st", Long.class)
+                    .setParameter("st", status).uniqueResult();
+        }
+    }
 }
