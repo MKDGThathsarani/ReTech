@@ -11,6 +11,7 @@ import org.example.util.NavigationUtil;
 
 import java.math.BigDecimal;
 import java.time.LocalDate;
+import java.time.ZoneId;
 import java.util.List;
 import java.util.logging.Logger;
 
@@ -18,10 +19,16 @@ public class RepairHistoryController {
 
     private static final Logger logger = Logger.getLogger(RepairHistoryController.class.getName());
 
-    @FXML private DatePicker dpFrom, dpTo;
+    @FXML private DatePicker dpFrom;
+    @FXML private DatePicker dpTo;
     @FXML private ComboBox<String> cmbStatus;
+
     @FXML private TableView<Repair> tblHistory;
-    @FXML private TableColumn<Repair, String> colRepairId, colCustomer, colDevice, colCompleted, colStatus;
+    @FXML private TableColumn<Repair, String> colRepairId;
+    @FXML private TableColumn<Repair, String> colCustomer;
+    @FXML private TableColumn<Repair, String> colDevice;
+    @FXML private TableColumn<Repair, String> colCompleted;
+    @FXML private TableColumn<Repair, String> colStatus;
     @FXML private TableColumn<Repair, BigDecimal> colAmount;
 
     private final RepairDAO repairDAO = new RepairDAO();
@@ -36,8 +43,9 @@ public class RepairHistoryController {
 
         cmbStatus.setItems(FXCollections.observableArrayList("All", "Collected", "Cancelled"));
         cmbStatus.setValue("Collected");
-        dpFrom.setValue(LocalDate.now().minusMonths(1));
-        dpTo.setValue(LocalDate.now());
+
+        dpFrom.setValue(LocalDate.now(ZoneId.systemDefault()).minusMonths(1));
+        dpTo.setValue(LocalDate.now(ZoneId.systemDefault()));
 
         loadData();
     }
