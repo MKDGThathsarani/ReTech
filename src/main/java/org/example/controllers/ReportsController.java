@@ -10,24 +10,33 @@ import javafx.stage.Stage;
 import org.example.dao.InvoiceDAO;
 import org.example.dao.RepairDAO;
 import org.example.dao.SparePartDAO;
+import org.example.model.Invoice;
 import org.example.model.Repair;
 import org.example.model.SparePart;
 import org.example.util.NavigationUtil;
 
 import java.math.BigDecimal;
 import java.time.LocalDate;
+import java.time.ZoneId;
 import java.util.List;
 import java.util.logging.Logger;
 
 public class ReportsController {
 
     private static final Logger logger = Logger.getLogger(ReportsController.class.getName());
+    private static final String STATUS_COLLECTED = "Collected";
 
-    @FXML private DatePicker dpFrom, dpTo;
-    @FXML private Label lblTotalRevenue, lblTotalRepairs, lblCompletedRepairs;
+    @FXML private DatePicker dpFrom;
+    @FXML private DatePicker dpTo;
+
+    @FXML private Label lblTotalRevenue;
+    @FXML private Label lblTotalRepairs;
+    @FXML private Label lblCompletedRepairs;
+
     @FXML private TableView<SparePart> tblLowStock;
     @FXML private TableColumn<SparePart, String> colPartName;
     @FXML private TableColumn<SparePart, Integer> colStockQty;
+
     @FXML private BarChart<String, Number> barChart;
 
     private final InvoiceDAO invoiceDAO = new InvoiceDAO();
@@ -39,8 +48,8 @@ public class ReportsController {
         colPartName.setCellValueFactory(new PropertyValueFactory<>("name"));
         colStockQty.setCellValueFactory(new PropertyValueFactory<>("stockQty"));
 
-        dpFrom.setValue(LocalDate.now().minusMonths(1));
-        dpTo.setValue(LocalDate.now());
+        dpFrom.setValue(LocalDate.now(ZoneId.systemDefault()).minusMonths(1));
+        dpTo.setValue(LocalDate.now(ZoneId.systemDefault()));
 
         handleGenerateReport();
     }
@@ -49,10 +58,12 @@ public class ReportsController {
     private void handleGenerateReport() {
         List<Repair> repairs = repairDAO.findAll();
         long totalRepairs = repairs.size();
-        long completedRepairs = repairs.stream().filter(r -> "Collected".equals(r.getStatus())).count();
+        long completedRepairs = repairs.stream()
+                .filter(r -> STATUS_COLLECTED.equals(r.getStatus()))
+                .count();
 
         BigDecimal totalRevenue = invoiceDAO.findAll().stream()
-                .map(inv -> inv.getGrandTotal())
+                .map(Invoice::getGrandTotal)
                 .reduce(BigDecimal.ZERO, BigDecimal::add);
 
         lblTotalRepairs.setText(String.valueOf(totalRepairs));
@@ -70,7 +81,7 @@ public class ReportsController {
         series.getData().add(new XYChart.Data<>("Diagnosing", repairDAO.countByStatus("Diagnosing")));
         series.getData().add(new XYChart.Data<>("In Progress", repairDAO.countByStatus("In Progress")));
         series.getData().add(new XYChart.Data<>("Ready", repairDAO.countByStatus("Ready for Collection")));
-        series.getData().add(new XYChart.Data<>("Collected", repairDAO.countByStatus("Collected")));
+        series.getData().add(new XYChart.Data<>(STATUS_COLLECTED, repairDAO.countByStatus(STATUS_COLLECTED)));
         series.getData().add(new XYChart.Data<>("Cancelled", repairDAO.countByStatus("Cancelled")));
 
         barChart.getData().add(series);
