@@ -16,13 +16,31 @@ import java.util.logging.Logger;
 public class SparePartsController {
 
     private static final Logger logger = Logger.getLogger(SparePartsController.class.getName());
+    private static final String TITLE_SUCCESS = "Success";
+    private static final String TITLE_ERROR = "Error";
+    private static final String MSG_SELECT_PART = "Select a part first!";
 
-    @FXML private TextField txtPartId, txtName, txtCompatible, txtUnitPrice, txtStockQty, txtReorderLevel;
+    @FXML private TextField txtPartId;
+    @FXML private TextField txtName;
+    @FXML private TextField txtCompatible;
+    @FXML private TextField txtUnitPrice;
+    @FXML private TextField txtStockQty;
+    @FXML private TextField txtReorderLevel;
+
     @FXML private ComboBox<String> cmbCategory;
+
     @FXML private TableView<SparePart> tblParts;
-    @FXML private TableColumn<SparePart, String> colPartId, colName, colCategory, colCompatible;
+
+    @FXML private TableColumn<SparePart, String> colPartId;
+    @FXML private TableColumn<SparePart, String> colName;
+    @FXML private TableColumn<SparePart, String> colCategory;
+    @FXML private TableColumn<SparePart, String> colCompatible;
+
     @FXML private TableColumn<SparePart, BigDecimal> colPrice;
-    @FXML private TableColumn<SparePart, Integer> colStock, colReorder;
+
+    @FXML private TableColumn<SparePart, Integer> colStock;
+    @FXML private TableColumn<SparePart, Integer> colReorder;
+
     @FXML private Label lblTotal;
 
     private final SparePartDAO dao = new SparePartDAO();
@@ -76,17 +94,17 @@ public class SparePartsController {
             dao.save(p);
             loadTable();
             handleClear();
-            showAlert("Success", "Part Added!");
+            showAlert(TITLE_SUCCESS, "Part Added!");
         } catch (Exception e) {
             logger.severe("Error adding part: " + e.getMessage());
-            showAlert("Error", "Invalid input: " + e.getMessage());
+            showAlert(TITLE_ERROR, "Invalid input: " + e.getMessage());
         }
     }
 
     @FXML
     private void handleUpdate() {
         SparePart selected = tblParts.getSelectionModel().getSelectedItem();
-        if (selected == null) { showAlert("Error", "Select a part first!"); return; }
+        if (selected == null) { showAlert(TITLE_ERROR, MSG_SELECT_PART); return; }
         try {
             selected.setName(txtName.getText());
             selected.setCategory(cmbCategory.getValue());
@@ -96,27 +114,27 @@ public class SparePartsController {
             selected.setReorderLevel(Integer.parseInt(txtReorderLevel.getText()));
             dao.update(selected);
             loadTable();
-            showAlert("Success", "Part Updated!");
+            showAlert(TITLE_SUCCESS, "Part Updated!");
         } catch (Exception e) {
             logger.severe("Error updating part: " + e.getMessage());
-            showAlert("Error", "Invalid input: " + e.getMessage());
+            showAlert(TITLE_ERROR, "Invalid input: " + e.getMessage());
         }
     }
 
     @FXML
     private void handleDelete() {
         SparePart selected = tblParts.getSelectionModel().getSelectedItem();
-        if (selected == null) { showAlert("Error", "Select a part first!"); return; }
+        if (selected == null) { showAlert(TITLE_ERROR, MSG_SELECT_PART); return; }
         dao.delete(selected.getPartId());
         loadTable();
         handleClear();
-        showAlert("Success", "Part Deleted!");
+        showAlert(TITLE_SUCCESS, "Part Deleted!");
     }
 
     @FXML
     private void handleRestock() {
         SparePart selected = tblParts.getSelectionModel().getSelectedItem();
-        if (selected == null) { showAlert("Error", "Select a part first!"); return; }
+        if (selected == null) { showAlert(TITLE_ERROR, MSG_SELECT_PART); return; }
         TextInputDialog dialog = new TextInputDialog("10");
         dialog.setTitle("Restock");
         dialog.setHeaderText("Restock " + selected.getName());
@@ -127,8 +145,11 @@ public class SparePartsController {
                 selected.setStockQty(selected.getStockQty() + add);
                 dao.update(selected);
                 loadTable();
-                showAlert("Success", "Restocked " + add + " items!");
-            } catch (NumberFormatException e) { showAlert("Error", "Invalid quantity!"); }
+                showAlert(TITLE_SUCCESS, "Restocked " + add + " items!");
+            } catch (NumberFormatException e) {
+                logger.severe("Invalid quantity: " + e.getMessage());
+                showAlert(TITLE_ERROR, "Invalid quantity!");
+            }
         });
     }
 
