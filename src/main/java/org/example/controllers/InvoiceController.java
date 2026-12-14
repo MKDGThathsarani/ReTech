@@ -15,6 +15,7 @@ import org.hibernate.Session;
 
 import java.math.BigDecimal;
 import java.util.List;
+import java.util.logging.Level;
 import java.util.logging.Logger;
 
 public class InvoiceController {
@@ -22,9 +23,15 @@ public class InvoiceController {
     private static final Logger logger = Logger.getLogger(InvoiceController.class.getName());
 
     @FXML private ComboBox<Repair> cmbRepair;
-    @FXML private TextField txtServiceCharge, txtAmountPaid;
-    @FXML private RadioButton rbCash, rbCard;
-    @FXML private Label lblPartsTotal, lblServiceCharge, lblGrandTotal, lblChange, lblMessage;
+    @FXML private TextField txtServiceCharge;
+    @FXML private TextField txtAmountPaid;
+    @FXML private RadioButton rbCash;
+    @FXML private RadioButton rbCard;
+    @FXML private Label lblPartsTotal;
+    @FXML private Label lblServiceCharge;
+    @FXML private Label lblGrandTotal;
+    @FXML private Label lblChange;
+    @FXML private Label lblMessage;
 
     private final RepairDAO repairDAO = new RepairDAO();
     private final InvoiceDAO invoiceDAO = new InvoiceDAO();
@@ -32,18 +39,21 @@ public class InvoiceController {
     @FXML
     public void initialize() {
         cmbRepair.setItems(FXCollections.observableArrayList(repairDAO.findAll()));
-        cmbRepair.valueProperty().addListener((obs, old, val) -> { if (val != null) calculatePartsTotal(val.getRepairId()); });
+        cmbRepair.valueProperty().addListener((obs, old, val) -> {
+            if (val != null) calculatePartsTotal(val.getRepairId());
+        });
         txtServiceCharge.textProperty().addListener((obs, old, val) -> updateTotal());
     }
 
     private void calculatePartsTotal(String repairId) {
         try (Session s = HibernateUtil.getSessionFactory().openSession()) {
-            List<RepairPart> parts = s.createQuery("from RepairPart where repairId = :r", RepairPart.class).setParameter("r", repairId).list();
+            List<RepairPart> parts = s.createQuery("from RepairPart where repairId = :r", RepairPart.class)
+                    .setParameter("r", repairId).list();
             BigDecimal total = parts.stream().map(RepairPart::getLineTotal).reduce(BigDecimal.ZERO, BigDecimal::add);
             lblPartsTotal.setText("Rs. " + total.setScale(2));
             updateTotal();
         } catch (Exception e) {
-            logger.severe("Error calculating parts total: " + e.getMessage());
+            logger.log(Level.SEVERE, "Error calculating parts total: {0}", e.getMessage());
         }
     }
 
@@ -63,7 +73,11 @@ public class InvoiceController {
     @FXML
     private void handleSaveInvoice() {
         Repair selected = cmbRepair.getValue();
-        if (selected == null) { lblMessage.setText("Select a repair first!"); lblMessage.setStyle("-fx-text-fill: red;"); return; }
+        if (selected == null) {
+            lblMessage.setText("Select a repair first!");
+            lblMessage.setStyle("-fx-text-fill: red;");
+            return;
+        }
         try {
             Invoice inv = new Invoice();
             inv.setInvoiceId("INV-" + System.currentTimeMillis());
@@ -84,7 +98,7 @@ public class InvoiceController {
             selected.setStatus("Collected");
             repairDAO.update(selected);
         } catch (Exception e) {
-            logger.severe("Error saving invoice: " + e.getMessage());
+            logger.log(Level.SEVERE, "Error saving invoice: {0}", e.getMessage());
             lblMessage.setText("Error: " + e.getMessage());
             lblMessage.setStyle("-fx-text-fill: red;");
         }
@@ -101,7 +115,7 @@ public class InvoiceController {
             Stage stage = (Stage) cmbRepair.getScene().getWindow();
             NavigationUtil.navigateTo("/view/Login.fxml", "Login", stage);
         } catch (Exception e) {
-            logger.severe("Logout error: " + e.getMessage());
+            logger.log(Level.SEVERE, "Logout error: {0}", e.getMessage());
         }
     }
 
