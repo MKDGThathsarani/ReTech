@@ -23,8 +23,8 @@
                 <Button text="📋  Device Intake" maxWidth="Infinity" alignment="CENTER_LEFT" onAction="#goToDeviceIntake" style="-fx-background-color: transparent; -fx-text-fill: white; -fx-font-size: 14px; -fx-padding: 10 12;"/>
                 <Button text="🔧  Repair Management" maxWidth="Infinity" alignment="CENTER_LEFT" onAction="#goToRepairManagement" style="-fx-background-color: transparent; -fx-text-fill: white; -fx-font-size: 14px; -fx-padding: 10 12;"/>
                 <Button text="📦  Spare Parts" maxWidth="Infinity" alignment="CENTER_LEFT" onAction="#goToSpareParts" style="-fx-background-color: transparent; -fx-text-fill: white; -fx-font-size: 14px; -fx-padding: 10 12;"/>
-                <Button text="🧩  Parts Allocation" maxWidth="Infinity" alignment="CENTER_LEFT" onAction="#goToPartsAllocation" style="-fx-background-color: transparent; -fx-text-fill: white; -fx-font-size: 14px; -fx-padding: 10 12;"/>
-                <Button text="🧾  Invoice &amp; Payment" maxWidth="Infinity" alignment="CENTER_LEFT" onAction="#goToInvoice" style="-fx-background-color: transparent; -fx-text-fill: white; -fx-font-size: 14px; -fx-padding: 10 12;"/>
+                <Button text="🔗  Parts Allocation" maxWidth="Infinity" alignment="CENTER_LEFT" onAction="#goToPartsAllocation" style="-fx-background-color: transparent; -fx-text-fill: white; -fx-font-size: 14px; -fx-padding: 10 12;"/>
+                <Button text="💰  Invoice &amp; Payment" maxWidth="Infinity" alignment="CENTER_LEFT" onAction="#goToInvoice" style="-fx-background-color: transparent; -fx-text-fill: white; -fx-font-size: 14px; -fx-padding: 10 12;"/>
                 <Button text="🕒  Repair History" maxWidth="Infinity" alignment="CENTER_LEFT" style="-fx-background-color: #1E88E5; -fx-text-fill: white; -fx-font-size: 14px; -fx-font-weight: bold; -fx-padding: 10 12; -fx-background-radius: 8;"/>
                 <Button text="📊  Reports" maxWidth="Infinity" alignment="CENTER_LEFT" onAction="#goToReports" style="-fx-background-color: transparent; -fx-text-fill: white; -fx-font-size: 14px; -fx-padding: 10 12;"/>
             </VBox>
