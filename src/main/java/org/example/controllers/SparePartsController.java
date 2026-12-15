@@ -2,9 +2,6 @@ package org.example.controllers;
 
 import javafx.collections.FXCollections;
 import javafx.fxml.FXML;
-import javafx.fxml.FXMLLoader;
-import javafx.scene.Parent;
-import javafx.scene.Scene;
 import javafx.scene.control.*;
 import javafx.scene.control.cell.PropertyValueFactory;
 import javafx.stage.Stage;
@@ -14,15 +11,36 @@ import org.example.util.NavigationUtil;
 
 import java.math.BigDecimal;
 import java.util.List;
+import java.util.logging.Logger;
 
 public class SparePartsController {
 
-    @FXML private TextField txtPartId, txtName, txtCompatible, txtUnitPrice, txtStockQty, txtReorderLevel;
+    private static final Logger logger = Logger.getLogger(SparePartsController.class.getName());
+    private static final String TITLE_SUCCESS = "Success";
+    private static final String TITLE_ERROR = "Error";
+    private static final String MSG_SELECT_PART = "Select a part first!";
+
+    @FXML private TextField txtPartId;
+    @FXML private TextField txtName;
+    @FXML private TextField txtCompatible;
+    @FXML private TextField txtUnitPrice;
+    @FXML private TextField txtStockQty;
+    @FXML private TextField txtReorderLevel;
+
     @FXML private ComboBox<String> cmbCategory;
+
     @FXML private TableView<SparePart> tblParts;
-    @FXML private TableColumn<SparePart, String> colPartId, colName, colCategory, colCompatible;
+
+    @FXML private TableColumn<SparePart, String> colPartId;
+    @FXML private TableColumn<SparePart, String> colName;
+    @FXML private TableColumn<SparePart, String> colCategory;
+    @FXML private TableColumn<SparePart, String> colCompatible;
+
     @FXML private TableColumn<SparePart, BigDecimal> colPrice;
-    @FXML private TableColumn<SparePart, Integer> colStock, colReorder;
+
+    @FXML private TableColumn<SparePart, Integer> colStock;
+    @FXML private TableColumn<SparePart, Integer> colReorder;
+
     @FXML private Label lblTotal;
 
     private final SparePartDAO dao = new SparePartDAO();
@@ -76,14 +94,17 @@ public class SparePartsController {
             dao.save(p);
             loadTable();
             handleClear();
-            showAlert("Success", "Part Added!");
-        } catch (Exception e) { showAlert("Error", "Invalid input: " + e.getMessage()); }
+            showAlert(TITLE_SUCCESS, "Part Added!");
+        } catch (Exception e) {
+            logger.severe("Error adding part: " + e.getMessage());
+            showAlert(TITLE_ERROR, "Invalid input: " + e.getMessage());
+        }
     }
 
     @FXML
     private void handleUpdate() {
         SparePart selected = tblParts.getSelectionModel().getSelectedItem();
-        if (selected == null) { showAlert("Error", "Select a part first!"); return; }
+        if (selected == null) { showAlert(TITLE_ERROR, MSG_SELECT_PART); return; }
         try {
             selected.setName(txtName.getText());
             selected.setCategory(cmbCategory.getValue());
@@ -93,24 +114,27 @@ public class SparePartsController {
             selected.setReorderLevel(Integer.parseInt(txtReorderLevel.getText()));
             dao.update(selected);
             loadTable();
-            showAlert("Success", "Part Updated!");
-        } catch (Exception e) { showAlert("Error", "Invalid input: " + e.getMessage()); }
+            showAlert(TITLE_SUCCESS, "Part Updated!");
+        } catch (Exception e) {
+            logger.severe("Error updating part: " + e.getMessage());
+            showAlert(TITLE_ERROR, "Invalid input: " + e.getMessage());
+        }
     }
 
     @FXML
     private void handleDelete() {
         SparePart selected = tblParts.getSelectionModel().getSelectedItem();
-        if (selected == null) { showAlert("Error", "Select a part first!"); return; }
+        if (selected == null) { showAlert(TITLE_ERROR, MSG_SELECT_PART); return; }
         dao.delete(selected.getPartId());
         loadTable();
         handleClear();
-        showAlert("Success", "Part Deleted!");
+        showAlert(TITLE_SUCCESS, "Part Deleted!");
     }
 
     @FXML
     private void handleRestock() {
         SparePart selected = tblParts.getSelectionModel().getSelectedItem();
-        if (selected == null) { showAlert("Error", "Select a part first!"); return; }
+        if (selected == null) { showAlert(TITLE_ERROR, MSG_SELECT_PART); return; }
         TextInputDialog dialog = new TextInputDialog("10");
         dialog.setTitle("Restock");
         dialog.setHeaderText("Restock " + selected.getName());
@@ -121,8 +145,11 @@ public class SparePartsController {
                 selected.setStockQty(selected.getStockQty() + add);
                 dao.update(selected);
                 loadTable();
-                showAlert("Success", "Restocked " + add + " items!");
-            } catch (NumberFormatException e) { showAlert("Error", "Invalid quantity!"); }
+                showAlert(TITLE_SUCCESS, "Restocked " + add + " items!");
+            } catch (NumberFormatException e) {
+                logger.severe("Invalid quantity: " + e.getMessage());
+                showAlert(TITLE_ERROR, "Invalid quantity!");
+            }
         });
     }
 
@@ -141,7 +168,6 @@ public class SparePartsController {
         alert.showAndWait();
     }
 
-    // Navigation Methods
     private void navigateTo(String fxmlPath, String title) {
         Stage stage = (Stage) tblParts.getScene().getWindow();
         NavigationUtil.navigateTo(fxmlPath, title, stage);
@@ -151,15 +177,9 @@ public class SparePartsController {
     private void handleLogout() {
         try {
             Stage stage = (Stage) tblParts.getScene().getWindow();
-            stage.close();
-            FXMLLoader loader = new FXMLLoader(getClass().getResource("/view/Login.fxml"));
-            Parent root = loader.load();
-            Stage loginStage = new Stage();
-            loginStage.setTitle("ReTech - Login");
-            loginStage.setScene(new Scene(root));
-            loginStage.show();
+            NavigationUtil.navigateTo("/view/Login.fxml", "Login", stage);
         } catch (Exception e) {
-            e.printStackTrace();
+            logger.severe("Logout error: " + e.getMessage());
         }
     }
 
@@ -167,7 +187,7 @@ public class SparePartsController {
     @FXML private void goToCustomers() { navigateTo("/view/Customer.fxml", "Customers"); }
     @FXML private void goToDeviceIntake() { navigateTo("/view/DeviceIntake.fxml", "Device Intake"); }
     @FXML private void goToRepairManagement() { navigateTo("/view/RepairManagement.fxml", "Repair Management"); }
-    @FXML private void goToSpareParts() { /* මේකේ ඉන්න නිසා මොකුත් නෑ */ }
+    @FXML private void goToSpareParts() { /* මේකේ ඉන්න නිසා */ }
     @FXML private void goToPartsAllocation() { navigateTo("/view/PartsAllocation.fxml", "Parts Allocation"); }
     @FXML private void goToInvoice() { navigateTo("/view/Invoice.fxml", "Invoice & Payment"); }
     @FXML private void goToRepairHistory() { navigateTo("/view/RepairHistory.fxml", "Repair History"); }

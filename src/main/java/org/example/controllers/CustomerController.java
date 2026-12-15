@@ -2,9 +2,6 @@ package org.example.controllers;
 
 import javafx.collections.FXCollections;
 import javafx.fxml.FXML;
-import javafx.fxml.FXMLLoader;
-import javafx.scene.Parent;
-import javafx.scene.Scene;
 import javafx.scene.control.*;
 import javafx.scene.control.cell.PropertyValueFactory;
 import javafx.stage.Stage;
@@ -12,11 +9,29 @@ import org.example.dao.CustomerDAO;
 import org.example.model.Customer;
 import org.example.util.NavigationUtil;
 
+import java.util.logging.Level;
+import java.util.logging.Logger;
+
 public class CustomerController {
 
-    @FXML private TextField txtCustomerId, txtName, txtEmail, txtPhone, txtAddress, txtSearch;
+    private static final Logger logger = Logger.getLogger(CustomerController.class.getName());
+    private static final String TITLE_SUCCESS = "Success";
+    private static final String TITLE_ERROR = "Error";
+
+    @FXML private TextField txtCustomerId;
+    @FXML private TextField txtName;
+    @FXML private TextField txtEmail;
+    @FXML private TextField txtPhone;
+    @FXML private TextField txtAddress;
+    @FXML private TextField txtSearch;
+
     @FXML private TableView<Customer> tblCustomers;
-    @FXML private TableColumn<Customer, String> colId, colName, colEmail, colPhone, colAddress;
+
+    @FXML private TableColumn<Customer, String> colId;
+    @FXML private TableColumn<Customer, String> colName;
+    @FXML private TableColumn<Customer, String> colEmail;
+    @FXML private TableColumn<Customer, String> colPhone;
+    @FXML private TableColumn<Customer, String> colAddress;
 
     private final CustomerDAO dao = new CustomerDAO();
 
@@ -54,55 +69,40 @@ public class CustomerController {
 
     @FXML
     private void handleAdd() {
-        if (txtName.getText().isEmpty()) {
-            showAlert("Error", "Name is required!");
-            return;
-        }
-        Customer c = new Customer(
-                txtCustomerId.getText(), txtName.getText(), txtEmail.getText(),
-                txtPhone.getText(), txtAddress.getText()
-        );
+        if (txtName.getText().isEmpty()) { showAlert(TITLE_ERROR, "Name is required!"); return; }
+        Customer c = new Customer(txtCustomerId.getText(), txtName.getText(), txtEmail.getText(), txtPhone.getText(), txtAddress.getText());
         dao.save(c);
         loadTable();
         handleClear();
-        showAlert("Success", "Customer Added!");
+        showAlert(TITLE_SUCCESS, "Customer Added!");
     }
 
     @FXML
     private void handleUpdate() {
         Customer selected = tblCustomers.getSelectionModel().getSelectedItem();
-        if (selected == null) {
-            showAlert("Error", "Select a customer first!");
-            return;
-        }
+        if (selected == null) { showAlert(TITLE_ERROR, "Select a customer first!"); return; }
         selected.setName(txtName.getText());
         selected.setEmail(txtEmail.getText());
         selected.setPhone(txtPhone.getText());
         selected.setAddress(txtAddress.getText());
         dao.update(selected);
         loadTable();
-        showAlert("Success", "Customer Updated!");
+        showAlert(TITLE_SUCCESS, "Customer Updated!");
     }
 
     @FXML
     private void handleDelete() {
         Customer selected = tblCustomers.getSelectionModel().getSelectedItem();
-        if (selected == null) {
-            showAlert("Error", "Select a customer first!");
-            return;
-        }
+        if (selected == null) { showAlert(TITLE_ERROR, "Select a customer first!"); return; }
         dao.delete(selected.getCustomerId());
         loadTable();
         handleClear();
-        showAlert("Success", "Customer Deleted!");
+        showAlert(TITLE_SUCCESS, "Customer Deleted!");
     }
 
     @FXML
     private void handleClear() {
-        txtName.clear();
-        txtEmail.clear();
-        txtPhone.clear();
-        txtAddress.clear();
+        txtName.clear(); txtEmail.clear(); txtPhone.clear(); txtAddress.clear();
         tblCustomers.getSelectionModel().clearSelection();
         generateNewId();
     }
@@ -115,7 +115,6 @@ public class CustomerController {
         alert.showAndWait();
     }
 
-    // Navigation methods
     private void navigateTo(String fxmlPath, String title) {
         Stage stage = (Stage) tblCustomers.getScene().getWindow();
         NavigationUtil.navigateTo(fxmlPath, title, stage);
@@ -125,19 +124,14 @@ public class CustomerController {
     private void handleLogout() {
         try {
             Stage stage = (Stage) tblCustomers.getScene().getWindow();
-            stage.close();
-            FXMLLoader loader = new FXMLLoader(getClass().getResource("/view/Login.fxml"));
-            Parent root = loader.load();
-            Stage loginStage = new Stage();
-            loginStage.setTitle("ReTech - Login");
-            loginStage.setScene(new Scene(root));
-            loginStage.show();
+            NavigationUtil.navigateTo("/view/Login.fxml", "Login", stage);
         } catch (Exception e) {
-            e.printStackTrace();
+            logger.log(Level.SEVERE, "Logout error: {0}", e.getMessage());
         }
     }
 
     @FXML private void goToDashboard() { navigateTo("/view/Dashboard.fxml", "Dashboard"); }
+    @FXML private void goToCustomers() { /* මේකේ ඉන්න නිසා */ }
     @FXML private void goToDeviceIntake() { navigateTo("/view/DeviceIntake.fxml", "Device Intake"); }
     @FXML private void goToRepairManagement() { navigateTo("/view/RepairManagement.fxml", "Repair Management"); }
     @FXML private void goToSpareParts() { navigateTo("/view/SpareParts.fxml", "Spare Parts"); }
@@ -145,5 +139,4 @@ public class CustomerController {
     @FXML private void goToInvoice() { navigateTo("/view/Invoice.fxml", "Invoice & Payment"); }
     @FXML private void goToRepairHistory() { navigateTo("/view/RepairHistory.fxml", "Repair History"); }
     @FXML private void goToReports() { navigateTo("/view/Reports.fxml", "Reports"); }
-    @FXML private void goToCustomers() { /* මේකේ ඉන්න නිසා මොකුත් නෑ */ }
 }

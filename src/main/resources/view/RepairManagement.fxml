@@ -3,49 +3,49 @@
 <?import javafx.geometry.Insets?>
 <?import javafx.scene.control.*?>
 <?import javafx.scene.layout.*?>
-<?import javafx.scene.text.Font?>
 
 <BorderPane xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1"
             fx:controller="org.example.controllers.RepairManagementController"
-            prefWidth="1080" prefHeight="720" style="-fx-background-color: #F2F4F7;">
+            prefWidth="1280" prefHeight="720" style="-fx-background-color: #F2F4F7;">
 
-    <!-- Sidebar -->
     <left>
-        <VBox prefWidth="220" style="-fx-background-color: #0A3D7A; -fx-padding: 20 0 15 0;" spacing="5">
+        <VBox prefWidth="240" style="-fx-background-color: #0A2A5C; -fx-padding: 20 0 15 0;" spacing="5">
             <HBox spacing="10" alignment="CENTER_LEFT" style="-fx-padding: 0 20 25 20;">
-                <Label text="⚙" style="-fx-font-size: 28px; -fx-text-fill: white; -fx-background-color: #1A5CB0; -fx-background-radius: 8; -fx-padding: 5 8 5 8;"/>
+                <Label text="🔧" style="-fx-font-size: 28px; -fx-text-fill: white; -fx-background-color: #1A5CB0; -fx-background-radius: 8; -fx-padding: 5 8 5 8;"/>
                 <VBox>
                     <Label text="ReTech" style="-fx-font-size: 26px; -fx-font-weight: bold; -fx-text-fill: white;"/>
-                    <Label text="Repair &amp; Service Center" style="-fx-font-size: 10px; -fx-text-fill: #A8C5E8;"/>
+                    <Label text="Service Center" style="-fx-font-size: 10px; -fx-text-fill: #A8C5E8;"/>
                 </VBox>
             </HBox>
+
             <VBox spacing="4" style="-fx-padding: 0 12 0 12;">
-                <Button text="📁  Dashboard" maxWidth="Infinity" alignment="CENTER_LEFT" onAction="#goToDashboard" style="-fx-background-color: transparent; -fx-text-fill: white; -fx-padding: 10 12;"/>
-                <Button text="👥  Customers" maxWidth="Infinity" alignment="CENTER_LEFT" onAction="#goToCustomers" style="-fx-background-color: transparent; -fx-text-fill: white; -fx-padding: 10 12;"/>
-                <Button text="📋  Device Intake" maxWidth="Infinity" alignment="CENTER_LEFT" onAction="#goToDeviceIntake" style="-fx-background-color: transparent; -fx-text-fill: white; -fx-padding: 10 12;"/>
-                <Button text="🔧  Repair Management" maxWidth="Infinity" alignment="CENTER_LEFT" style="-fx-background-color: #3A7BD5; -fx-text-fill: white; -fx-font-weight: bold; -fx-padding: 10 12; -fx-background-radius: 6;"/>
-                <Button text="📦  Spare Parts" maxWidth="Infinity" alignment="CENTER_LEFT" onAction="#goToSpareParts" style="-fx-background-color: transparent; -fx-text-fill: white; -fx-padding: 10 12;"/>
-                <Button text="🧩  Parts Allocation" maxWidth="Infinity" alignment="CENTER_LEFT" onAction="#goToPartsAllocation" style="-fx-background-color: transparent; -fx-text-fill: white; -fx-padding: 10 12;"/>
-                <Button text="🧾  Invoice &amp; Payment" maxWidth="Infinity" alignment="CENTER_LEFT" onAction="#goToInvoice" style="-fx-background-color: transparent; -fx-text-fill: white; -fx-padding: 10 12;"/>
-                <Button text="🕒  Repair History" maxWidth="Infinity" alignment="CENTER_LEFT" onAction="#goToRepairHistory" style="-fx-background-color: transparent; -fx-text-fill: white; -fx-padding: 10 12;"/>
-                <Button text="📊  Reports" maxWidth="Infinity" alignment="CENTER_LEFT" onAction="#goToReports" style="-fx-background-color: transparent; -fx-text-fill: white; -fx-padding: 10 12;"/>
+                <Button text="📁  Dashboard" maxWidth="Infinity" alignment="CENTER_LEFT" onAction="#goToDashboard" style="-fx-background-color: transparent; -fx-text-fill: white; -fx-font-size: 14px; -fx-padding: 10 12;"/>
+                <Button text="👥  Customers" maxWidth="Infinity" alignment="CENTER_LEFT" onAction="#goToCustomers" style="-fx-background-color: transparent; -fx-text-fill: white; -fx-font-size: 14px; -fx-padding: 10 12;"/>
+                <Button text="📋  Device Intake" maxWidth="Infinity" alignment="CENTER_LEFT" onAction="#goToDeviceIntake" style="-fx-background-color: transparent; -fx-text-fill: white; -fx-font-size: 14px; -fx-padding: 10 12;"/>
+                <Button text="🔧  Repair Management" maxWidth="Infinity" alignment="CENTER_LEFT" style="-fx-background-color: #1E88E5; -fx-text-fill: white; -fx-font-size: 14px; -fx-font-weight: bold; -fx-padding: 10 12; -fx-background-radius: 8;"/>
+                <Button text="📦  Spare Parts" maxWidth="Infinity" alignment="CENTER_LEFT" onAction="#goToSpareParts" style="-fx-background-color: transparent; -fx-text-fill: white; -fx-font-size: 14px; -fx-padding: 10 12;"/>
+                <Button text="🧩  Parts Allocation" maxWidth="Infinity" alignment="CENTER_LEFT" onAction="#goToPartsAllocation" style="-fx-background-color: transparent; -fx-text-fill: white; -fx-font-size: 14px; -fx-padding: 10 12;"/>
+                <Button text="🧾  Invoice &amp; Payment" maxWidth="Infinity" alignment="CENTER_LEFT" onAction="#goToInvoice" style="-fx-background-color: transparent; -fx-text-fill: white; -fx-font-size: 14px; -fx-padding: 10 12;"/>
+                <Button text="🕒  Repair History" maxWidth="Infinity" alignment="CENTER_LEFT" onAction="#goToRepairHistory" style="-fx-background-color: transparent; -fx-text-fill: white; -fx-font-size: 14px; -fx-padding: 10 12;"/>
+                <Button text="📊  Reports" maxWidth="Infinity" alignment="CENTER_LEFT" onAction="#goToReports" style="-fx-background-color: transparent; -fx-text-fill: white; -fx-font-size: 14px; -fx-padding: 10 12;"/>
             </VBox>
-            <Region VBox.vgrow="ALWAYS"/>
+
+            <Pane VBox.vgrow="ALWAYS"/>
+
             <HBox spacing="10" alignment="CENTER_LEFT" style="-fx-padding: 15 15 5 15; -fx-border-color: #2A5A9A; -fx-border-width: 1 0 0 0;">
                 <Label text="AD" style="-fx-font-size: 12px; -fx-font-weight: bold; -fx-text-fill: white; -fx-background-color: #1A3A5E; -fx-background-radius: 20; -fx-padding: 8 8 8 8;"/>
                 <VBox>
                     <Label text="Admin User" style="-fx-text-fill: white; -fx-font-size: 12px; -fx-font-weight: bold;"/>
                     <Label text="Administrator" style="-fx-text-fill: #A8C5E8; -fx-font-size: 10px;"/>
                 </VBox>
-                <Button fx:id="btnLogout" mnemonicParsing="false" onAction="#handleLogout" style="-fx-background-color: transparent; -fx-text-fill: #9AB6D1;" text="Logout" />
+                <Button fx:id="btnLogout" onAction="#handleLogout" style="-fx-background-color: transparent; -fx-text-fill: #9AB6D1;" text="Logout" />
             </HBox>
         </VBox>
     </left>
 
-    <!-- Main Content -->
     <center>
         <VBox spacing="15" style="-fx-padding: 25 30 20 30;">
-            <Label text="Repair Management" style="-fx-font-size: 26px; -fx-font-weight: bold; -fx-text-fill: #1A2A4A;"/>
+            <Label text="Repair Management" style="-fx-font-size: 28px; -fx-font-weight: bold; -fx-text-fill: #0A2A5C;"/>
 
             <HBox spacing="15" alignment="CENTER_LEFT">
                 <Label text="Filter by Status:" style="-fx-font-weight: bold;"/>
@@ -63,7 +63,6 @@
                 </columns>
             </TableView>
 
-            <!-- Details Update Panel -->
             <TitledPane text="Update Repair Details" expanded="true">
                 <GridPane hgap="10" vgap="10">
                     <padding><Insets top="10" left="10" right="10" bottom="10"/></padding>
@@ -77,7 +76,7 @@
                     <ComboBox fx:id="cmbStatus" GridPane.rowIndex="1" GridPane.columnIndex="2" prefWidth="150"/>
 
                     <Button text="Update Status" onAction="#handleUpdate" GridPane.rowIndex="2" GridPane.columnIndex="0" GridPane.columnSpan="3"
-                            style="-fx-background-color: #1877D1; -fx-text-fill: white; -fx-font-weight: bold; -fx-padding: 8 20;"/>
+                            style="-fx-background-color: #1E88E5; -fx-text-fill: white; -fx-font-weight: bold; -fx-padding: 8 20; -fx-background-radius: 8;"/>
                 </GridPane>
             </TitledPane>
         </VBox>

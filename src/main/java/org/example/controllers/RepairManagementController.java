@@ -2,9 +2,6 @@ package org.example.controllers;
 
 import javafx.collections.FXCollections;
 import javafx.fxml.FXML;
-import javafx.fxml.FXMLLoader;
-import javafx.scene.Parent;
-import javafx.scene.Scene;
 import javafx.scene.control.*;
 import javafx.scene.control.cell.PropertyValueFactory;
 import javafx.stage.Stage;
@@ -14,14 +11,24 @@ import org.example.util.NavigationUtil;
 
 import java.math.BigDecimal;
 import java.util.List;
+import java.util.logging.Logger;
 
 public class RepairManagementController {
 
-    @FXML private ComboBox<String> cmbFilter, cmbStatus;
-    @FXML private TextField txtSearch, txtCharge;
+    private static final Logger logger = Logger.getLogger(RepairManagementController.class.getName());
+
+    @FXML private ComboBox<String> cmbFilter;
+    @FXML private ComboBox<String> cmbStatus;
+    @FXML private TextField txtSearch;
+    @FXML private TextField txtCharge;
     @FXML private TextArea txtDiagnosis;
+
     @FXML private TableView<Repair> tblRepairs;
-    @FXML private TableColumn<Repair, String> colId, colCustomer, colDevice, colStatus, colTechnician;
+    @FXML private TableColumn<Repair, String> colId;
+    @FXML private TableColumn<Repair, String> colCustomer;
+    @FXML private TableColumn<Repair, String> colDevice;
+    @FXML private TableColumn<Repair, String> colStatus;
+    @FXML private TableColumn<Repair, String> colTechnician;
 
     private final RepairDAO dao = new RepairDAO();
     private Repair selectedRepair;
@@ -75,7 +82,6 @@ public class RepairManagementController {
         alert.showAndWait();
     }
 
-    // Navigation Methods
     private void navigateTo(String fxmlPath, String title) {
         Stage stage = (Stage) tblRepairs.getScene().getWindow();
         NavigationUtil.navigateTo(fxmlPath, title, stage);
@@ -85,15 +91,9 @@ public class RepairManagementController {
     private void handleLogout() {
         try {
             Stage stage = (Stage) tblRepairs.getScene().getWindow();
-            stage.close();
-            FXMLLoader loader = new FXMLLoader(getClass().getResource("/view/Login.fxml"));
-            Parent root = loader.load();
-            Stage loginStage = new Stage();
-            loginStage.setTitle("ReTech - Login");
-            loginStage.setScene(new Scene(root));
-            loginStage.show();
+            NavigationUtil.navigateTo("/view/Login.fxml", "Login", stage);
         } catch (Exception e) {
-            e.printStackTrace();
+            logger.severe("Logout error: " + e.getMessage());
         }
     }
 

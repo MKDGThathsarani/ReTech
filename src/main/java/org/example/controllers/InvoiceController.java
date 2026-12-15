@@ -2,9 +2,6 @@ package org.example.controllers;
 
 import javafx.collections.FXCollections;
 import javafx.fxml.FXML;
-import javafx.fxml.FXMLLoader;
-import javafx.scene.Parent;
-import javafx.scene.Scene;
 import javafx.scene.control.*;
 import javafx.stage.Stage;
 import org.example.dao.InvoiceDAO;
@@ -18,13 +15,23 @@ import org.hibernate.Session;
 
 import java.math.BigDecimal;
 import java.util.List;
+import java.util.logging.Level;
+import java.util.logging.Logger;
 
 public class InvoiceController {
 
+    private static final Logger logger = Logger.getLogger(InvoiceController.class.getName());
+
     @FXML private ComboBox<Repair> cmbRepair;
-    @FXML private TextField txtServiceCharge, txtAmountPaid;
-    @FXML private RadioButton rbCash, rbCard;
-    @FXML private Label lblPartsTotal, lblServiceCharge, lblGrandTotal, lblChange, lblMessage;
+    @FXML private TextField txtServiceCharge;
+    @FXML private TextField txtAmountPaid;
+    @FXML private RadioButton rbCash;
+    @FXML private RadioButton rbCard;
+    @FXML private Label lblPartsTotal;
+    @FXML private Label lblServiceCharge;
+    @FXML private Label lblGrandTotal;
+    @FXML private Label lblChange;
+    @FXML private Label lblMessage;
 
     private final RepairDAO repairDAO = new RepairDAO();
     private final InvoiceDAO invoiceDAO = new InvoiceDAO();
@@ -32,17 +39,22 @@ public class InvoiceController {
     @FXML
     public void initialize() {
         cmbRepair.setItems(FXCollections.observableArrayList(repairDAO.findAll()));
-        cmbRepair.valueProperty().addListener((obs, old, val) -> { if (val != null) calculatePartsTotal(val.getRepairId()); });
+        cmbRepair.valueProperty().addListener((obs, old, val) -> {
+            if (val != null) calculatePartsTotal(val.getRepairId());
+        });
         txtServiceCharge.textProperty().addListener((obs, old, val) -> updateTotal());
     }
 
     private void calculatePartsTotal(String repairId) {
         try (Session s = HibernateUtil.getSessionFactory().openSession()) {
-            List<RepairPart> parts = s.createQuery("from RepairPart where repairId = :r", RepairPart.class).setParameter("r", repairId).list();
+            List<RepairPart> parts = s.createQuery("from RepairPart where repairId = :r", RepairPart.class)
+                    .setParameter("r", repairId).list();
             BigDecimal total = parts.stream().map(RepairPart::getLineTotal).reduce(BigDecimal.ZERO, BigDecimal::add);
             lblPartsTotal.setText("Rs. " + total.setScale(2));
             updateTotal();
-        } catch (Exception e) { e.printStackTrace(); }
+        } catch (Exception e) {
+            logger.log(Level.SEVERE, "Error calculating parts total: {0}", e.getMessage());
+        }
     }
 
     private void updateTotal() {
@@ -61,7 +73,11 @@ public class InvoiceController {
     @FXML
     private void handleSaveInvoice() {
         Repair selected = cmbRepair.getValue();
-        if (selected == null) { lblMessage.setText("Select a repair first!"); lblMessage.setStyle("-fx-text-fill: red;"); return; }
+        if (selected == null) {
+            lblMessage.setText("Select a repair first!");
+            lblMessage.setStyle("-fx-text-fill: red;");
+            return;
+        }
         try {
             Invoice inv = new Invoice();
             inv.setInvoiceId("INV-" + System.currentTimeMillis());
@@ -82,12 +98,12 @@ public class InvoiceController {
             selected.setStatus("Collected");
             repairDAO.update(selected);
         } catch (Exception e) {
+            logger.log(Level.SEVERE, "Error saving invoice: {0}", e.getMessage());
             lblMessage.setText("Error: " + e.getMessage());
             lblMessage.setStyle("-fx-text-fill: red;");
         }
     }
 
-    // Navigation Methods
     private void navigateTo(String fxmlPath, String title) {
         Stage stage = (Stage) cmbRepair.getScene().getWindow();
         NavigationUtil.navigateTo(fxmlPath, title, stage);
@@ -97,15 +113,9 @@ public class InvoiceController {
     private void handleLogout() {
         try {
             Stage stage = (Stage) cmbRepair.getScene().getWindow();
-            stage.close();
-            FXMLLoader loader = new FXMLLoader(getClass().getResource("/view/Login.fxml"));
-            Parent root = loader.load();
-            Stage loginStage = new Stage();
-            loginStage.setTitle("ReTech - Login");
-            loginStage.setScene(new Scene(root));
-            loginStage.show();
+            NavigationUtil.navigateTo("/view/Login.fxml", "Login", stage);
         } catch (Exception e) {
-            e.printStackTrace();
+            logger.log(Level.SEVERE, "Logout error: {0}", e.getMessage());
         }
     }
 
@@ -115,7 +125,7 @@ public class InvoiceController {
     @FXML private void goToRepairManagement() { navigateTo("/view/RepairManagement.fxml", "Repair Management"); }
     @FXML private void goToSpareParts() { navigateTo("/view/SpareParts.fxml", "Spare Parts"); }
     @FXML private void goToPartsAllocation() { navigateTo("/view/PartsAllocation.fxml", "Parts Allocation"); }
-    @FXML private void goToInvoice() { /* මේකේ ඉන්න නිසා මොකුත් නෑ */ }
+    @FXML private void goToInvoice() { /* මේකේ ඉන්න නිසා */ }
     @FXML private void goToRepairHistory() { navigateTo("/view/RepairHistory.fxml", "Repair History"); }
     @FXML private void goToReports() { navigateTo("/view/Reports.fxml", "Reports"); }
 }
