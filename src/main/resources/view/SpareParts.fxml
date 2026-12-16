@@ -92,7 +92,7 @@
                     <Label fx:id="lblTotal" text="Total Records: 0" style="-fx-font-size: 12px; -fx-text-fill: #6B7A90;"/>
                 </HBox>
 
-                <TableView fx:id="tblParts" VBox.vgrow="ALWAYS">
+                <TableView fx:id="tblParts" prefHeight="300">
                     <columns>
                         <TableColumn fx:id="colPartId" text="Part ID" prefWidth="90"/>
                         <TableColumn fx:id="colName" text="Name" prefWidth="170"/>

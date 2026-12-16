@@ -35,6 +35,8 @@ public class RepairManagementController {
 
     @FXML
     public void initialize() {
+        tblRepairs.setColumnResizePolicy(TableView.CONSTRAINED_RESIZE_POLICY);
+
         colId.setCellValueFactory(new PropertyValueFactory<>("repairId"));
         colCustomer.setCellValueFactory(new PropertyValueFactory<>("customerId"));
         colDevice.setCellValueFactory(new PropertyValueFactory<>("deviceType"));

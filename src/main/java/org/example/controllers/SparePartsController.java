@@ -47,6 +47,8 @@ public class SparePartsController {
 
     @FXML
     public void initialize() {
+        tblParts.setColumnResizePolicy(TableView.CONSTRAINED_RESIZE_POLICY);
+
         colPartId.setCellValueFactory(new PropertyValueFactory<>("partId"));
         colName.setCellValueFactory(new PropertyValueFactory<>("name"));
         colCategory.setCellValueFactory(new PropertyValueFactory<>("category"));

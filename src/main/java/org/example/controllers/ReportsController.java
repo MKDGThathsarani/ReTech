@@ -21,6 +21,8 @@ import java.time.ZoneId;
 import java.util.List;
 import java.util.logging.Logger;
 
+import static javafx.scene.control.TableView.CONSTRAINED_RESIZE_POLICY;
+
 public class ReportsController {
 
     private static final Logger logger = Logger.getLogger(ReportsController.class.getName());
@@ -45,6 +47,8 @@ public class ReportsController {
 
     @FXML
     public void initialize() {
+        tblLowStock.setColumnResizePolicy(CONSTRAINED_RESIZE_POLICY);
+
         colPartName.setCellValueFactory(new PropertyValueFactory<>("name"));
         colStockQty.setCellValueFactory(new PropertyValueFactory<>("stockQty"));
 

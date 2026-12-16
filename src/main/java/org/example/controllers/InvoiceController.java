@@ -14,6 +14,7 @@ import org.example.util.NavigationUtil;
 import org.hibernate.Session;
 
 import java.math.BigDecimal;
+import java.math.RoundingMode;
 import java.util.List;
 import java.util.logging.Level;
 import java.util.logging.Logger;
@@ -38,19 +39,37 @@ public class InvoiceController {
 
     @FXML
     public void initialize() {
-        cmbRepair.setItems(FXCollections.observableArrayList(repairDAO.findAll()));
+        // Load all repairs into ComboBox
+        List<Repair> repairs = repairDAO.findAll();
+        cmbRepair.setItems(FXCollections.observableArrayList(repairs));
+
+        // When a repair is selected, calculate parts total
         cmbRepair.valueProperty().addListener((obs, old, val) -> {
-            if (val != null) calculatePartsTotal(val.getRepairId());
+            if (val != null) {
+                calculatePartsTotal(val.getRepairId());
+            }
         });
+
+        // Recalculate when service charge changes
         txtServiceCharge.textProperty().addListener((obs, old, val) -> updateTotal());
+        txtAmountPaid.textProperty().addListener((obs, old, val) -> updateTotal());
+
+        // Default values
+        txtServiceCharge.setText("0.00");
+        txtAmountPaid.setText("0.00");
     }
 
     private void calculatePartsTotal(String repairId) {
         try (Session s = HibernateUtil.getSessionFactory().openSession()) {
-            List<RepairPart> parts = s.createQuery("from RepairPart where repairId = :r", RepairPart.class)
+            List<RepairPart> parts = s.createQuery(
+                            "from RepairPart where repairId = :r", RepairPart.class)
                     .setParameter("r", repairId).list();
-            BigDecimal total = parts.stream().map(RepairPart::getLineTotal).reduce(BigDecimal.ZERO, BigDecimal::add);
-            lblPartsTotal.setText("Rs. " + total.setScale(2));
+
+            BigDecimal total = parts.stream()
+                    .map(RepairPart::getLineTotal)
+                    .reduce(BigDecimal.ZERO, BigDecimal::add);
+
+            lblPartsTotal.setText("Rs. " + total.setScale(2, RoundingMode.HALF_UP));
             updateTotal();
         } catch (Exception e) {
             logger.log(Level.SEVERE, "Error calculating parts total: {0}", e.getMessage());
@@ -59,15 +78,29 @@ public class InvoiceController {
 
     private void updateTotal() {
         try {
-            BigDecimal partsTotal = new BigDecimal(lblPartsTotal.getText().replace("Rs. ", ""));
-            BigDecimal service = txtServiceCharge.getText().isEmpty() ? BigDecimal.ZERO : new BigDecimal(txtServiceCharge.getText());
+            BigDecimal partsTotal = parseAmount(lblPartsTotal.getText());
+            BigDecimal service = parseAmount(txtServiceCharge.getText());
             BigDecimal grand = partsTotal.add(service);
-            lblServiceCharge.setText("Rs. " + service.setScale(2));
-            lblGrandTotal.setText("Rs. " + grand.setScale(2));
-            BigDecimal paid = txtAmountPaid.getText().isEmpty() ? BigDecimal.ZERO : new BigDecimal(txtAmountPaid.getText());
+
+            lblServiceCharge.setText("Rs. " + service.setScale(2, RoundingMode.HALF_UP));
+            lblGrandTotal.setText("Rs. " + grand.setScale(2, RoundingMode.HALF_UP));
+
+            BigDecimal paid = parseAmount(txtAmountPaid.getText());
             BigDecimal change = paid.subtract(grand);
-            lblChange.setText("Rs. " + (change.signum() < 0 ? BigDecimal.ZERO : change).setScale(2));
-        } catch (NumberFormatException e) { /* Ignore */ }
+            lblChange.setText("Rs. " + (change.signum() < 0 ? BigDecimal.ZERO : change).setScale(2, RoundingMode.HALF_UP));
+
+        } catch (Exception e) {
+            // ignore invalid input
+        }
+    }
+
+    private BigDecimal parseAmount(String text) {
+        if (text == null || text.isBlank()) return BigDecimal.ZERO;
+        try {
+            return new BigDecimal(text.replace("Rs. ", "").trim());
+        } catch (NumberFormatException e) {
+            return BigDecimal.ZERO;
+        }
     }
 
     @FXML
@@ -78,25 +111,47 @@ public class InvoiceController {
             lblMessage.setStyle("-fx-text-fill: red;");
             return;
         }
+
         try {
+            // Check if invoice already exists for this repair
+            Invoice existing = invoiceDAO.findByRepair(selected.getRepairId());
+            if (existing != null) {
+                lblMessage.setText("Invoice already exists for this repair!");
+                lblMessage.setStyle("-fx-text-fill: red;");
+                return;
+            }
+
             Invoice inv = new Invoice();
             inv.setInvoiceId("INV-" + System.currentTimeMillis());
             inv.setRepairId(selected.getRepairId());
-            BigDecimal service = new BigDecimal(txtServiceCharge.getText());
-            BigDecimal parts = new BigDecimal(lblPartsTotal.getText().replace("Rs. ", ""));
+
+            BigDecimal service = parseAmount(txtServiceCharge.getText());
+            BigDecimal parts = parseAmount(lblPartsTotal.getText());
             BigDecimal grand = service.add(parts);
+
             inv.setServiceCharge(service);
             inv.setPartsTotal(parts);
             inv.setGrandTotal(grand);
-            BigDecimal paid = new BigDecimal(txtAmountPaid.getText());
+
+            BigDecimal paid = parseAmount(txtAmountPaid.getText());
             inv.setAmountPaid(paid);
             inv.setPaymentMethod(rbCash.isSelected() ? "CASH" : "CARD");
             inv.setChangeAmount(paid.subtract(grand));
+
             invoiceDAO.save(inv);
-            lblMessage.setText("Invoice Saved Successfully!");
-            lblMessage.setStyle("-fx-text-fill: green;");
+
+            // Update repair status to "Collected"
             selected.setStatus("Collected");
             repairDAO.update(selected);
+
+            lblMessage.setText("Invoice Saved Successfully! Total: Rs. " + grand.setScale(2, RoundingMode.HALF_UP));
+            lblMessage.setStyle("-fx-text-fill: green;");
+
+            // Refresh combo box (status updated)
+            List<Repair> repairs = repairDAO.findAll();
+            cmbRepair.setItems(FXCollections.observableArrayList(repairs));
+            cmbRepair.getSelectionModel().clearSelection();
+
         } catch (Exception e) {
             logger.log(Level.SEVERE, "Error saving invoice: {0}", e.getMessage());
             lblMessage.setText("Error: " + e.getMessage());

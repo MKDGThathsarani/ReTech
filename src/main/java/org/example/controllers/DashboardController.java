@@ -8,6 +8,7 @@ import javafx.scene.control.TableCell;
 import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
 import javafx.scene.control.cell.PropertyValueFactory;
+import javafx.scene.layout.HBox;
 import javafx.scene.layout.VBox;
 import javafx.scene.paint.Color;
 import javafx.scene.shape.Circle;
@@ -22,7 +23,9 @@ import org.example.util.NavigationUtil;
 import java.math.BigDecimal;
 import java.math.RoundingMode;
 import java.time.LocalDateTime;
+import java.time.ZoneId;
 import java.time.format.DateTimeFormatter;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.logging.Logger;
 
@@ -52,6 +55,9 @@ public class DashboardController {
     @FXML private Label lblLowStock;
     @FXML private Label lblLastUpdated;
 
+    @FXML private HBox lowStockAlertBox;
+    @FXML private Label lblLowStockAlert;
+
     private final RepairDAO repairDAO = new RepairDAO();
     private final CustomerDAO customerDAO = new CustomerDAO();
     private final InvoiceDAO invoiceDAO = new InvoiceDAO();
@@ -65,12 +71,13 @@ public class DashboardController {
     }
 
     private void setupTableColumns() {
+        tblRepairs.setColumnResizePolicy(TableView.CONSTRAINED_RESIZE_POLICY);
+
         colId.setCellValueFactory(new PropertyValueFactory<>("repairId"));
         colCustomer.setCellValueFactory(new PropertyValueFactory<>("customerId"));
         colDevice.setCellValueFactory(new PropertyValueFactory<>("deviceType"));
         colStatus.setCellValueFactory(new PropertyValueFactory<>("status"));
 
-        // Custom Status Badge
         colStatus.setCellFactory(col -> new TableCell<Repair, String>() {
             private final Label badge = new Label();
 
@@ -125,12 +132,21 @@ public class DashboardController {
         lblReady.setText(String.valueOf(ready));
         lblRevenue.setText("Rs. " + revenue.setScale(2, RoundingMode.HALF_UP));
         lblLowStock.setText(String.valueOf(lowStockCount));
+
+        if (lowStockCount > 0) {
+            lblLowStockAlert.setText(lowStockCount + " spare parts are low in stock. Please restock.");
+            lowStockAlertBox.setVisible(true);
+            lowStockAlertBox.setManaged(true);
+        } else {
+            lowStockAlertBox.setVisible(false);
+            lowStockAlertBox.setManaged(false);
+        }
     }
 
     private void loadTable() {
         List<Repair> recent = repairDAO.findAll();
-        if (recent.size() > 6) {
-            recent = recent.subList(0, 6);
+        if (recent.size() > 5) {
+            recent = recent.subList(0, 5);
         }
         tblRepairs.setItems(FXCollections.observableArrayList(recent));
     }
@@ -145,27 +161,23 @@ public class DashboardController {
 
         long total = receivedCount + diagnosingCount + inProgressCount + readyCount + collectedCount + cancelledCount;
 
-        PieChart.Data received = new PieChart.Data(STATUS_RECEIVED + " (" + receivedCount + ")", receivedCount);
-        PieChart.Data diagnosing = new PieChart.Data(STATUS_DIAGNOSING + " (" + diagnosingCount + ")", diagnosingCount);
-        PieChart.Data inProgress = new PieChart.Data(STATUS_IN_PROGRESS + " (" + inProgressCount + ")", inProgressCount);
-        PieChart.Data ready = new PieChart.Data(STATUS_READY + " (" + readyCount + ")", readyCount);
-        PieChart.Data collected = new PieChart.Data(STATUS_COLLECTED + " (" + collectedCount + ")", collectedCount);
-        PieChart.Data cancelled = new PieChart.Data(STATUS_CANCELLED + " (" + cancelledCount + ")", cancelledCount);
+        List<PieChart.Data> pieData = new ArrayList<>();
+        if (receivedCount > 0) pieData.add(new PieChart.Data(STATUS_RECEIVED + " (" + receivedCount + ")", receivedCount));
+        if (diagnosingCount > 0) pieData.add(new PieChart.Data(STATUS_DIAGNOSING + " (" + diagnosingCount + ")", diagnosingCount));
+        if (inProgressCount > 0) pieData.add(new PieChart.Data(STATUS_IN_PROGRESS + " (" + inProgressCount + ")", inProgressCount));
+        if (readyCount > 0) pieData.add(new PieChart.Data(STATUS_READY + " (" + readyCount + ")", readyCount));
+        if (collectedCount > 0) pieData.add(new PieChart.Data(STATUS_COLLECTED + " (" + collectedCount + ")", collectedCount));
+        if (cancelledCount > 0) pieData.add(new PieChart.Data(STATUS_CANCELLED + " (" + cancelledCount + ")", cancelledCount));
 
-        pieChart.setData(FXCollections.observableArrayList(
-                received, diagnosing, inProgress, ready, collected, cancelled
-        ));
+        pieChart.setData(FXCollections.observableArrayList(pieData));
 
-        // Legend
         vboxLegend.getChildren().clear();
-        vboxLegend.getChildren().addAll(
-                createLegend(STATUS_RECEIVED, receivedCount, total, "#E86A00"),
-                createLegend(STATUS_DIAGNOSING, diagnosingCount, total, "#1478C8"),
-                createLegend(STATUS_IN_PROGRESS, inProgressCount, total, "#1E88E5"),
-                createLegend(STATUS_READY, readyCount, total, "#E6A200"),
-                createLegend(STATUS_COLLECTED, collectedCount, total, "#2E9E5B"),
-                createLegend(STATUS_CANCELLED, cancelledCount, total, "#D32F2F")
-        );
+        if (receivedCount > 0) vboxLegend.getChildren().add(createLegend(STATUS_RECEIVED, receivedCount, total, "#E86A00"));
+        if (diagnosingCount > 0) vboxLegend.getChildren().add(createLegend(STATUS_DIAGNOSING, diagnosingCount, total, "#1478C8"));
+        if (inProgressCount > 0) vboxLegend.getChildren().add(createLegend(STATUS_IN_PROGRESS, inProgressCount, total, "#1E88E5"));
+        if (readyCount > 0) vboxLegend.getChildren().add(createLegend(STATUS_READY, readyCount, total, "#E6A200"));
+        if (collectedCount > 0) vboxLegend.getChildren().add(createLegend(STATUS_COLLECTED, collectedCount, total, "#2E9E5B"));
+        if (cancelledCount > 0) vboxLegend.getChildren().add(createLegend(STATUS_CANCELLED, cancelledCount, total, "#D32F2F"));
     }
 
     private VBox createLegend(String status, long count, long total, String color) {
@@ -173,14 +185,14 @@ public class DashboardController {
         Circle dot = new Circle(5, Color.web(color));
         Label label = new Label(status + " (" + count + " - " + String.format("%.0f", percent) + "%)");
         label.setStyle("-fx-font-size: 12px; -fx-font-weight: bold; -fx-text-fill: " + color + ";");
-        javafx.scene.layout.HBox hbox = new javafx.scene.layout.HBox(5, dot, label);
+        HBox hbox = new HBox(5, dot, label);
         hbox.setAlignment(javafx.geometry.Pos.CENTER_LEFT);
         return new VBox(hbox);
     }
 
     private void loadLastUpdated() {
         DateTimeFormatter fmt = DateTimeFormatter.ofPattern("dd MMM yyyy HH:mm a");
-        lblLastUpdated.setText("Last updated: " + LocalDateTime.now().format(fmt));
+        lblLastUpdated.setText("Last updated: " + LocalDateTime.now(ZoneId.systemDefault()).format(fmt));
     }
 
     private void switchScene(String fxmlPath, String title) {
@@ -212,7 +224,5 @@ public class DashboardController {
     }
 
     @FXML
-    private void goToDashboard() {
-        // දැනට ඉන්න නිසා
-    }
+    private void goToDashboard() { /* already here */ }
 }
