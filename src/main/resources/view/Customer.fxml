@@ -73,8 +73,7 @@
                 <Label fx:id="lblTotal" text="Total: 5 customers" style="-fx-text-fill: #555555; -fx-font-weight: bold;"/>
             </HBox>
 
-            <TableView fx:id="tblCustomers" prefHeight="300.0" VBox.vgrow="ALWAYS"
-                       columnResizePolicy="CONSTRAINED_RESIZE_POLICY">
+            <TableView fx:id="tblCustomers" prefHeight="300.0" VBox.vgrow="ALWAYS">
                 <columns>
                     <TableColumn fx:id="colId" prefWidth="90.0" text="Customer ID"/>
                     <TableColumn fx:id="colName" prefWidth="110.0" text="Name"/>

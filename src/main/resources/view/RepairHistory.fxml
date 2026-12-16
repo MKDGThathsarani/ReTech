@@ -57,8 +57,7 @@
                 <Button text="🔍 Search" onAction="#handleSearch" style="-fx-background-color: #1E88E5; -fx-text-fill: white; -fx-font-weight: bold; -fx-background-radius: 8; -fx-padding: 8 20;"/>
             </HBox>
 
-            <TableView fx:id="tblHistory" prefHeight="300.0" VBox.vgrow="ALWAYS"
-                       columnResizePolicy="CONSTRAINED_RESIZE_POLICY">
+            <TableView fx:id="tblHistory">
                 <columns>
                     <TableColumn fx:id="colRepairId" text="Repair ID" prefWidth="100"/>
                     <TableColumn fx:id="colCustomer" text="Customer" prefWidth="120"/>
