@@ -4,8 +4,10 @@ import org.example.model.Invoice;
 import org.example.util.HibernateUtil;
 import org.hibernate.Session;
 import org.hibernate.Transaction;
+
 import java.math.BigDecimal;
 import java.time.LocalDate;
+import java.time.ZoneId;
 import java.util.List;
 
 public class InvoiceDAO {
@@ -33,7 +35,7 @@ public class InvoiceDAO {
 
     public BigDecimal revenueToday() {
         try (Session s = HibernateUtil.getSessionFactory().openSession()) {
-            LocalDate today = LocalDate.now();
+            LocalDate today = LocalDate.now(ZoneId.systemDefault());
             BigDecimal sum = s.createQuery(
                     "select coalesce(sum(i.grandTotal), 0) from Invoice i where date(i.paidAt) = :d",
                     BigDecimal.class).setParameter("d", today).uniqueResult();
