@@ -32,10 +32,19 @@ public class RepairDAO {
 
     // ⬇️ අලුතෙන් එකතු කළා (Reports සඳහා)
     public long countByStatus(String status) {
-        try (Session session = HibernateUtil.getSessionFactory().openSession()) {
-            return session.createQuery(
-                            "select count(*) from Repair where status = :st", Long.class)
+        try (Session s = HibernateUtil.getSessionFactory().openSession()) {
+            return s.createQuery("select count(*) from Repair where status = :st", Long.class)
                     .setParameter("st", status).uniqueResult();
         }
+    }
+
+    public long countActive() {
+        try (Session s = HibernateUtil.getSessionFactory().openSession()) {
+            return s.createQuery("select count(*) from Repair where status in ('Received','Diagnosing','In Progress')", Long.class).uniqueResult();
+        }
+    }
+
+    public long countReadyForCollection() {
+        return countByStatus("Ready for Collection");
     }
 }

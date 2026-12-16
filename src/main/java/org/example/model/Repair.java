@@ -54,7 +54,14 @@ public class Repair {
     @Column(columnDefinition = "TEXT")
     private String notes;
 
-    public Repair() {}
+    public Repair() {
+        // JPA requires a no-argument constructor
+    }
+
+    @Override
+    public String toString() {
+        return repairId + " - " + brand + " " + model + " (" + customerId + ")";
+    }
 
     // Getters / setters
     public String getRepairId() { return repairId; }

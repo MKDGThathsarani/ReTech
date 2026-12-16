@@ -4,6 +4,7 @@ import org.example.model.SparePart;
 import org.example.util.HibernateUtil;
 import org.hibernate.Session;
 import org.hibernate.Transaction;
+
 import java.util.List;
 
 public class SparePartDAO {
@@ -45,7 +46,6 @@ public class SparePartDAO {
         }
     }
 
-    // ⬇️ අලුතෙන් එකතු කළා (Reports සඳහා)
     public List<SparePart> findLowStock() {
         try (Session s = HibernateUtil.getSessionFactory().openSession()) {
             return s.createQuery(

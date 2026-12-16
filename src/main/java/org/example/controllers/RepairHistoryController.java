@@ -56,6 +56,16 @@ public class RepairHistoryController {
     private void loadData() {
         List<Repair> repairs = repairDAO.findAll();
         tblHistory.setItems(FXCollections.observableArrayList(repairs));
+
+        // Total Amount column එකට invoice එකෙන් grandTotal දාන්න
+        colAmount.setCellValueFactory(cellData -> {
+            Repair r = cellData.getValue();
+            org.example.model.Invoice inv = new org.example.dao.InvoiceDAO().findByRepair(r.getRepairId());
+            if (inv != null) {
+                return new javafx.beans.property.SimpleObjectProperty<>(inv.getGrandTotal());
+            }
+            return new javafx.beans.property.SimpleObjectProperty<>(java.math.BigDecimal.ZERO);
+        });
     }
 
     private void navigateTo(String fxmlPath, String title) {

@@ -32,6 +32,11 @@ public class Customer {
         this.address = address;
     }
 
+    @Override
+    public String toString() {
+        return name + " (" + customerId + ")";
+    }
+
     // Getters / setters
     public String getCustomerId() { return customerId; }
     public void setCustomerId(String customerId) { this.customerId = customerId; }
