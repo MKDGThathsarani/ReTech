@@ -45,6 +45,11 @@ public class SparePart {
         return stockQty <= reorderLevel;
     }
 
+    @Override
+    public String toString() {
+        return partId + " - " + name + " (Rs. " + unitPrice + ")";
+    }
+
     // Getters / setters
     public String getPartId() { return partId; }
     public void setPartId(String partId) { this.partId = partId; }
