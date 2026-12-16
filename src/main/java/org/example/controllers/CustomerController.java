@@ -9,6 +9,7 @@ import org.example.dao.CustomerDAO;
 import org.example.model.Customer;
 import org.example.util.NavigationUtil;
 
+import java.util.List;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 
@@ -53,8 +54,11 @@ public class CustomerController {
             }
         });
 
+        // Search listener
+        txtSearch.textProperty().addListener((obs, old, val) -> loadTable(val));
+
         generateNewId();
-        loadTable();
+        loadTable("");
     }
 
     private void generateNewId() {
@@ -63,8 +67,21 @@ public class CustomerController {
         txtCustomerId.setEditable(false);
     }
 
-    private void loadTable() {
-        tblCustomers.setItems(FXCollections.observableArrayList(dao.findAll()));
+    private void loadTable(String keyword) {
+        List<Customer> all = dao.findAll();
+
+        if (keyword == null || keyword.isBlank()) {
+            tblCustomers.setItems(FXCollections.observableArrayList(all));
+        } else {
+            String kw = keyword.toLowerCase();
+            List<Customer> filtered = all.stream()
+                    .filter(c -> c.getCustomerId().toLowerCase().contains(kw)
+                            || c.getName().toLowerCase().contains(kw)
+                            || (c.getEmail() != null && c.getEmail().toLowerCase().contains(kw))
+                            || (c.getPhone() != null && c.getPhone().contains(kw)))
+                    .toList();
+            tblCustomers.setItems(FXCollections.observableArrayList(filtered));
+        }
     }
 
     @FXML
@@ -72,7 +89,7 @@ public class CustomerController {
         if (txtName.getText().isEmpty()) { showAlert(TITLE_ERROR, "Name is required!"); return; }
         Customer c = new Customer(txtCustomerId.getText(), txtName.getText(), txtEmail.getText(), txtPhone.getText(), txtAddress.getText());
         dao.save(c);
-        loadTable();
+        loadTable("");
         handleClear();
         showAlert(TITLE_SUCCESS, "Customer Added!");
     }
@@ -86,7 +103,7 @@ public class CustomerController {
         selected.setPhone(txtPhone.getText());
         selected.setAddress(txtAddress.getText());
         dao.update(selected);
-        loadTable();
+        loadTable("");
         showAlert(TITLE_SUCCESS, "Customer Updated!");
     }
 
@@ -95,7 +112,7 @@ public class CustomerController {
         Customer selected = tblCustomers.getSelectionModel().getSelectedItem();
         if (selected == null) { showAlert(TITLE_ERROR, "Select a customer first!"); return; }
         dao.delete(selected.getCustomerId());
-        loadTable();
+        loadTable("");
         handleClear();
         showAlert(TITLE_SUCCESS, "Customer Deleted!");
     }
