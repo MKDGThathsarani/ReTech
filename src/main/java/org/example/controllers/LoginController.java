@@ -4,6 +4,8 @@ import javafx.fxml.FXML;
 import javafx.scene.control.Alert;
 import javafx.scene.control.PasswordField;
 import javafx.scene.control.TextField;
+
+import java.util.logging.Level;
 import java.util.logging.Logger;
 
 public class LoginController {
@@ -17,7 +19,7 @@ public class LoginController {
         String username = txtUsername.getText().trim();
         String password = txtPassword.getText().trim();
 
-        logger.info("Login attempt for user: " + username);
+        logger.log(Level.INFO, "Login attempt for user: {0}", username);
 
         if ("admin".equals(username) && "admin123".equals(password)) {
             logger.info("Login Successful!");
@@ -26,9 +28,10 @@ public class LoginController {
                 javafx.fxml.FXMLLoader loader = new javafx.fxml.FXMLLoader(getClass().getResource("/view/Dashboard.fxml"));
                 javafx.scene.Parent root = loader.load();
                 stage.setTitle("ReTech - Dashboard");
-                stage.setScene(new javafx.scene.Scene(root));
+                stage.setScene(new javafx.scene.Scene(root, 1280, 720));
+                stage.centerOnScreen();
             } catch (Exception e) {
-                logger.severe("Dashboard load error: " + e.getMessage());
+                logger.log(Level.SEVERE, "Dashboard load error: {0}", e.getMessage());
                 Alert alert = new Alert(Alert.AlertType.ERROR);
                 alert.setTitle("Error");
                 alert.setContentText("Dashboard load වෙන්නේ නෑ: " + e.getMessage());
