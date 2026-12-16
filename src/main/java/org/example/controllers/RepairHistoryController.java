@@ -5,14 +5,18 @@ import javafx.fxml.FXML;
 import javafx.scene.control.*;
 import javafx.scene.control.cell.PropertyValueFactory;
 import javafx.stage.Stage;
+import org.example.dao.InvoiceDAO;
 import org.example.dao.RepairDAO;
+import org.example.model.Invoice;
 import org.example.model.Repair;
 import org.example.util.NavigationUtil;
 
 import java.math.BigDecimal;
+import java.math.RoundingMode;
 import java.time.LocalDate;
 import java.time.ZoneId;
 import java.util.List;
+import java.util.logging.Level;
 import java.util.logging.Logger;
 
 public class RepairHistoryController {
@@ -22,7 +26,6 @@ public class RepairHistoryController {
     @FXML private DatePicker dpFrom;
     @FXML private DatePicker dpTo;
     @FXML private ComboBox<String> cmbStatus;
-
     @FXML private TableView<Repair> tblHistory;
     @FXML private TableColumn<Repair, String> colRepairId;
     @FXML private TableColumn<Repair, String> colCustomer;
@@ -32,6 +35,7 @@ public class RepairHistoryController {
     @FXML private TableColumn<Repair, BigDecimal> colAmount;
 
     private final RepairDAO repairDAO = new RepairDAO();
+    private final InvoiceDAO invoiceDAO = new InvoiceDAO();
 
     @FXML
     public void initialize() {
@@ -43,7 +47,18 @@ public class RepairHistoryController {
         colCompleted.setCellValueFactory(new PropertyValueFactory<>("receivedDate"));
         colStatus.setCellValueFactory(new PropertyValueFactory<>("status"));
 
-        cmbStatus.setItems(FXCollections.observableArrayList("All", "Collected", "Cancelled"));
+        // Total Amount column — Invoice එකෙන් grandTotal ගන්නවා
+        colAmount.setCellValueFactory(cellData -> {
+            Repair r = cellData.getValue();
+            Invoice inv = invoiceDAO.findByRepair(r.getRepairId());
+            if (inv != null && inv.getGrandTotal() != null) {
+                return new javafx.beans.property.SimpleObjectProperty<>(
+                        inv.getGrandTotal().setScale(2, RoundingMode.HALF_UP));
+            }
+            return new javafx.beans.property.SimpleObjectProperty<>(BigDecimal.ZERO);
+        });
+
+        cmbStatus.setItems(FXCollections.observableArrayList("All", "Received", "Diagnosing", "In Progress", "Ready for Collection", "Collected", "Cancelled"));
         cmbStatus.setValue("Collected");
 
         dpFrom.setValue(LocalDate.now(ZoneId.systemDefault()).minusMonths(1));
@@ -53,21 +68,33 @@ public class RepairHistoryController {
     }
 
     @FXML
-    private void handleSearch() { loadData(); }
+    private void handleSearch() {
+        loadData();
+    }
 
     private void loadData() {
         List<Repair> repairs = repairDAO.findAll();
-        tblHistory.setItems(FXCollections.observableArrayList(repairs));
 
-        // Total Amount column එකට invoice එකෙන් grandTotal දාන්න
-        colAmount.setCellValueFactory(cellData -> {
-            Repair r = cellData.getValue();
-            org.example.model.Invoice inv = new org.example.dao.InvoiceDAO().findByRepair(r.getRepairId());
-            if (inv != null) {
-                return new javafx.beans.property.SimpleObjectProperty<>(inv.getGrandTotal());
-            }
-            return new javafx.beans.property.SimpleObjectProperty<>(java.math.BigDecimal.ZERO);
-        });
+        // Status filter
+        String selectedStatus = cmbStatus.getValue();
+        if (selectedStatus != null && !selectedStatus.equals("All")) {
+            repairs = repairs.stream()
+                    .filter(r -> selectedStatus.equals(r.getStatus()))
+                    .toList();
+        }
+
+        // Date range filter
+        LocalDate from = dpFrom.getValue();
+        LocalDate to = dpTo.getValue();
+        if (from != null && to != null) {
+            repairs = repairs.stream()
+                    .filter(r -> r.getReceivedDate() != null
+                            && !r.getReceivedDate().isBefore(from)
+                            && !r.getReceivedDate().isAfter(to))
+                    .toList();
+        }
+
+        tblHistory.setItems(FXCollections.observableArrayList(repairs));
     }
 
     private void navigateTo(String fxmlPath, String title) {
@@ -81,7 +108,7 @@ public class RepairHistoryController {
             Stage stage = (Stage) tblHistory.getScene().getWindow();
             NavigationUtil.navigateTo("/view/Login.fxml", "Login", stage);
         } catch (Exception e) {
-            logger.severe("Logout error: " + e.getMessage());
+            logger.log(Level.SEVERE, "Logout error: {0}", e.getMessage());
         }
     }
 
