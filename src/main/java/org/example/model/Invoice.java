@@ -3,6 +3,7 @@ package org.example.model;
 import jakarta.persistence.*;
 import java.math.BigDecimal;
 import java.time.LocalDateTime;
+import java.time.ZoneId;
 
 @Entity
 @Table(name = "invoices")
@@ -34,9 +35,11 @@ public class Invoice {
     private BigDecimal changeAmount = BigDecimal.ZERO;
 
     @Column(name = "paid_at")
-    private LocalDateTime paidAt = LocalDateTime.now();
+    private LocalDateTime paidAt = LocalDateTime.now(ZoneId.systemDefault());
 
-    public Invoice() {}
+    public Invoice() {
+        // JPA requirement
+    }
 
     // Getters / setters
     public String getInvoiceId() { return invoiceId; }
