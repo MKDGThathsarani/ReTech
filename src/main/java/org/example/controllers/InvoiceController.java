@@ -4,6 +4,7 @@ import javafx.collections.FXCollections;
 import javafx.fxml.FXML;
 import javafx.scene.control.*;
 import javafx.stage.Stage;
+import javafx.util.StringConverter;
 import org.example.dao.InvoiceDAO;
 import org.example.dao.RepairDAO;
 import org.example.model.Invoice;
@@ -23,6 +24,10 @@ public class InvoiceController {
 
     private static final Logger logger = Logger.getLogger(InvoiceController.class.getName());
 
+    private static final String AMOUNT_ZERO = "Rs. 0.00";
+    private static final String STYLE_RED = "-fx-text-fill: red;";
+    private static final String STYLE_GREEN = "-fx-text-fill: green;";
+
     @FXML private ComboBox<Repair> cmbRepair;
     @FXML private TextField txtServiceCharge;
     @FXML private TextField txtAmountPaid;
@@ -39,24 +44,40 @@ public class InvoiceController {
 
     @FXML
     public void initialize() {
-        // Load all repairs into ComboBox
-        List<Repair> repairs = repairDAO.findAll();
-        cmbRepair.setItems(FXCollections.observableArrayList(repairs));
+        cmbRepair.setConverter(new StringConverter<Repair>() {
+            @Override
+            public String toString(Repair r) {
+                if (r == null) return "";
+                return r.getRepairId() + " - " + r.getBrand() + " " + r.getModel() + " (" + r.getCustomerId() + ")";
+            }
 
-        // When a repair is selected, calculate parts total
+            @Override
+            public Repair fromString(String s) {
+                return null;
+            }
+        });
+
+        loadRepairs();
+
         cmbRepair.valueProperty().addListener((obs, old, val) -> {
             if (val != null) {
                 calculatePartsTotal(val.getRepairId());
             }
         });
 
-        // Recalculate when service charge changes
         txtServiceCharge.textProperty().addListener((obs, old, val) -> updateTotal());
         txtAmountPaid.textProperty().addListener((obs, old, val) -> updateTotal());
 
-        // Default values
         txtServiceCharge.setText("0.00");
         txtAmountPaid.setText("0.00");
+
+        logger.info("Invoice screen initialized");
+    }
+
+    private void loadRepairs() {
+        List<Repair> repairs = repairDAO.findAll();
+        cmbRepair.setItems(FXCollections.observableArrayList(repairs));
+        logger.log(Level.INFO, "Repairs loaded: {0}", repairs.size());
     }
 
     private void calculatePartsTotal(String repairId) {
@@ -108,16 +129,15 @@ public class InvoiceController {
         Repair selected = cmbRepair.getValue();
         if (selected == null) {
             lblMessage.setText("Select a repair first!");
-            lblMessage.setStyle("-fx-text-fill: red;");
+            lblMessage.setStyle(STYLE_RED);
             return;
         }
 
         try {
-            // Check if invoice already exists for this repair
             Invoice existing = invoiceDAO.findByRepair(selected.getRepairId());
             if (existing != null) {
                 lblMessage.setText("Invoice already exists for this repair!");
-                lblMessage.setStyle("-fx-text-fill: red;");
+                lblMessage.setStyle(STYLE_RED);
                 return;
             }
 
@@ -134,28 +154,45 @@ public class InvoiceController {
             inv.setGrandTotal(grand);
 
             BigDecimal paid = parseAmount(txtAmountPaid.getText());
+
+            if (rbCard.isSelected() && paid.compareTo(grand) != 0) {
+                lblMessage.setText("Card payment must equal the grand total!");
+                lblMessage.setStyle(STYLE_RED);
+                return;
+            }
+
+            if (rbCash.isSelected() && paid.compareTo(grand) < 0) {
+                lblMessage.setText("Amount paid is less than the grand total!");
+                lblMessage.setStyle(STYLE_RED);
+                return;
+            }
+
             inv.setAmountPaid(paid);
             inv.setPaymentMethod(rbCash.isSelected() ? "CASH" : "CARD");
             inv.setChangeAmount(paid.subtract(grand));
 
             invoiceDAO.save(inv);
 
-            // Update repair status to "Collected"
             selected.setStatus("Collected");
             repairDAO.update(selected);
 
             lblMessage.setText("Invoice Saved Successfully! Total: Rs. " + grand.setScale(2, RoundingMode.HALF_UP));
-            lblMessage.setStyle("-fx-text-fill: green;");
+            lblMessage.setStyle(STYLE_GREEN);
 
-            // Refresh combo box (status updated)
-            List<Repair> repairs = repairDAO.findAll();
-            cmbRepair.setItems(FXCollections.observableArrayList(repairs));
+            loadRepairs();
             cmbRepair.getSelectionModel().clearSelection();
+
+            txtServiceCharge.setText("0.00");
+            txtAmountPaid.setText("0.00");
+            lblPartsTotal.setText(AMOUNT_ZERO);
+            lblServiceCharge.setText(AMOUNT_ZERO);
+            lblGrandTotal.setText(AMOUNT_ZERO);
+            lblChange.setText(AMOUNT_ZERO);
 
         } catch (Exception e) {
             logger.log(Level.SEVERE, "Error saving invoice: {0}", e.getMessage());
             lblMessage.setText("Error: " + e.getMessage());
-            lblMessage.setStyle("-fx-text-fill: red;");
+            lblMessage.setStyle(STYLE_RED);
         }
     }
 
