@@ -53,7 +53,8 @@
                 <TextField fx:id="txtSearch" promptText="Search by ID or Customer..." prefWidth="300"/>
             </HBox>
 
-            <TableView fx:id="tblRepairs" prefHeight="400">
+            <TableView fx:id="tblRepairs" prefHeight="300.0" VBox.vgrow="ALWAYS"
+                       columnResizePolicy="CONSTRAINED_RESIZE_POLICY">
                 <columns>
                     <TableColumn fx:id="colId" text="Repair ID" prefWidth="120"/>
                     <TableColumn fx:id="colCustomer" text="Customer" prefWidth="150"/>

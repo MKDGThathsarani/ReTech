@@ -38,6 +38,8 @@ public class CustomerController {
 
     @FXML
     public void initialize() {
+        tblCustomers.setColumnResizePolicy(TableView.CONSTRAINED_RESIZE_POLICY);
+
         colId.setCellValueFactory(new PropertyValueFactory<>("customerId"));
         colName.setCellValueFactory(new PropertyValueFactory<>("name"));
         colEmail.setCellValueFactory(new PropertyValueFactory<>("email"));
@@ -146,6 +148,8 @@ public class CustomerController {
             logger.log(Level.SEVERE, "Logout error: {0}", e.getMessage());
         }
     }
+
+
 
     @FXML private void goToDashboard() { navigateTo("/view/Dashboard.fxml", "Dashboard"); }
     @FXML private void goToCustomers() { /* මේකේ ඉන්න නිසා */ }

@@ -35,6 +35,8 @@ public class RepairHistoryController {
 
     @FXML
     public void initialize() {
+        tblHistory.setColumnResizePolicy(TableView.CONSTRAINED_RESIZE_POLICY);
+
         colRepairId.setCellValueFactory(new PropertyValueFactory<>("repairId"));
         colCustomer.setCellValueFactory(new PropertyValueFactory<>("customerId"));
         colDevice.setCellValueFactory(new PropertyValueFactory<>("deviceType"));

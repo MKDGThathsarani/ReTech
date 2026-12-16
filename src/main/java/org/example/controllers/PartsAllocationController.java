@@ -45,6 +45,8 @@ public class PartsAllocationController {
 
     @FXML
     public void initialize() {
+        tblAllocations.setColumnResizePolicy(TableView.CONSTRAINED_RESIZE_POLICY);
+
         cmbRepair.setItems(FXCollections.observableArrayList(repairDAO.findAll()));
         cmbPart.setItems(FXCollections.observableArrayList(partDAO.findAll()));
 

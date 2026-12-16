@@ -45,6 +45,8 @@ public class ReportsController {
 
     @FXML
     public void initialize() {
+        tblLowStock.setColumnResizePolicy(TableView.CONSTRAINED_RESIZE_POLICY);
+
         colPartName.setCellValueFactory(new PropertyValueFactory<>("name"));
         colStockQty.setCellValueFactory(new PropertyValueFactory<>("stockQty"));
 
